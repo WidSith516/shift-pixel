@@ -5,6 +5,35 @@
 
 ---
 
+## GitHub 源码快照说明
+
+本仓库是 `D:\shift-pixel` 工作区的**源码子集快照**（2026-12-02）：
+
+| 纳入本仓库 | 说明 |
+| --- | --- |
+| `prototype/` | Godot 4.7.2 工程主体：玩法、22 段新手教学、3 个正式剧本、双语文案数据、导出预设 |
+| `tools/` | 构建 / 导出 / 打补丁 / 自动化验证脚本（含 Web 分片打包与 Edge CDP 端到端脚本） |
+| `docs/` | 设计与交付文档 |
+| 根目录 `*.py` | 历史一次性修补脚本，保留可追溯 |
+
+| 未纳入本仓库 | 原因 |
+| --- | --- |
+| `deliverables/`（Windows `.exe`/`.pck`、Web 包、截图、发布压缩包，约 53 GB） | 可再生产物，且单文件常超 100 MB |
+| `research/`（约 27 GB）、`maker_project/`、`mht_assets/` | 大体积素材 / 另一引擎移植 / 参考资料 |
+| `prototype/.godot/` | Godot 导入缓存，首次打开工程时自动重建 |
+
+**从源码运行**（需要 Godot **4.7.2 standard，非 Mono**）：
+
+```powershell
+godot --path prototype                                             # 打开编辑器运行
+godot --path prototype --headless --script res://tests/<probe>.gd # 跑单个探针
+```
+
+> 说明：下文原始 README 写于本地工作区语境，其中部分路径（如 `deliverables/...`）指向的
+> 构建产物不在本仓库内，需要用本仓库的 `tools/` 脚本在本地重新生成。
+
+---
+
 ## 现在能跑什么
 
 | 入口 | 命令 | 你会看到 |
