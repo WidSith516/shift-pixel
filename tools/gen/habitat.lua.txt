@@ -1,0 +1,306 @@
+-- SHIFT habitat graybox: data + geometry builders.
+-- Input: assets/data/room_graph.json exported from the Godot PCG generator.
+-- Units: meters. Floor 1 -> y=0, floor 2 -> y=3.6.
+
+local M = {}
+M.__index = M
+
+M.COLORS = {
+    wall = Color(0.84, 0.86, 0.81),
+    slab = Color(0.25, 0.28, 0.29),
+    floorPublic = Color(0.47, 0.55, 0.51),
+    floorPermission = Color(0.60, 0.54, 0.39),
+    floorPrivate = Color(0.36, 0.45, 0.54),
+    floorThreshold = Color(0.55, 0.53, 0.42),
+    floorRestricted = Color(0.52, 0.44, 0.41),
+    corridor = Color(0.66, 0.70, 0.63),
+    route = Color(0.36, 0.74, 0.72),
+    stairs = Color(0.55, 0.67, 0.68),
+    door = Color(0.90, 0.78, 0.48),
+    privateDoor = Color(0.95, 0.62, 0.53),
+    furniture = Color(0.42, 0.47, 0.45),
+    furnitureWarm = Color(0.52, 0.45, 0.36),
+}
+
+local function center(rect)
+    return rect[1] + rect[3] * 0.5, rect[2] + rect[4] * 0.5
+end
+
+function M.new(scene, root)
+    local self = setmetatable({}, M)
+    self.scene_ = scene
+    self.root_ = root
+    self.graph_ = nil
+    self.materials_ = {}
+    self.rooms_ = {}
+    return self
+end
+
+function M:Load()
+    local file = cache:GetFile("data/room_graph.json")
+    if file == nil then
+        print("SHIFT_GRAPH_MISSING")
+        return false
+    end
+    local contents = file:ReadString()
+    file:Close()
+    local ok, data = pcall(cjson.decode, contents)
+    if not ok or data == nil or data.rooms == nil then
+        print("SHIFT_GRAPH_PARSE_FAIL " .. tostring(data))
+        return false
+    end
+    self.graph_ = data
+    print(string.format("SHIFT_GRAPH_OK seed=%s schema=%s rooms=%d major=%s doors=%d corridors=%d stairs=%d obstacles=%d",
+        tostring(data.seed_text), tostring(data.schema), #data.rooms,
+        tostring(data.major_room_count), #(data.doors or {}),
+        #(data.corridors or {}), #(data.stairs or {}), #(data.obstacles or {})))
+    return true
+end
+
+function M:Material(color, metallic, roughness, emissive)
+    local key = string.format("%.3f/%.3f/%.3f/%.2f/%.2f/%s", color.r, color.g, color.b,
+        metallic or 0, roughness or 0.8, tostring(emissive ~= nil))
+    local mat = self.materials_[key]
+    if mat ~= nil then return mat end
+    mat = Material:new()
+    local technique = cache:GetResource("Technique", "Techniques/PBR/PBRNoTexture.xml")
+    if technique ~= nil then mat:SetTechnique(0, technique) end
+    mat:SetShaderParameter("MatDiffColor", Variant(color))
+    mat:SetShaderParameter("MatSpecColor", Variant(Color(0.5, 0.5, 0.5, 1.0)))
+    mat:SetShaderParameter("Metallic", Variant(metallic or 0.0))
+    mat:SetShaderParameter("Roughness", Variant(roughness or 0.8))
+    if emissive ~= nil then mat:SetShaderParameter("MatEmissiveColor", Variant(emissive)) end
+    self.materials_[key] = mat
+    return mat
+end
+
+function M:Box(parent, name, x, y, z, sx, sy, sz, color, metallic, roughness)
+    local node = parent:CreateChild(name)
+    node.position = Vector3(x, y, z)
+    node.scale = Vector3(sx, sy, sz)
+    local model = node:CreateComponent("StaticModel")
+    model:SetModel(cache:GetResource("Model", "Models/Box.mdl"))
+    model:SetMaterial(self:Material(color, metallic, roughness))
+    model.castShadows = true
+    return node
+end
+
+local function tag(node, kind, floor)
+    node:SetVar("shift_kind", Variant(kind))
+    node:SetVar("shift_floor", Variant(floor))
+end
+
+function M:_Wall(parent, axis, fixed, from, to, y, height, thickness, color, floor)
+    if to - from <= 0.02 then return end
+    local mid = (from + to) * 0.5
+    local length = to - from
+    local node
+    if axis == "x" then
+        node = self:Box(parent, "Wall", mid, y + height * 0.5, fixed, length, height, thickness, color, 0.0, 0.92)
+    else
+        node = self:Box(parent, "Wall", fixed, y + height * 0.5, mid, thickness, height, length, color, 0.0, 0.92)
+    end
+    tag(node, "wall", floor)
+    return node
+end
+
+function M:BuildRoom(parent, room)
+    local c = M.COLORS
+    local rect = room.rect
+    local floor = room.floor or 1
+    local y = (floor - 1) * 3.6
+    local x0, z0 = rect[1], rect[2]
+    local x1, z1 = rect[1] + rect[3], rect[2] + rect[4]
+    local color = c.floorPublic
+    if room.privacy == "private" then color = c.floorPrivate
+    elseif room.privacy == "permission" then color = c.floorPermission
+    elseif room.privacy == "threshold" then color = c.floorThreshold
+    elseif room.privacy == "restricted" then color = c.floorRestricted end
+    local cx, cz = center(rect)
+    local deck = self:Box(parent, "RoomFloor", cx, y - 0.1, cz, rect[3], 0.2, rect[4], color, 0.0, 0.95)
+    tag(deck, "floor", floor)
+
+    local cuts = { n = {}, s = {}, w = {}, e = {} }
+    local function addCut(wall, centerX, centerZ, width, doorRef)
+        if cuts[wall] == nil then return end
+        local half = width * 0.5
+        local cut = { a = 0, b = 0, door = doorRef }
+        if wall == "n" or wall == "s" then
+            cut.a, cut.b = centerX - half, centerX + half
+        else
+            cut.a, cut.b = centerZ - half, centerZ + half
+        end
+        table.insert(cuts[wall], cut)
+    end
+    for _, door in ipairs(room.doors or {}) do
+        local dr = door.rect
+        local wall = door.wall or "s"
+        if cuts[wall] ~= nil then
+            local cut = { a = 0, b = 0, door = door }
+            if wall == "n" or wall == "s" then
+                cut.a, cut.b = dr[1], dr[1] + dr[3]
+            else
+                cut.a, cut.b = dr[2], dr[2] + dr[4]
+            end
+            table.insert(cuts[wall], cut)
+        end
+    end
+    for _, opening in ipairs(room.openings or {}) do
+        local wall = opening.wall or "n"
+        local center = opening.center or {}
+        if #center == 2 then
+            addCut(wall, center[1], center[2], opening.width or 1.0,
+                { kind = "threshold_opening", public = false })
+        end
+    end
+
+    for wall, list in pairs(cuts) do
+        table.sort(list, function(p, q) return p.a < q.a end)
+        local axis = (wall == "n" or wall == "s") and "x" or "z"
+        local fixed
+        if wall == "n" then fixed = z0
+        elseif wall == "s" then fixed = z1
+        elseif wall == "w" then fixed = x0
+        else fixed = x1 end
+        local spanFrom = (axis == "x") and x0 or z0
+        local spanTo = (axis == "x") and x1 or z1
+        local cursor = spanFrom
+        for _, cut in ipairs(list) do
+            self:_Wall(parent, axis, fixed, cursor, cut.a, y, 2.75, 0.16, c.wall, floor)
+            cursor = cut.b
+        end
+        self:_Wall(parent, axis, fixed, cursor, spanTo, y, 2.75, 0.16, c.wall, floor)
+
+        for _, cut in ipairs(list) do
+            local w = cut.b - cut.a
+            local mid = (cut.a + cut.b) * 0.5
+            local trim = c.door
+            if cut.door.kind == "private_door" then trim = c.privateDoor end
+            local lintel, strip
+            if axis == "x" then
+                lintel = self:Box(parent, "Lintel", mid, y + 2.44, fixed, w, 0.62, 0.16, c.wall, 0.0, 0.92)
+                strip = self:Box(parent, "DoorSlot", mid, y + 0.012, fixed, w, 0.05, 0.24, trim, 0.1, 0.55)
+            else
+                lintel = self:Box(parent, "Lintel", fixed, y + 2.44, mid, 0.16, 0.62, w, c.wall, 0.0, 0.92)
+                strip = self:Box(parent, "DoorSlot", fixed, y + 0.012, mid, 0.24, 0.05, w, trim, 0.1, 0.55)
+            end
+            tag(lintel, "wall", floor)
+            tag(strip, "door", floor)
+        end
+    end
+
+    table.insert(self.rooms_, {
+        room = room, floor = floor, y = y,
+        x0 = x0, z0 = z0, x1 = x1, z1 = z1, node = deck,
+    })
+end
+
+function M:BuildCorridor(parent, corridor)
+    local c = M.COLORS
+    local rect = corridor.rect
+    local floor = corridor.floor or 1
+    local y = (floor - 1) * 3.6
+    local cx, cz = center(rect)
+    local node = self:Box(parent, "Corridor", cx, y + 0.01, cz, rect[3], 0.04, rect[4], c.corridor, 0.0, 0.9)
+    tag(node, "corridor", floor)
+    if corridor.kind == "ring" then
+        local alongX = rect[3] >= rect[4]
+        local route = self:Box(parent, "Route", cx, y + 0.032, cz,
+            alongX and (rect[3] * 0.94) or 0.14, 0.012,
+            alongX and 0.14 or (rect[4] * 0.94), c.route, 0.2, 0.4)
+        tag(route, "route", floor)
+    end
+end
+
+function M:BuildStair(parent, stair)
+    local c = M.COLORS
+    local rect = stair.footprint or stair.rect
+    if rect == nil then return end
+    local cx, cz = center(rect)
+    local alongX = rect[3] >= rect[4]
+    local body = self:Box(parent, "StairCore", cx, 1.8, cz, rect[3] * 0.92, 3.6, rect[4] * 0.92, c.stairs, 0.1, 0.7)
+    tag(body, "stair", 1)
+    local steps = 14
+    for i = 1, steps do
+        local t = (i - 0.5) / steps
+        local y = t * 3.6
+        local x, z, sx, sz
+        if alongX then
+            x = rect[1] + rect[3] * (0.1 + 0.8 * t)
+            z = cz
+            sx = (rect[3] * 0.8 / steps) + 0.1
+            sz = rect[4] * 0.7
+        else
+            x = cx
+            z = rect[2] + rect[4] * (0.1 + 0.8 * t)
+            sx = rect[3] * 0.7
+            sz = (rect[4] * 0.8 / steps) + 0.1
+        end
+        local step = self:Box(parent, "Step", x, y * 0.5 + 0.04, z, sx, y + 0.08, sz, c.stairs, 0.05, 0.75)
+        tag(step, "stair", 1)
+    end
+end
+
+function M:BuildFurniture(parent, obstacle)
+    local c = M.COLORS
+    local rect = obstacle.rect
+    if rect == nil then return end
+    local floor = obstacle.floor or 1
+    local y = (floor - 1) * 3.6
+    local height = tonumber(obstacle.height) or 0.8
+    height = math.max(0.3, math.min(height, 1.1))
+    local color = c.furniture
+    if string.find(tostring(obstacle.kind or ""), "private") ~= nil then color = c.furnitureWarm end
+    local cx, cz = center(rect)
+    local w = math.max(rect[3], 0.2)
+    local d = math.max(rect[4], 0.2)
+    local node = self:Box(parent, "Furniture", cx, y + height * 0.5, cz, w, height, d, color, 0.0, 0.8)
+    tag(node, "furniture", floor)
+    local top = self:Box(parent, "FurnitureTop", cx, y + height + 0.035, cz, w * 1.05, 0.07, d * 1.05,
+        Color(color.r * 1.14, color.g * 1.14, color.b * 1.1), 0.0, 0.6)
+    tag(top, "furniture", floor)
+end
+
+function M:BuildAll()
+    local g = self.graph_
+    local c = M.COLORS
+    self.rooms_ = {}
+    local shell = g.shell and g.shell.rect or { -24, -20, 48, 40 }
+    local bx, bz = center(shell)
+    for floor = 1, 2 do
+        local y = (floor - 1) * 3.6
+        local slab = self:Box(self.root_, "Slab", bx, y - 0.34, bz,
+            shell[3] + 1.2, 0.22, shell[4] + 1.2, c.slab, 0.0, 0.95)
+        tag(slab, "slab", floor)
+        -- outer plinth so the building reads as a mass at low camera angles
+        local plinth = self:Box(self.root_, "Plinth", bx, y - 0.9, bz,
+            shell[3] + 1.6, 0.9, shell[4] + 1.6, Color(0.19, 0.22, 0.23), 0.0, 0.97)
+        tag(plinth, "slab", floor)
+    end
+    for _, room in ipairs(g.rooms or {}) do self:BuildRoom(self.root_, room) end
+    for _, corridor in ipairs(g.corridors or {}) do self:BuildCorridor(self.root_, corridor) end
+    for _, stair in ipairs(g.stairs or {}) do self:BuildStair(self.root_, stair) end
+    for _, obstacle in ipairs(g.obstacles or {}) do self:BuildFurniture(self.root_, obstacle) end
+    print(string.format("SHIFT_BUILD_OK rooms=%d", #self.rooms_))
+end
+
+function M:ApplySlice(floor)
+    local function walk(node)
+        local kind = node:GetVar("shift_kind"):GetString()
+        if kind ~= "" then
+            local f = node:GetVar("shift_floor"):GetInt()
+            node.enabled = (floor == 0) or (f == floor) or (f == 0)
+        end
+        local children = node:GetChildren()
+        if children ~= nil then
+            for _, child in ipairs(children) do walk(child) end
+        end
+    end
+    walk(self.root_)
+end
+
+function M:Rooms()
+    return self.rooms_
+end
+
+return M

@@ -1,0 +1,33 @@
+{
+  "schema": "SHIFT-namepack-v1",
+  "culture": "latin_west",
+  "label": "西欧 / 拉美",
+  "weight": 1.4,
+  "surnames": [
+    "Moreau", "Lefevre", "Dubois", "Girard", "Rossi", "Ferrari", "Esposito", "Bianchi",
+    "Silva", "Costa", "Ferreira", "Almeida", "Garcia", "Martinez", "Lopez", "Fernandez",
+    "Bauer", "Wagner", "Hoffmann", "Nilsson"
+  ],
+  "given_male": [
+    "Adrien", "Bastien", "Clement", "Damien", "Etienne", "Fabien", "Gabriel", "Hugo",
+    "Julien", "Laurent", "Mathieu", "Nicolas", "Olivier", "Pascal", "Quentin", "Remy",
+    "Sebastien", "Thierry", "Victor", "Xavier"
+  ],
+  "given_female": [
+    "Adele", "Brigitte", "Camille", "Delphine", "Elodie", "Fleur", "Genevieve", "Helene",
+    "Ines", "Juliette", "Leonie", "Margot", "Nadine", "Oceane", "Pauline", "Renee",
+    "Sophie", "Therese", "Vivienne", "Yvette"
+  ],
+  "given_neutral": [
+    "Alex", "Claude", "Dominique", "Emile", "Francis", "Georges", "Jean", "Lou",
+    "Michel", "Noel", "Patrice", "Rene", "Sacha", "Valentin", "Yann", "Ange",
+    "Charlie", "Sam", "Nico", "Luca"
+  ],
+  "format": "{given} {surname}",
+  "titles": {
+    "institution": ["登记员", "协理", "值守", "候补", "外聘"],
+    "peer": ["老{short}", "{short}", "{short}", "{short}", "{short}"],
+    "formal": ["{surname}", "Mme {surname}", "M. {surname}"]
+  },
+  "call_sign_pattern": ["{surname_short}-{n}", "{given_short}-{n}", "R-{nn}"]
+}

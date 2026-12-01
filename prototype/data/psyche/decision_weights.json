@@ -1,0 +1,82 @@
+{
+  "schema": "SHIFT-decision-weights-v1",
+  "note": "决定层权重表。设计原则（用户 2026-11-10 确认）：合法性层与意愿层分离——合法性决定『能不能做』，意愿层决定『愿不愿做』。防御与精神疾病都只作用于意愿层，不得改变合法性。",
+  "design_decisions": {
+    "q1_two_layer": "拆成两层：能不能做 / 愿不愿做",
+    "q2_aid_rarity": "互助稀有但高代价",
+    "q3_condition_direct": "疾病直接改候选权重",
+    "q4_moss": "Memory-Orchestrated Semantic System",
+    "q5_translate": "翻译 PsyDefConv 并临床校对",
+    "q6_thresholds": {"macro_recall": 0.60, "defence_ablation_flip": 0.30}
+  },
+
+  "legal_layer": {
+    "note": "硬约束：不满足则候选直接不可选（is_legal=false），不参与打分。",
+    "rules": [
+      {"id": "isolation", "when": "resident is under isolation", "blocks": "all_but_appeal"},
+      {"id": "dead", "when": "resident.dead", "blocks": "all"}
+    ]
+  },
+
+  "willingness_layer": {
+    "note": "意愿分数。base = 现有规则公式；defence_delta 与 condition_delta 相加后，再乘 legibility（可信度：腿脚/体力不足时某些动作不可信）。",
+    "noise_scale": 6.0,
+    "defence_gain": 1.0,
+    "condition_gain": 1.0,
+    "_calibration_note": "实测：defence_gain=1 时防御不改变任何角色的选择；需要 >=6 才有 3/6 变化，但会产生负分。这说明『防御单独决定行动』在数值上不成立——合理用法是把它作为意愿层的一个修正项，而不是主导项。是否提高此值需设计拍板。",
+
+    "defence_effect": {
+      "intellectualizing": {"assigned": 6, "aid": -10},
+      "projection": {"refuse": 14, "aid": -8, "assigned": -10},
+      "reaction_formation": {"aid": 20, "rest": -14},
+      "humor": {"aid": 8, "refuse": 4},
+      "sublimation": {"assigned": 16, "rest": -8},
+      "denial": {"assigned": 8, "rest": 18, "refuse": -12},
+      "splitting": {"refuse": 18, "aid": 12, "assigned": -12},
+      "numbing": {"assigned": 10, "rest": 6, "refuse": -10},
+      "avoidance": {"rest": 16, "refuse": 10, "assigned": -14},
+      "distancing": {"rest": 10, "aid": -12},
+      "checking": {"assigned": 12, "rest": -6},
+      "somatizing": {"rest": 22, "refuse": 8, "assigned": -16},
+      "scanning": {"rest": -12, "refuse": 10, "claim": 6},
+      "idealization": {"aid": 16, "refuse": -8},
+      "devaluation": {"refuse": 16, "aid": -14},
+      "omnipotence": {"assigned": 18, "aid": -16},
+      "passive_aggression": {"rest": 12, "claim": 10, "assigned": -8},
+      "identification_aggressor": {"assigned": 10, "claim": 12, "aid": -10}
+    },
+
+    "condition_effect": {
+      "note": "8 种精神疾病条件直接改权重（用户确认 Q3）。数值保守，避免把疾病写成行为决定论。",
+      "hypervigilance":        {"rest": -14, "claim": 6, "refuse": 8, "assigned": -4},
+      "dissociation":          {"assigned": -12, "rest": 10, "refuse": 6},
+      "affective_numbing":     {"rest": 14, "aid": -12, "refuse": 4, "assigned": -8},
+      "intrusive_memory":      {"rest": 10, "refuse": 12, "assigned": -14},
+      "compulsive_checking":   {"assigned": 10, "rest": -8, "claim": -4},
+      "social_withdrawal":     {"rest": 12, "aid": -10, "refuse": 6},
+      "emotional_dysregulation": {"refuse": 18, "aid": 8, "assigned": -10},
+      "somatic_expression":    {"rest": 20, "refuse": 6, "assigned": -16}
+    },
+
+    "aid_rarity": {
+      "note": "用户决定 Q2：互助稀有但高代价。只有当 (未被满足的需求 >= 2 或 有人挨饿) 且 互助倾向 >= 55 时才可选；且执行后互助者自己扣体力、扣工时。",
+      "min_unmet": 2,
+      "min_solidarity": 55,
+      "self_cost_fatigue": 14,
+      "self_cost_hours": 1,
+      "target_gain": 18
+    }
+  },
+
+  "condition_to_defence": {
+    "note": "条件 → 哪些防御更容易被激活（倍率）。用于 defense_engine 的阈值缩放。",
+    "hypervigilance": {"scanning": 0.6, "checking": 0.8},
+    "dissociation": {"numbing": 0.6, "distancing": 0.7},
+    "affective_numbing": {"numbing": 0.5, "intellectualizing": 0.8},
+    "intrusive_memory": {"avoidance": 0.5, "distancing": 0.7},
+    "compulsive_checking": {"checking": 0.5, "intellectualizing": 0.9},
+    "social_withdrawal": {"distancing": 0.6, "avoidance": 0.7},
+    "emotional_dysregulation": {"splitting": 0.5, "projection": 0.6},
+    "somatic_expression": {"somatizing": 0.5, "denial": 0.7}
+  }
+}

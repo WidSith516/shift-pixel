@@ -1,0 +1,17 @@
+id,name,use,tag,rarity,stack,rooms,description,source,charge
+filter_cart,滤芯,consumable,none,common,4,utilities|maintenance,过滤净水的耗材，装上后按段磨损，用完必须更换；设施内无法制造。,储物柜 / 净水间备件架,6
+pump_part,水泵零件,consumable,metal,common,6,utilities|maintenance,水泵与通风机组的替换件，磨损到头会掉可靠性。设施内无法制造。,维修台抽屉 / 废料堆,8
+cloth_bolt,布卷,consumable,fiber,common,9,residential|archive,帆布与旧床单，用于包扎与临时封闭；手工可裁不可纺。,储物柜 / 床位下,0
+chem_bottle,化学品,consumable,chemical,uncommon,5,archive|maintenance,消毒与净水用的药剂，有腐蚀性，堆在隔离区更常见。,档案室柜 / 隔离区柜,0
+med_kit,药盒,consumable,chemical,uncommon,3,archive|isolation,基础药物，能压住病情推进；过期后效果减半。,档案室柜 / 医务角,0
+wrench,扳手,tool,metal,common,2,maintenance|utilities,手动工具，修补配方需要有它才能开工；不会消耗。,维修台 / 工具挂板,0
+lamp_torch,手电,tool,metal,uncommon,2,maintenance|isolation,照明工具，进入无窗房间时降低事件误判。,维修台 / 门厅失物箱,0
+note_slip,纸条,evidence,fiber,uncommon,9,residential|archive,手写便条，可能是排班表背面，也可能是不该存在的记录。,床位缝 / 档案夹,0
+key_ring,钥匙串,evidence,metal,anomaly,1,vestibule|isolation,不属于本设施的钥匙，来源无法解释。,门厅失物箱 / 隔离区地面,0
+radio_bits,电台残件,evidence,metal,anomaly,1,archive|common,被拆散的收发机零件，拼起来能收到外部信号。,档案室深处 / 公区废料,0
+ration_pack,干粮包,consumable,organic,common,9,residential|dining,压缩口粮与罐头，烹煮配方的主辅料来源；过期后热量减半。,储物柜 / 餐厨货架,0
+stale_bread,陈面包,consumable,organic,common,9,dining|residential,回炉过的面包边角，热量不高但能顶一顿；坏了会发霉。,餐厨台面 / 配给箱底,0
+lost_property,失物,evidence,metal,common,9,vestibule|common,门厅失物箱里的零碎：纽扣、断笔、单只手套。多数无用，偶尔是线索。,门厅失物箱 / 公区长椅,0
+scrap_wire,废电线,consumable,metal,common,9,maintenance|utilities,剥了皮的铜线，能临时捆扎；受潮后失效。,维修台废料筐 / 配电箱旁,0
+visitor_log,访客登记簿,evidence,fiber,uncommon,9,vestibule|archive,登记了名字与时间，但有几行笔迹不属于任何在册人员。,门厅台面 / 档案夹,0
+dead_battery,废电池,junk,chemical,common,9,common|maintenance,没电的旧电池，拆开能取一点电解液，多数时候只是废料。,公区废料桶 / 维修台,0

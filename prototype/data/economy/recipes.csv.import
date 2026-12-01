@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dvcxqh3o7cct3"
+
+[deps]
+
+files=["res://data/economy/recipes.name.translation", "res://data/economy/recipes.primary.translation", "res://data/economy/recipes.primary.translation", "res://data/economy/recipes.aux.translation", "res://data/economy/recipes.aux.translation", "res://data/economy/recipes.needs.translation", "res://data/economy/recipes.output.translation", "res://data/economy/recipes.output.translation", "res://data/economy/recipes.workers.translation", "res://data/economy/recipes.hours.translation", "res://data/economy/recipes.pollution.translation", "res://data/economy/recipes.reliability.translation", "res://data/economy/recipes.zone.translation", "res://data/economy/recipes.note.translation", "res://data/economy/recipes.station.translation"]
+
+source_file="res://data/economy/recipes.csv"
+dest_files=["res://data/economy/recipes.name.translation", "res://data/economy/recipes.primary.translation", "res://data/economy/recipes.primary.translation", "res://data/economy/recipes.aux.translation", "res://data/economy/recipes.aux.translation", "res://data/economy/recipes.needs.translation", "res://data/economy/recipes.output.translation", "res://data/economy/recipes.output.translation", "res://data/economy/recipes.workers.translation", "res://data/economy/recipes.hours.translation", "res://data/economy/recipes.pollution.translation", "res://data/economy/recipes.reliability.translation", "res://data/economy/recipes.zone.translation", "res://data/economy/recipes.note.translation", "res://data/economy/recipes.station.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

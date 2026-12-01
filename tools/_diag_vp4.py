@@ -1,0 +1,35 @@
+﻿import subprocess
+from pathlib import Path
+G=Path(r"D:\saint_ruin\tools\godot\godot_console.exe"); P=Path(r"D:\shift-pixel\prototype")
+s=P/"tests"/"_vp4.gd"
+s.write_text('''extends SceneTree
+const SHELL=preload("res://game_shell.gd")
+const SIM=preload("res://sim.gd")
+const FACTORY=preload("res://resident_factory.gd")
+func _initialize() -> void:
+	call_deferred("go")
+func go() -> void:
+	var f=FACTORY.new(); f.setup(20261108)
+	var r=f.make_roster(8,20261108)
+	var sim=SIM.new(); sim.new_game(20261108)
+	sim.state.residents=r
+	sim.state.relationships={}
+	for p in r:
+		sim.state.relationships[str(p.id)]={}
+		sim.state.profile_notes[str(p.id)]=[str(p.get("boundary",""))]
+		sim.state.locations[str(p.id)]=0
+	var sh=SHELL.new(); root.add_child(sh); await process_frame
+	sh.sim=sim
+	var pid=str(r[0].id)
+	var vp=sim.visible_profile(pid)
+	print("VP4 keys=",vp.keys().size()," has_sd=",vp.has("skills_detail"))
+	sh._select_person(pid,false)
+	await process_frame
+	var t=str(sh.person_copy.text)
+	print("VP4 len=",t.length())
+	Path(r"D:\shift-pixel\.tmp_vp4.txt").write_text(t,encoding="utf-8")
+	quit(0)
+''',encoding="utf-8")
+rr=subprocess.run([str(G),"--headless","--path",str(P),"--script","res://tests/_vp4.gd"],capture_output=True,timeout=300)
+tt=rr.stdout.decode("utf-8",errors="replace")
+print([l for l in tt.splitlines() if l.startswith("VP4 ")])

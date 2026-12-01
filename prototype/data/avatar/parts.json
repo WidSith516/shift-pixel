@@ -1,0 +1,1347 @@
+{
+  "schema": "SHIFT-avatar-v1",
+  "note": "全身分块拼合：头/躯干/四肢/衣物/配件各自独立。去脸谱、去年龄。所有件都是体素盒，可在运行时拼。",
+  "head": [
+    {
+      "id": "head_block",
+      "label": "方头",
+      "size": [
+        0.42,
+        0.44,
+        0.42
+      ],
+      "shade": "neutral_a"
+    },
+    {
+      "id": "head_round",
+      "label": "圆角头",
+      "size": [
+        0.4,
+        0.42,
+        0.4
+      ],
+      "shade": "neutral_b"
+    },
+    {
+      "id": "head_tall",
+      "label": "长头",
+      "size": [
+        0.38,
+        0.48,
+        0.38
+      ],
+      "shade": "neutral_c"
+    },
+    {
+      "id": "head_wide",
+      "label": "宽头",
+      "size": [
+        0.46,
+        0.4,
+        0.44
+      ],
+      "shade": "neutral_d"
+    }
+  ],
+  "face_cover": [
+    {
+      "id": "cover_none",
+      "label": "无遮挡",
+      "size": [
+        0,
+        0,
+        0
+      ],
+      "opacity": 0.0
+    },
+    {
+      "id": "cover_mask",
+      "label": "半面罩",
+      "size": [
+        0.44,
+        0.2,
+        0.06
+      ],
+      "offset": [
+        0,
+        -0.05,
+        0.21
+      ],
+      "opacity": 0.85
+    },
+    {
+      "id": "cover_scarf",
+      "label": "围巾遮至鼻下",
+      "size": [
+        0.48,
+        0.22,
+        0.1
+      ],
+      "offset": [
+        0,
+        -0.1,
+        0.19
+      ],
+      "opacity": 0.7
+    },
+    {
+      "id": "cover_visor",
+      "label": "护目片",
+      "size": [
+        0.46,
+        0.1,
+        0.05
+      ],
+      "offset": [
+        0,
+        0.06,
+        0.21
+      ],
+      "opacity": 0.6
+    },
+    {
+      "id": "cover_gauze",
+      "label": "纱布",
+      "size": [
+        0.4,
+        0.16,
+        0.05
+      ],
+      "offset": [
+        0,
+        -0.08,
+        0.2
+      ],
+      "opacity": 0.75
+    }
+  ],
+  "torso": [
+    {
+      "id": "torso_straight",
+      "label": "直身",
+      "size": [
+        0.46,
+        0.58,
+        0.26
+      ]
+    },
+    {
+      "id": "torso_broad",
+      "label": "宽肩",
+      "size": [
+        0.54,
+        0.56,
+        0.28
+      ]
+    },
+    {
+      "id": "torso_narrow",
+      "label": "窄身",
+      "size": [
+        0.4,
+        0.6,
+        0.24
+      ]
+    },
+    {
+      "id": "torso_stoop",
+      "label": "前倾",
+      "size": [
+        0.46,
+        0.56,
+        0.26
+      ],
+      "lean": 0.12
+    },
+    {
+      "id": "torso_heavy",
+      "label": "厚实",
+      "size": [
+        0.52,
+        0.6,
+        0.32
+      ]
+    },
+    {
+      "id": "torso_slight",
+      "label": "单薄",
+      "size": [
+        0.38,
+        0.58,
+        0.22
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "id": "arms_normal",
+      "label": "普通",
+      "upper": [
+        0.11,
+        0.26,
+        0.11
+      ],
+      "lower": [
+        0.1,
+        0.24,
+        0.1
+      ]
+    },
+    {
+      "id": "arms_long",
+      "label": "偏长",
+      "upper": [
+        0.11,
+        0.3,
+        0.11
+      ],
+      "lower": [
+        0.1,
+        0.27,
+        0.1
+      ]
+    },
+    {
+      "id": "arms_thick",
+      "label": "粗壮",
+      "upper": [
+        0.14,
+        0.26,
+        0.14
+      ],
+      "lower": [
+        0.12,
+        0.24,
+        0.12
+      ]
+    },
+    {
+      "id": "arms_thin",
+      "label": "偏细",
+      "upper": [
+        0.09,
+        0.26,
+        0.09
+      ],
+      "lower": [
+        0.08,
+        0.24,
+        0.08
+      ]
+    },
+    {
+      "id": "arms_guarded",
+      "label": "内收",
+      "upper": [
+        0.11,
+        0.26,
+        0.11
+      ],
+      "lower": [
+        0.1,
+        0.24,
+        0.1
+      ],
+      "inward": 0.1
+    }
+  ],
+  "legs": [
+    {
+      "id": "legs_normal",
+      "label": "普通",
+      "upper": [
+        0.14,
+        0.32,
+        0.14
+      ],
+      "lower": [
+        0.12,
+        0.3,
+        0.12
+      ]
+    },
+    {
+      "id": "legs_long",
+      "label": "偏长",
+      "upper": [
+        0.14,
+        0.36,
+        0.14
+      ],
+      "lower": [
+        0.12,
+        0.34,
+        0.12
+      ]
+    },
+    {
+      "id": "legs_short",
+      "label": "偏短",
+      "upper": [
+        0.14,
+        0.28,
+        0.14
+      ],
+      "lower": [
+        0.12,
+        0.26,
+        0.12
+      ]
+    },
+    {
+      "id": "legs_wide_stance",
+      "label": "分腿站立",
+      "upper": [
+        0.14,
+        0.32,
+        0.14
+      ],
+      "lower": [
+        0.12,
+        0.3,
+        0.12
+      ],
+      "stance": 0.08
+    }
+  ],
+  "posture": [
+    {
+      "id": "posture_upright",
+      "label": "直立",
+      "lean": 0.0,
+      "head_tilt": 0.0
+    },
+    {
+      "id": "posture_hunched",
+      "label": "含胸",
+      "lean": 0.14,
+      "head_tilt": 0.1
+    },
+    {
+      "id": "posture_still",
+      "label": "僵直",
+      "lean": 0.0,
+      "head_tilt": 0.0,
+      "stiffness": 0.9
+    },
+    {
+      "id": "posture_shift",
+      "label": "重心偏移",
+      "lean": 0.05,
+      "head_tilt": -0.06,
+      "weight_shift": 0.12
+    },
+    {
+      "id": "posture_coiled",
+      "label": "蜷缩倾向",
+      "lean": 0.2,
+      "head_tilt": 0.16
+    }
+  ],
+  "clothing": [
+    {
+      "id": "cloth_coverall",
+      "label": "连体工装",
+      "shade": "work_a",
+      "thickness": 0.03,
+      "sleeve_len": "long",
+      "loose": 1.1
+    },
+    {
+      "id": "cloth_jacket",
+      "label": "夹克",
+      "shade": "work_b",
+      "thickness": 0.04,
+      "sleeve_len": "long",
+      "loose": 1.14
+    },
+    {
+      "id": "cloth_coat_long",
+      "label": "长外套",
+      "shade": "work_c",
+      "thickness": 0.05,
+      "sleeve_len": "long",
+      "loose": 1.16
+    },
+    {
+      "id": "cloth_apron",
+      "label": "围裙",
+      "shade": "work_d",
+      "thickness": 0.02,
+      "sleeve_len": "none",
+      "loose": 1.04
+    },
+    {
+      "id": "cloth_layered",
+      "label": "叠穿",
+      "shade": "work_e",
+      "thickness": 0.06,
+      "sleeve_len": "long",
+      "loose": 1.16
+    },
+    {
+      "id": "cloth_loose",
+      "label": "宽松",
+      "shade": "work_f",
+      "thickness": 0.05,
+      "oversized": 0.08,
+      "sleeve_len": "long",
+      "loose": 1.28
+    },
+    {
+      "id": "cloth_tunic",
+      "label": "束腰长衫",
+      "shade": "work_b",
+      "thickness": 0.035,
+      "sleeves": true,
+      "sleeve_len": "short",
+      "loose": 1.18
+    },
+    {
+      "id": "cloth_vest",
+      "label": "背心",
+      "shade": "work_c",
+      "thickness": 0.025,
+      "sleeves": false,
+      "sleeve_len": "none",
+      "loose": 1.06
+    },
+    {
+      "id": "cloth_overalls",
+      "label": "背带裤",
+      "shade": "work_e",
+      "thickness": 0.032,
+      "sleeves": true,
+      "sleeve_len": "long",
+      "loose": 1.12
+    },
+    {
+      "id": "cloth_coat_short",
+      "label": "短外套",
+      "shade": "work_d",
+      "thickness": 0.045,
+      "sleeves": true,
+      "sleeve_len": "long",
+      "loose": 1.14
+    },
+    {
+      "id": "cloth_labcoat",
+      "label": "白大褂",
+      "shade": "work_a",
+      "thickness": 0.04,
+      "sleeves": true,
+      "length": "knee",
+      "desc": "过膝开襟 + 内领",
+      "sleeve_len": "long",
+      "loose": 1.18
+    },
+    {
+      "id": "cloth_sweater",
+      "label": "粗针毛衣",
+      "shade": "work_c",
+      "thickness": 0.05,
+      "sleeves": true,
+      "length": "hip",
+      "desc": "领口松垮、袖口厚翻边",
+      "sleeve_len": "long",
+      "loose": 1.22
+    },
+    {
+      "id": "cloth_poncho",
+      "label": "斗篷罩衫",
+      "shade": "work_b",
+      "thickness": 0.045,
+      "sleeves": false,
+      "length": "flare",
+      "desc": "下摆喇叭形，侧缝开口",
+      "sleeve_len": "none",
+      "loose": 1.35
+    },
+    {
+      "id": "cloth_uniform",
+      "label": "军装式制服",
+      "shade": "work_e",
+      "thickness": 0.04,
+      "sleeves": true,
+      "length": "hip",
+      "desc": "肩章、双排扣、硬领",
+      "sleeve_len": "long",
+      "loose": 1.06
+    },
+    {
+      "id": "cloth_leather_apron",
+      "label": "皮围裙",
+      "shade": "work_e",
+      "thickness": 0.05,
+      "sleeves": false,
+      "length": "thigh",
+      "desc": "胸前皮兜、金属扣",
+      "sleeve_len": "none",
+      "loose": 1.04
+    },
+    {
+      "id": "cloth_scrubs",
+      "label": "手术服",
+      "shade": "work_d",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "hip",
+      "desc": "短袖 V 领，单色",
+      "sleeve_len": "short",
+      "loose": 1.06
+    },
+    {
+      "id": "cloth_hoodie",
+      "label": "连帽卫衣",
+      "shade": "work_b",
+      "thickness": 0.05,
+      "sleeves": true,
+      "length": "hip",
+      "desc": "帽子在后颈堆叠，前口袋",
+      "sleeve_len": "long",
+      "loose": 1.24
+    },
+    {
+      "id": "cloth_shirt_rolled",
+      "label": "卷袖衬衫",
+      "shade": "work_c",
+      "thickness": 0.03,
+      "sleeves": true,
+      "length": "hip",
+      "desc": "袖子推到肘上，露小臂",
+      "sleeve_len": "elbow",
+      "loose": 1.12
+    },
+    {
+      "id": "cloth_quilted_vest",
+      "label": "绗缝马甲",
+      "shade": "work_d",
+      "thickness": 0.045,
+      "sleeves": false,
+      "length": "chest",
+      "desc": "菱格纹理、无袖",
+      "sleeve_len": "none",
+      "loose": 1.1
+    },
+    {
+      "id": "cloth_hi_vis",
+      "label": "高可视工装",
+      "shade": "work_a",
+      "thickness": 0.04,
+      "sleeves": true,
+      "length": "hip",
+      "desc": "反光条带、贴袋",
+      "sleeve_len": "short",
+      "loose": 1.1
+    },
+    {
+      "id": "cloth_cloak_patch",
+      "label": "补丁斗篷",
+      "shade": "work_e",
+      "thickness": 0.05,
+      "sleeves": false,
+      "length": "flare",
+      "desc": "下摆补丁块、破口",
+      "sleeve_len": "none",
+      "loose": 1.32
+    },
+    {
+      "id": "cloth_puffer",
+      "label": "短羽绒",
+      "shade": "work_d",
+      "thickness": 0.06,
+      "sleeves": true,
+      "length": "hip",
+      "desc": "横向分格鼓包",
+      "sleeve_len": "long",
+      "loose": 1.28
+    },
+    {
+      "id": "cloth_flower_shirt",
+      "label": "印花衬衫",
+      "shade": "work_c",
+      "thickness": 0.03,
+      "sleeves": true,
+      "length": "waist",
+      "desc": "大花块满身，短袖外翻",
+      "mood": "花哨",
+      "sleeve_len": "short",
+      "loose": 1.08
+    },
+    {
+      "id": "cloth_circus_stripe",
+      "label": "条纹马戏衫",
+      "shade": "work_b",
+      "thickness": 0.04,
+      "sleeves": true,
+      "length": "hip",
+      "desc": "粗横条 + 泡泡袖",
+      "mood": "轻浮",
+      "sleeve_len": "short",
+      "loose": 1.1
+    },
+    {
+      "id": "cloth_sequin_cape",
+      "label": "亮片短披风",
+      "shade": "work_d",
+      "thickness": 0.04,
+      "sleeves": false,
+      "length": "cape",
+      "desc": "肩部外扩一圈，闪色镶边",
+      "mood": "张扬",
+      "sleeve_len": "none",
+      "loose": 1.3
+    },
+    {
+      "id": "cloth_suspenders",
+      "label": "吊带工装",
+      "shade": "work_a",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "hip",
+      "desc": "两条粗背带，露出内衬",
+      "mood": "随意",
+      "sleeve_len": "none",
+      "loose": 1.02
+    },
+    {
+      "id": "cloth_bathrobe",
+      "label": "浴袍长袍",
+      "shade": "work_c",
+      "thickness": 0.045,
+      "sleeves": true,
+      "length": "knee",
+      "desc": "宽腰带、大翻领、过膝",
+      "mood": "散漫",
+      "sleeve_len": "long",
+      "loose": 1.26
+    },
+    {
+      "id": "cloth_fringe_poncho",
+      "label": "流苏斗篷",
+      "shade": "work_e",
+      "thickness": 0.045,
+      "sleeves": false,
+      "length": "flare",
+      "desc": "下摆一圈垂条，走路会晃",
+      "mood": "跳脱",
+      "sleeve_len": "none",
+      "loose": 1.34
+    },
+    {
+      "id": "cloth_skirt_pleated",
+      "label": "百褶裙",
+      "shade": "work_c",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "knee",
+      "desc": "竖向褶条，长度到膝上",
+      "mood": "轻快",
+      "sleeve_len": "none",
+      "loose": 1.12
+    },
+    {
+      "id": "cloth_skirt_long",
+      "label": "长裙",
+      "shade": "work_e",
+      "thickness": 0.035,
+      "sleeves": false,
+      "length": "ankle",
+      "desc": "垂到脚踝，走动时摆动最大",
+      "mood": "沉静",
+      "sleeve_len": "none",
+      "loose": 1.16
+    },
+    {
+      "id": "cloth_skirt_a_line",
+      "label": "A 字裙",
+      "shade": "work_b",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "knee",
+      "desc": "上窄下宽，最百搭",
+      "mood": "日常",
+      "sleeve_len": "none",
+      "loose": 1.14
+    },
+    {
+      "id": "cloth_dress_floral",
+      "label": "碎花连衣裙",
+      "shade": "work_c",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "knee",
+      "desc": "上身 + 喇叭裙摆",
+      "mood": "花哨",
+      "sleeve_len": "cap",
+      "loose": 1.12
+    },
+    {
+      "id": "cloth_tutu",
+      "label": "蓬蓬裙",
+      "shade": "work_d",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "mini",
+      "desc": "多层纱，刻意夸张",
+      "mood": "跳脱",
+      "sleeve_len": "none",
+      "loose": 1.2
+    },
+    {
+      "id": "cloth_dress_slip",
+      "label": "吊带裙",
+      "shade": "work_e",
+      "thickness": 0.025,
+      "sleeves": false,
+      "length": "knee",
+      "desc": "细肩带 + 直筒裙",
+      "mood": "散漫",
+      "sleeve_len": "none",
+      "loose": 1.04
+    },
+    {
+      "id": "cloth_apron_frill",
+      "label": "荷叶边围裙",
+      "shade": "work_a",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "thigh",
+      "desc": "装饰性围裙，边一圈褶",
+      "mood": "整洁",
+      "sleeve_len": "none",
+      "loose": 1.06
+    },
+    {
+      "id": "cloth_sash",
+      "label": "宽带腰封",
+      "shade": "work_d",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "waist",
+      "desc": "明确分割上下身",
+      "mood": "利落",
+      "sleeve_len": "none",
+      "loose": 1.0
+    },
+    {
+      "id": "cloth_scarf",
+      "label": "围巾",
+      "shade": "work_c",
+      "thickness": 0.03,
+      "sleeves": false,
+      "length": "neck",
+      "desc": "绕颈一圈 + 垂下一条",
+      "mood": "温和",
+      "sleeve_len": "none",
+      "loose": 1.0
+    },
+    {
+      "id": "cloth_corsage",
+      "label": "胸花别针",
+      "shade": "work_b",
+      "thickness": 0.02,
+      "sleeves": false,
+      "length": "pin",
+      "desc": "小面积高对比装饰",
+      "mood": "花哨",
+      "sleeve_len": "none",
+      "loose": 1.0
+    }
+  ],
+  "accessory": [
+    {
+      "id": "acc_none",
+      "label": "无"
+    },
+    {
+      "id": "acc_lanyard",
+      "label": "挂绳工牌",
+      "attach": "neck",
+      "size": [
+        0.1,
+        0.14,
+        0.02
+      ]
+    },
+    {
+      "id": "acc_shoulder_bag",
+      "label": "单肩包",
+      "attach": "torso_side",
+      "size": [
+        0.1,
+        0.22,
+        0.18
+      ]
+    },
+    {
+      "id": "acc_tool_belt",
+      "label": "工具带",
+      "attach": "waist",
+      "size": [
+        0.46,
+        0.08,
+        0.28
+      ]
+    },
+    {
+      "id": "acc_notebook",
+      "label": "手持本册",
+      "attach": "hand_r",
+      "size": [
+        0.14,
+        0.18,
+        0.03
+      ]
+    },
+    {
+      "id": "acc_cup",
+      "label": "手持杯",
+      "attach": "hand_l",
+      "size": [
+        0.08,
+        0.11,
+        0.08
+      ]
+    },
+    {
+      "id": "acc_headset",
+      "label": "耳机挂颈",
+      "attach": "neck",
+      "size": [
+        0.3,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": "acc_bandage",
+      "label": "手部包扎",
+      "attach": "hand_l",
+      "size": [
+        0.12,
+        0.1,
+        0.12
+      ]
+    }
+  ],
+  "shades": {
+    "neutral_a": "#8c8478",
+    "neutral_b": "#8e8a80",
+    "neutral_c": "#857d72",
+    "neutral_d": "#918a7e",
+    "work_a": "#5f6f68",
+    "work_b": "#4d5d63",
+    "work_c": "#5a5548",
+    "work_d": "#6b6155",
+    "work_e": "#4a5350",
+    "work_f": "#575f58"
+  },
+  "hair": [
+    {
+      "id": "hair_shaved",
+      "label": "剃短",
+      "shape": "cap",
+      "length": 0.02,
+      "volume": 0.02,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "贴头皮"
+    },
+    {
+      "id": "hair_crop",
+      "label": "寸头",
+      "shape": "cap",
+      "length": 0.05,
+      "volume": 0.05,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "短硬"
+    },
+    {
+      "id": "hair_part",
+      "label": "分头",
+      "shape": "split",
+      "length": 0.08,
+      "volume": 0.09,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.05,
+      "desc": "一侧分"
+    },
+    {
+      "id": "hair_bowl",
+      "label": "盖碗",
+      "shape": "bowl",
+      "length": 0.1,
+      "volume": 0.12,
+      "cover_ears": true,
+      "cover_neck": false,
+      "cover_face": 0.1,
+      "desc": "齐耳"
+    },
+    {
+      "id": "hair_long_straight",
+      "label": "长直",
+      "shape": "drape",
+      "length": 0.34,
+      "volume": 0.08,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.15,
+      "desc": "过肩直发"
+    },
+    {
+      "id": "hair_long_wavy",
+      "label": "长卷",
+      "shape": "drape_wave",
+      "length": 0.32,
+      "volume": 0.14,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.15,
+      "desc": "波形"
+    },
+    {
+      "id": "hair_ponytail",
+      "label": "马尾",
+      "shape": "tail_back",
+      "length": 0.26,
+      "volume": 0.07,
+      "cover_ears": true,
+      "cover_neck": false,
+      "cover_face": 0.05,
+      "desc": "后束"
+    },
+    {
+      "id": "hair_bun",
+      "label": "发髻",
+      "shape": "bun",
+      "length": 0.09,
+      "volume": 0.1,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "盘起"
+    },
+    {
+      "id": "hair_braid",
+      "label": "辫子",
+      "shape": "braid",
+      "length": 0.3,
+      "volume": 0.06,
+      "cover_ears": true,
+      "cover_neck": false,
+      "cover_face": 0.05,
+      "desc": "单辫"
+    },
+    {
+      "id": "hair_curly",
+      "label": "卷毛",
+      "shape": "curly",
+      "length": 0.12,
+      "volume": 0.18,
+      "cover_ears": true,
+      "cover_neck": false,
+      "cover_face": 0.1,
+      "desc": "蓬松"
+    },
+    {
+      "id": "hair_hood",
+      "label": "兜帽",
+      "shape": "hood",
+      "length": 0.14,
+      "volume": 0.22,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.35,
+      "desc": "遮住大半"
+    },
+    {
+      "id": "hair_undercut",
+      "label": "两侧剃",
+      "shape": "undercut",
+      "length": 0.1,
+      "volume": 0.11,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.05,
+      "desc": "上长下短"
+    },
+    {
+      "id": "hair_grey_streak",
+      "label": "花白",
+      "shape": "split",
+      "length": 0.09,
+      "volume": 0.09,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.05,
+      "desc": "混色"
+    },
+    {
+      "id": "hair_tied_low",
+      "label": "低束",
+      "shape": "tail_low",
+      "length": 0.22,
+      "volume": 0.06,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.0,
+      "desc": "颈后"
+    },
+    {
+      "id": "hair_bob",
+      "label": "齐耳短发",
+      "shape": "bob",
+      "length": 0.1,
+      "volume": 0.08,
+      "cover_ears": true,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "耳下齐平，发尾内扣"
+    },
+    {
+      "id": "hair_topknot",
+      "label": "顶髻",
+      "shape": "knot",
+      "length": 0.06,
+      "volume": 0.07,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "头顶一枚小髻"
+    },
+    {
+      "id": "hair_headscarf",
+      "label": "头巾",
+      "shape": "scarf",
+      "length": 0.0,
+      "volume": 0.06,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.0,
+      "desc": "织物包住头发并垂到颈后"
+    },
+    {
+      "id": "hair_crew_fade",
+      "label": "寸头渐层",
+      "shape": "fade",
+      "length": 0.03,
+      "volume": 0.03,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "两侧推短、顶部略长，帽檐下不翘",
+      "sex": "any"
+    },
+    {
+      "id": "hair_slick_back",
+      "label": "后梳背头",
+      "shape": "slick",
+      "length": 0.04,
+      "volume": 0.05,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "顶部向后压，露出额头与眉",
+      "sex": "any"
+    },
+    {
+      "id": "hair_side_part_long",
+      "label": "侧分长发",
+      "shape": "long",
+      "length": 0.3,
+      "volume": 0.09,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.0,
+      "desc": "侧分刘海 + 过肩直发",
+      "sex": "female"
+    },
+    {
+      "id": "hair_afro",
+      "label": "蓬松卷",
+      "shape": "afro",
+      "length": 0.1,
+      "volume": 0.13,
+      "cover_ears": true,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "半径大于头宽的球状体积",
+      "sex": "any"
+    },
+    {
+      "id": "hair_dreads",
+      "label": "脏辫",
+      "shape": "dreads",
+      "length": 0.26,
+      "volume": 0.07,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.0,
+      "desc": "4~6 条下垂辫束，带分隔",
+      "sex": "any"
+    },
+    {
+      "id": "hair_buzz_grey",
+      "label": "花白寸头",
+      "shape": "buzz",
+      "length": 0.02,
+      "volume": 0.02,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "极短 + 灰白挑染",
+      "sex": "any"
+    },
+    {
+      "id": "hair_twin_braids",
+      "label": "双辫",
+      "shape": "twin",
+      "length": 0.24,
+      "volume": 0.06,
+      "cover_ears": true,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "两侧各一条辫，垂到肩",
+      "sex": "female"
+    },
+    {
+      "id": "hair_undercut_pompadour",
+      "label": "铲青背头",
+      "shape": "pompadour",
+      "length": 0.05,
+      "volume": 0.06,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "两侧刮净 + 顶部前卷",
+      "sex": "any"
+    },
+    {
+      "id": "hair_shaved_scar",
+      "label": "剃光带疤",
+      "shape": "shaved",
+      "length": 0.0,
+      "volume": 0.0,
+      "cover_ears": false,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "光头 + 一道浅色疤",
+      "sex": "any"
+    },
+    {
+      "id": "hair_kerchief",
+      "label": "方巾包头",
+      "shape": "kerchief",
+      "length": 0.03,
+      "volume": 0.05,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.0,
+      "desc": "额前折角 + 后脑露短发",
+      "sex": "any"
+    },
+    {
+      "id": "hair_messy_medium",
+      "label": "蓬乱中长",
+      "shape": "messy",
+      "length": 0.16,
+      "volume": 0.09,
+      "cover_ears": true,
+      "cover_neck": false,
+      "cover_face": 0.0,
+      "desc": "不规则碎发遮耳",
+      "sex": "any"
+    },
+    {
+      "id": "hair_long_braid",
+      "label": "长发编辫",
+      "shape": "braid_long",
+      "length": 0.34,
+      "volume": 0.06,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.0,
+      "desc": "一条自后脑垂下的编发",
+      "sex": "female"
+    },
+    {
+      "id": "hair_half_up",
+      "label": "半扎长发",
+      "shape": "half_up",
+      "length": 0.3,
+      "volume": 0.08,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.0,
+      "desc": "上半束起、下半披肩",
+      "sex": "female"
+    },
+    {
+      "id": "hair_floor",
+      "label": "及地长发",
+      "shape": "floor",
+      "length": 1.36,
+      "volume": 0.1,
+      "cover_ears": true,
+      "cover_neck": true,
+      "cover_face": 0.0,
+      "desc": "垂到脚面的极长发，多层发束",
+      "sex": "any"
+    }
+  ],
+  "hair_colors": [
+    {
+      "id": "hair_black",
+      "label": "乌黑",
+      "color": "1b1714"
+    },
+    {
+      "id": "hair_soft_black",
+      "label": "柔黑",
+      "color": "2a2320"
+    },
+    {
+      "id": "hair_dark_brown",
+      "label": "深褐",
+      "color": "3a2a1e"
+    },
+    {
+      "id": "hair_chestnut",
+      "label": "栗棕",
+      "color": "5a3a26"
+    },
+    {
+      "id": "hair_auburn",
+      "label": "红棕",
+      "color": "6e3524"
+    },
+    {
+      "id": "hair_ash",
+      "label": "亚麻灰",
+      "color": "7a7068"
+    },
+    {
+      "id": "hair_grey",
+      "label": "花白",
+      "color": "9a958e"
+    },
+    {
+      "id": "hair_white",
+      "label": "银白",
+      "color": "c8c4bc"
+    },
+    {
+      "id": "hair_honey",
+      "label": "蜂蜜金",
+      "color": "a87a3e"
+    },
+    {
+      "id": "hair_sand",
+      "label": "沙金",
+      "color": "c09a5e"
+    }
+  ],
+  "body_dims": {
+    "note": "四维度三档自由组合，不做二元绑定。数值是相对基准的倍率。",
+    "shoulder_width": [
+      {
+        "id": "sw_narrow",
+        "label": "窄肩",
+        "mult": 0.86
+      },
+      {
+        "id": "sw_mid",
+        "label": "中肩",
+        "mult": 1.0
+      },
+      {
+        "id": "sw_broad",
+        "label": "宽肩",
+        "mult": 1.14
+      }
+    ],
+    "hip_width": [
+      {
+        "id": "hw_narrow",
+        "label": "窄髂",
+        "mult": 0.88
+      },
+      {
+        "id": "hw_mid",
+        "label": "中髂",
+        "mult": 1.0
+      },
+      {
+        "id": "hw_broad",
+        "label": "宽髂",
+        "mult": 1.12
+      }
+    ],
+    "chest_depth": [
+      {
+        "id": "cd_flat",
+        "label": "薄胸",
+        "mult": 0.82
+      },
+      {
+        "id": "cd_mid",
+        "label": "中胸",
+        "mult": 1.0
+      },
+      {
+        "id": "cd_deep",
+        "label": "厚胸",
+        "mult": 1.18
+      }
+    ],
+    "limb_girth": [
+      {
+        "id": "lg_thin",
+        "label": "细肢",
+        "mult": 0.86
+      },
+      {
+        "id": "lg_mid",
+        "label": "中肢",
+        "mult": 1.0
+      },
+      {
+        "id": "lg_thick",
+        "label": "粗肢",
+        "mult": 1.16
+      }
+    ]
+  },
+  "hair_highlights": [
+    {
+      "id": "hl_none",
+      "label": "无",
+      "style": "none"
+    },
+    {
+      "id": "hl_whole",
+      "label": "整头染",
+      "style": "whole"
+    },
+    {
+      "id": "hl_two_tone",
+      "label": "双色分区",
+      "style": "two_tone"
+    },
+    {
+      "id": "hl_streak",
+      "label": "单束挑染",
+      "style": "streak"
+    },
+    {
+      "id": "hl_tips",
+      "label": "发梢渐变",
+      "style": "tips"
+    }
+  ]
+}

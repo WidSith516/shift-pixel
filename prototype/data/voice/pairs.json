@@ -1,0 +1,146 @@
+{
+  "schema": "SHIFT-voice-v1",
+  "note": "同一件事的多套说法。institution 与 lived 指向同一事实，用词不同。界面并排显示，不合并。",
+  "pairs": [
+    {
+      "id": "assessment",
+      "fact": "外部对这段班次做评定",
+      "institution": {
+        "term": "评审",
+        "line": "评审按条款受理本轮成果；未达标项照实记录。",
+        "speaker_kind": "institution"
+      },
+      "lived": {
+        "term": "上面来查",
+        "line": "上面来人翻了一遍我们的登记本，问了几个名字。",
+        "speaker_kind": "resident"
+      },
+      "note": "同一件事。左边是写进档案的说法，右边是当时在场的人的说法。"
+    },
+    {
+      "id": "quota",
+      "fact": "本班次的可用份额",
+      "institution": {
+        "term": "编制与配额",
+        "line": "本段配额按编制核定，超额部分不予追认。",
+        "speaker_kind": "institution"
+      },
+      "lived": {
+        "term": "名额",
+        "line": "名额就那么几个，多出来的人不算数。",
+        "speaker_kind": "resident"
+      },
+      "note": "「不予追认」的意思是：你干了，但不记在你头上。"
+    },
+    {
+      "id": "isolation",
+      "fact": "限制某人的接触范围",
+      "institution": {
+        "term": "隔离观察",
+        "line": "出于秩序与安全考量，对当事人采取隔离观察，期限届满自动复核。",
+        "speaker_kind": "institution"
+      },
+      "lived": {
+        "term": "关起来",
+        "line": "他们把我关在一间里，说等通知。通知一直没来。",
+        "speaker_kind": "resident"
+      },
+      "note": "「自动复核」在两边读起来不是一回事。"
+    },
+    {
+      "id": "restriction",
+      "fact": "扣减或暂停某人的份额",
+      "institution": {
+        "term": "配给调整",
+        "line": "依绩效与在岗情况调整配给优先级。",
+        "speaker_kind": "institution"
+      },
+      "lived": {
+        "term": "少给饭",
+        "line": "这个月我的份少了。理由写在表上，我看不懂那张表。",
+        "speaker_kind": "resident"
+      },
+      "note": "表上写的是理由，肚子里感受到的是饿。"
+    },
+    {
+      "id": "records",
+      "fact": "把发生过的事写进档案",
+      "institution": {
+        "term": "归档",
+        "line": "事件按类别归档，作为后续评估依据。",
+        "speaker_kind": "institution"
+      },
+      "lived": {
+        "term": "被写进去",
+        "line": "我说的话被写成了另一句话。他们说我当时就是这个意思。",
+        "speaker_kind": "resident"
+      },
+      "note": "归档之后，谁的说法算数就定了。"
+    },
+    {
+      "id": "death",
+      "fact": "一名居民死亡",
+      "institution": {
+        "term": "减员",
+        "line": "本段发生减员，已按流程记录。",
+        "speaker_kind": "institution"
+      },
+      "lived": {
+        "term": "死了一个人",
+        "line": "他昨天还在走廊上跟我借火。今天名单上少了一个名字。",
+        "speaker_kind": "resident"
+      },
+      "note": "「减员」是一个数字变化。名字少一个不是。"
+    },
+    {
+      "id": "labor",
+      "fact": "居民完成的工作",
+      "institution": {
+        "term": "产出",
+        "line": "本段产出按工时折算，未在册时间不计。",
+        "speaker_kind": "institution"
+      },
+      "lived": {
+        "term": "干活",
+        "line": "我干了一整天，表上只记了两个钟头。剩下的是我自己的时间。",
+        "speaker_kind": "resident"
+      },
+      "note": "「未在册时间不计」——那份时间确实发生了，只是不算。"
+    },
+    {
+      "id": "supply",
+      "fact": "物资不足",
+      "institution": {
+        "term": "供给缺口",
+        "line": "本期供给存在缺口，已列入下期申报。",
+        "speaker_kind": "institution"
+      },
+      "lived": {
+        "term": "不够吃",
+        "line": "今天没有第二顿。下期申报跟我今晚饿不饿没关系。",
+        "speaker_kind": "resident"
+      },
+      "note": "申报周期比人的耐受期长。"
+    }
+  ],
+  "speakers": {
+    "institution": {
+      "display": "行政",
+      "prefix": "行政 / ",
+      "tone": "公文，无主语，用被动与条款",
+      "limits": "只对已经写进档案的部分负责"
+    },
+    "resident": {
+      "display": "在场者",
+      "prefix": "",
+      "tone": "具体，有身体，有第一人称",
+      "limits": "只知道自己那一段"
+    },
+    "observer": {
+      "display": "值班记录",
+      "prefix": "值班 / ",
+      "tone": "第三人称，只写看得见的动作",
+      "limits": "不解释动机"
+    }
+  }
+}

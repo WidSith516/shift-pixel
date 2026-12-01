@@ -1,0 +1,98 @@
+extends SceneTree
+## 决策层验收：合法性/意愿两层、防御接线、互助稀有高代价、疾病直接改权重。
+## 运行：godot --headless --path . --script tests/decision_layer_probe.gd
+
+const SIM_SCRIPT = preload("res://sim.gd")
+const DL_SCRIPT = preload("res://decision_layer.gd")
+
+var passes := 0
+var failures: Array = []
+
+func check(ok: bool, label: String) -> void:
+	if ok:
+		passes += 1
+		print("DL PASS | ", label)
+	else:
+		failures.append(label)
+		printerr("DL FAIL | ", label)
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func run() -> void:
+	# 1. 决策权重文件能加载
+	var dl = DL_SCRIPT.new()
+	dl.setup()
+	check(dl.loaded, "weights_loaded")
+	check(dl.defences.size() == 18, "defences_loaded:%d" % dl.defences.size())
+	check(dl.conditions.size() == 8, "conditions_loaded:%d" % dl.conditions.size())
+
+	# 2. 两层分离：隔离状态只允许申诉
+	var p := {
+		"id": "t1", "name": "测试", "dead": false, "unmet": 0, "solidarity": 20,
+		"fatigue": 30, "psyche": {"defense_id": "denial", "condition_id": "denial_none"},
+	}
+	var board := {"isolate": "t1", "records": "audit"}
+	var legal := dl.legal_candidates(p, {"task": "archive", "approach": "order"}, board)
+	check(not bool(legal["assigned"]["legal"]), "isolation_blocks_assigned")
+	check(bool(legal["refuse"]["legal"]), "isolation_allows_appeal")
+
+	# 3. 互助稀有性：solidarity 低时不可行
+	var p2 := {"id": "t2", "name": "测试2", "dead": false, "unmet": 0, "solidarity": 20, "fatigue": 20,
+		"psyche": {"defense_id": "denial", "condition_id": "x"}}
+	var legal2 := dl.legal_candidates(p2, {"task": "ration", "approach": "offer"}, {"records": "preserve"})
+	check(not bool(legal2["aid"]["legal"]), "aid_blocked_low_solidarity")
+
+	# 4. 互助门槛满足时可行
+	var p3 := {"id": "t3", "name": "测试3", "dead": false, "unmet": 3, "solidarity": 70, "fatigue": 40,
+		"psyche": {"defense_id": "reaction_formation", "condition_id": "x"}}
+	var legal3 := dl.legal_candidates(p3, {"task": "care", "approach": "offer"}, {"records": "preserve"})
+	check(bool(legal3["aid"]["legal"]), "aid_allowed_when_need_and_solidarity")
+
+	# 5. 疾病直接改意愿权重
+	var base := {"assigned": 50.0, "rest": 40.0, "aid": 30.0, "claim": 30.0, "refuse": 40.0}
+	var pd := {"id": "t4", "name": "测试4", "dead": false, "unmet": 0, "solidarity": 50, "fatigue": 40,
+		"psyche": {"defense_id": "", "condition_id": "somatic_expression"}}
+	var lgd := {}
+	for k in base:
+		lgd[k] = {"legal": true, "blocked_by": ""}
+	var w := dl.willingness(pd, {"task": "ration", "approach": "offer"}, {}, base, lgd, {})
+	check(float(w["rest"]) > 40.0, "condition_raises_rest:%.1f" % float(w["rest"]))
+	check(float(w["assigned"]) < 50.0, "condition_lowers_assigned:%.1f" % float(w["assigned"]))
+
+	# 6. 防御改意愿（激活态全额，未激活 35%）
+	var pa := {"id": "t5", "name": "测试5", "dead": false, "unmet": 0, "solidarity": 50, "fatigue": 40,
+		"psyche": {"defense_id": "somatizing", "condition_id": ""}}
+	var w_inactive := dl.willingness(pa, {"task": "ration", "approach": "offer"}, {}, base, lgd, {"active": {}})
+	var w_active := dl.willingness(pa, {"task": "ration", "approach": "offer"}, {}, base, lgd,
+		{"active": {"somatizing": {"intensity": 0.6}}})
+	check(float(w_active["rest"]) > float(w_inactive["rest"]), "active_defence_stronger")
+
+	# 7. sim 端到端：决策层已接入
+	var sim = SIM_SCRIPT.new()
+	sim.new_game(177162)
+	check(sim.decision_layer != null and sim.decision_layer.loaded, "sim_has_decision_layer")
+	var resident = sim.state.residents[0]
+	var cands := sim.decision_candidates(resident.id, {"task": "archive", "approach": "order"},
+		{"records": "audit"})
+	check(cands.size() == 5, "five_candidates:%d" % cands.size())
+	var has_legal_flag := true
+	for c in cands:
+		if not c.has("legal"):
+			has_legal_flag = false
+	check(has_legal_flag, "candidates_have_legal_flag")
+	check(not sim.last_explanation.is_empty(), "explanation_generated")
+
+	# 8. 防御接线：事件会写入 defense_state
+	sim._feed_defence_events(resident, {"task": "archive", "approach": "force"}, {"records": "audit"}, 1)
+	check(resident.has("defense_state"), "defense_state_created")
+	var de = sim._defence()
+	check(de != null, "defence_engine_loaded")
+
+	# 9. 可见层
+	var vis := sim.defence_visible(resident.id)
+	check(vis.has("layer"), "visible_layer_exists:%d" % int(vis.get("layer", -1)))
+
+	print("DL_SUMMARY_JSON ", JSON.stringify({"passes": passes, "failures": failures.size()}))
+	print("DL SUMMARY | passes=%d failures=%d" % [passes, failures.size()])
+	quit(0 if failures.is_empty() else 1)

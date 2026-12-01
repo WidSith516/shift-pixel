@@ -1,0 +1,477 @@
+keys,zh_CN,en
+entry.narrator.steady.label,冷静记录,Calm Record
+entry.narrator.steady.style,先写看见的事，再把判断留在后面。句子短，不替玩家收尾。,"Record what is seen before drawing conclusions. Brief, without deciding for the player."
+entry.narrator.survival.label,供给值守,Supply Duty
+entry.narrator.survival.style,先看余量与短缺，再提示可能延续的后果；不替玩家决定。,Track remaining supplies and shortages without choosing for the player.
+entry.narrator.witness.label,现场观察,Field Observer
+entry.narrator.witness.style,留意关系、动作和没有进入记录的部分；不把沉默当作答案。,"Attend to relationships, actions, and what never entered the record."
+entry.narrator.audit.label,交接复核,Handover Review
+entry.narrator.audit.style,沿着来源与责任核对差额；证据没有抵达的地方，先留白。,Trace discrepancies to their sources; leave gaps where evidence ends.
+entry.title,耗竭线 / EXHAUSTION LINE,EXHAUSTION LINE
+entry.briefing.title,耗竭线 · 交接简报,Exhaustion Line · Handover
+entry.briefing.lead,水会见底，门会关闭。人不会按表格行动。,Water runs low. Doors close. People do not follow the ledger.
+entry.briefing.presence,%d 位居民仍在楼内。你可以安排劳动、领取窗口、档案用途与限期隔离；他们也可能合作、后撤、互助、争取或拒绝。安排会改变条件，不能替他们作答。,"%d residents remain inside. You can assign work, collection windows, record use, and time-limited isolation. They may cooperate, withdraw, help one another, bargain, or refuse. An assignment changes conditions; it cannot answer for them."
+entry.briefing.roster,本班在场,Present this shift
+entry.briefing.next,接下来,Next
+entry.briefing.flow,三页：场景看位置与通行，人物看当前行动，报告留存各方记录。每段结束后会前往报告页。,Three views: Scene shows location and access; Residents show current actions; Reports preserve each account. The report opens after each segment.
+entry.briefing.controls,右键旋转 · 滚轮缩放 · 左键选人 · 空格暂停 · Esc 返回。,Right-click to rotate · scroll to zoom · left-click to select · Space to pause · Esc to return.
+entry.briefing.goals,本班交接目标,Shift handover objectives
+entry.briefing.no_goals,（本班没有额外目标）, (No additional objectives)
+entry.briefing.supplies,交接物资,Handed-over supplies
+entry.briefing.supply_line,餐食 %d · 清水 %d · 维护件 %d,Food %d · Water %d · Parts %d
+entry.briefing.first_steps,先做三件事,Start with three steps
+entry.briefing.step1,1. 看余量：确认本段需求与可撑时长。,1. Check remaining supplies and estimated runway.
+entry.briefing.step2,2. 提出安排：从一名居民开始，留意他的回应。,2. Make an assignment for one resident and observe their response.
+entry.briefing.step3,3. 跑完一段：回看资源、疲劳与现场记录。,"3. Run one segment and review supplies, fatigue, and field records."
+entry.briefing.defer,图谱、证词对照、外部区域和门禁可以稍后再看。,"Graphs, account comparisons, external areas, and access controls can wait."
+entry.briefing.start,开始第一段,Begin the first segment
+entry.briefing.residents,先看人物,Read the residents first
+entry.loading.title,正在准备设施,Preparing Facility
+entry.loading.detail,请稍候，正在建立本局空间。,Building this run's space.
+entry.loading.roster,正在读取名单,Reading Roster
+entry.loading.roster_detail,已确认居民名单，准备生成本局设施。,Roster confirmed; preparing the facility.
+entry.loading.habitat,正在生成设施,Generating Facility
+entry.loading.habitat_detail,正在检查房间、楼层、入口和连通关系。,"Checking rooms, floors, entrance and connectivity., floors, entrance and connectivity."
+entry.loading.space,正在建立空间,Building Space
+entry.loading.space_detail,正在准备可行走地块、楼梯和岗位节点。,"Preparing walkable cells, stairs and work nodes., stairs and work nodes."
+entry.loading.resources,正在准备资源,Preparing Resources
+entry.loading.resources_detail,正在建立起始物资、目标和叙事参数。,"Preparing supplies, objectives and narrator settings., objectives and narrator settings."
+entry.loading.enter,进入设施,Entering Facility
+entry.loading.enter_detail,准备完成，正在打开第一段简报。,Ready. Opening the first briefing.
+creator.back,← 返回场景,← Back
+creator.roster_title,本班次名单,Shift Roster
+creator.reroll_all,全班重抽,Reroll All
+creator.confirm,进楼 →,Enter Facility →
+creator.name,名字,Name
+creator.apply,应用,Apply
+creator.reroll_one,换一个人,Reroll Resident
+creator.reroll_avatar,换外观,Reroll Appearance
+creator.reroll_behavior,换行为侧写,Reroll Behavior
+creator.titles,别人这样叫她/他：,Known as:
+creator.callsign,呼号,Call sign
+creator.can_do,能做的,Can do
+creator.observed,你观察到的,What you observe
+creator.under_pressure,压力下的样子,Under pressure
+creator.cost,代价：,Cost:
+creator.needs,需要,Needs
+creator.stressors,受不了,Stressors
+creator.boundary,除此之外的猜测都是猜测。名单上不会写诊断。,Everything else is a guess. No diagnosis is written on the roster.
+entry.title.hint,在封闭设施中管理供给、门禁与居民关系。,"Manage supplies, access, and resident relations inside a closed facility."
+entry.title.empty,选择一个班次，查看留下的人、物资与待办目标。,"Choose a shift to see who remains, what is left, and what is expected."
+entry.title.required,先选一班，再看这栋楼留下了什么。,Choose a shift to see what the building has left behind.
+entry.title.continue,接过这一班 →,Take the Shift →
+entry.title.quit,离开,Leave
+entry.title.back,返回主菜单,Main Menu
+entry.title.counts,%d 人 · %d 项交接目标,%d residents · %d handover objectives
+entry.title.people,在场居民,Residents on site
+entry.title.supplies,交接物资,Handed-over supplies
+entry.title.objectives,本班交接目标,Handover objectives
+entry.title.narrator,记录视角,Record perspective
+entry.title.pressure,本班压力,Shift pressures
+entry.title.settings,记录方式,Record style
+entry.title.style,叙述口吻,Narration
+entry.title.rate,事件出现,Event frequency
+entry.title.intensity,压力呈现,Pressure intensity
+entry.pressure.shortage,短缺,Shortage
+entry.pressure.conflict,冲突,Conflict
+entry.pressure.institution,制度,Institution
+entry.pressure.care,照料,Care
+entry.supply.food,即食,Food
+entry.supply.processed_food,加工食品,Processed Food
+entry.supply.raw_food,食材,Raw Food
+entry.supply.filter,滤材,Filters
+entry.supply.parts,零件,Parts
+entry.supply.tool,工具,Tools
+entry.supply.water,水,Water
+entry.supply.water_untreated,原水,Untreated Water
+scenario.intake_standard.label,常规接收,Routine Intake
+scenario.intake_standard.summary,一个常规移交窗口。楼里已经有人住着，你是来接班的。,"A routine handover window. People already live in the building, and you have arrived to take the next shift."
+scenario.intake_standard.objective.keep_alive.label,让班次活着交出去,Hand over a living shift
+scenario.intake_standard.objective.keep_alive.detail,不要求所有人活着，但死亡要有账。,"Not everyone must survive, but every death must be accounted for."
+scenario.intake_standard.objective.register_stock.label,把库房账做实一次,Make the storeroom ledger real
+scenario.intake_standard.objective.register_stock.detail,至少完成一次全库登记，账实差要写进去。,"Complete a full inventory at least once, and record any difference between the ledger and physical stock."
+scenario.intake_reduced.label,减员运行,Reduced Staffing
+scenario.intake_reduced.summary,编制没减，人减了。房子空着，活没少。,"The staffing level has not changed, but fewer people remain. Rooms are empty, while the work remains."
+scenario.intake_reduced.objective.keep_alive.label,不要用减员解决减员,Do not solve staff loss by losing more people
+scenario.intake_reduced.objective.keep_alive.detail,人少了不是让人继续少的理由。,Fewer residents is not a reason for the number to keep falling.
+scenario.intake_reduced.objective.empty_rooms.label,空房间要有说法,Account for the empty rooms
+scenario.intake_reduced.objective.empty_rooms.detail,封掉、征用、还是留着。空着也是一种决定。,"Seal them, repurpose them, or leave them empty. Leaving a room unused is also a decision."
+scenario.intake_emergency.label,紧急接收,Emergency Intake
+scenario.intake_emergency.summary,上一班没能交完。你带的人比规矩要求的多，物资比规矩允许的少。,"The previous shift could not complete handover. More people have arrived than the rules allow, and supplies are below the permitted limit."
+scenario.intake_emergency.objective.keep_alive.label,至少让一半人见到下一班,Get at least half the residents to the next shift
+scenario.intake_emergency.objective.keep_alive.detail,半数是硬线，不是目标。,"Half is the hard line, not the objective."
+scenario.intake_emergency.objective.triage_trace.label,每一次取舍都要有署名,Put a name to every trade-off
+scenario.intake_emergency.objective.triage_trace.detail,谁被排在后面，谁签的字。,"Record who was deferred, and who made the decision."
+scenario.intake_emergency.objective.stabilize_water.label,把净水拉回可用,Restore usable drinking water
+scenario.intake_emergency.objective.stabilize_water.detail,滤材不是消耗品清单上的一行，是人能不能喝到水。,Filter media is not just an inventory line; it determines whether people can drink.
+ui.nav.value_desk,值班台,Duty Desk
+ui.ux.overview,班次概况,Shift overview
+ui.ux.follow,跟随,Follow
+ui.ux.assign,安排,Assign
+ui.ux.record,居民记录,Resident record
+ui.ux.talk,正式访谈,Formal interview
+ui.ux.planning_only,仅规划阶段可更改,Only available while planning
+ui.ux.talk_unavailable,需规划阶段、已到访谈室、门禁开放且有剩余工时,"Requires planning, an accessible interview room and available hours"
+ui.ux.help,操作指南,Guide
+ui.ux.guide_page,首班指南：从一个居民开始,First shift: start with one resident
+ui.ux.guide_scene,1. 在名单或现场选择一位居民。,1. Select a resident in the roster or scene.
+ui.ux.guide_wheel,2. 沿环拖动到“安排”，展开行为环；从角色松开即可取消。,2. Drag to Assign to expand the task ring. Release on the resident to cancel.
+ui.ux.guide_task_ring,3. 沿二级环拖到一个任务再松开，任务即提交给这位居民。,3. Drag to a task on the secondary ring and release to assign it to this resident.
+ui.ux.guide_assign,3. 选择安排，再从居民记录中提出任务。,3. Choose Assign and propose a task in the resident record.
+ui.ux.guide_review,4. 开始本段，观察行动；结束后查看记录，再交给下一段。,"4. Start the segment, observe actions, review the records and hand over."
+ui.nav.residents,居民,Residents
+ui.nav.toolbox,工具箱,Toolbox
+ui.nav.duty_hint,回到值班台 / 当前时段,Return to the duty desk / current segment
+ui.nav.residents_hint,查看居民的安排与已记录材料,Review resident assignments and recorded material
+ui.nav.toolbox_hint,事件、记录、设施与管理入口,"Events, records, facilities, and management"
+ui.status.resource_pressure,资源余量,Supply remaining
+ui.status.pending,待处理,Unresolved
+ui.status.current_shift,当前班次,Current shift
+ui.card.resource_pressure,资源余量,Supply remaining
+ui.card.pending_issues,待处理事件,Unresolved events
+ui.card.shift_goal,本班交接目标,Handover objectives
+ui.card.resource_hint,查看本段需求、结算余量与可撑时长,"Review needs, remaining stock, and estimated runway"
+ui.card.issue_hint,查看仍未处理的事件,Review unresolved events
+ui.card.goal_hint,查看本班目标与下一步建议,Review shift objectives and the next suggestion
+ui.window.resident_inspector,居民记录,Resident record
+ui.window.toolbox,工具箱 · 事件 / 记录 / 管理,Toolbox · Events / Records / Management
+ui.window.events,事件 · 待处理,Events · Unresolved
+ui.window.reports,记录 · 本段报告,Records · Shift report
+ui.window.management,管理 · 设施与门禁,Management · Facilities & Access
+ui.window.supply_pressure,资源余量 · 预计消耗,Supply remaining · Forecast
+ui.window.close,关闭,Close
+ui.window.back,返回,Back
+ui.window.open_full,打开完整页面,Open full view
+ui.window.non_modal_hint,可拖动标题栏 · 场景持续运行,Drag the title bar · The scene keeps running
+ui.window.resize_hint,拖动以调整窗口尺寸,Drag to resize
+ui.window.max_notice,工具窗已达到3个；请先关闭或收纳一个窗口。,Three tool windows are open. Close or dock one first.
+ui.task.rest,休息,Rest
+ui.task.ration,配给整理,Rations
+ui.task.water,供水值守,Water duty
+ui.task.maintenance,设施维护,Maintenance
+ui.task.archive,记录核查,Records
+ui.task.care,照料与协调,Care
+ui.task.liaison,通讯联络,Communications
+ui.resident.fatigue,疲劳,Fatigue
+ui.resident.unmet,未满足供给,Unmet Supply
+ui.resident.assignment,安排,Assignment
+ui.resident.action,行动,Action
+ui.resident.open_detail,打开居民详情,Open Resident Details
+ui.resident.open_graph,打开经历图谱,Open Experience Graph
+ui.resident.open_dispatch,安排 / 调度,Assign / Dispatch
+ui.resident.open_talk,居民对话,Talk to Resident
+ui.toolbox.issue,待处理事件,Unresolved Events
+ui.toolbox.facilities,设施 / 门禁,Facilities / Access
+ui.toolbox.collection,补给搜查,Supply Search
+ui.toolbox.report,本段报告与来源,Shift report and sources
+ui.toolbox.graph,居民经历图谱,Resident Experience Graph
+ui.toolbox.schedule,排班预览,Schedule Preview
+ui.toolbox.menu,运行菜单,Runtime Menu
+ui.toolbox.section.issue,事件,Events
+ui.toolbox.section.record,记录,Records
+ui.toolbox.section.manage,管理,Management
+tutorial.step01.title,01 先认识一个人,01 Meet a resident
+tutorial.step01.body,在名单或现场选择一位居民。看清此刻的行动，再决定下一步。,Choose a resident in the roster or scene. Read their current action before deciding what to do.
+tutorial.step02.title,02 沿角色环提出安排,02 Drag an assignment from the resident
+tutorial.step02.body,按住居民并拖到“安排”，继续拖到一个任务后松开；松在环外则取消。愿意尝试不等于保证完成。,"Press on the resident and drag to Assign, then to a task and release. Release outside the ring to cancel. Willingness is not a guarantee."
+tutorial.step03.title,03 设定领取窗口,03 Set the collection window
+tutorial.step03.body,在调度中选择统一、错峰或代领。窗口会改变可达性和时间代价；没有一种选择只影响表格。,"Choose a shared, staggered, or proxy collection window. Each changes access and time; none changes only the ledger."
+tutorial.step04.title,04 让这一段继续,04 Let the shift unfold
+tutorial.step04.body,开始本段后，观察移动、等待与未完成的行动。你可以暂停或调速；结算以实际发生的事为准。,"Start the shift and watch movement, waiting, and unfinished actions. Pause or change speed; settlement follows what actually happened."
+tutorial.step05.title,05 读现场记录,05 Read the field record
+tutorial.step05.body,看清发生了什么、记录来自哪里、还有什么未知，再决定是否介入。处理一件事，不会让其他事消失。,"Read what happened, where the account came from, and what remains unknown before intervening. Resolving one issue does not erase the others."
+tutorial.step06.title,06 展开一条经历,06 Follow one account
+tutorial.step06.body,从居民材料中展开一个来源分支。图谱展示已记录的联系，不替任何人下诊断。,Expand one source branch in a resident's record. The graph shows recorded connections; it does not diagnose.
+tutorial.step07.title,07 对照几种说法,07 Compare the accounts
+tutorial.step07.body,核对居民自述、现场观察与机构记录。它们可能互相矛盾；报告不会替你裁定哪一个完整。,"Compare a resident's account, field observations, and institutional records. They may conflict; the report will not declare one complete."
+tutorial.step08.title,08 把结果交下去,08 Hand the result forward
+tutorial.step08.body,读完本段结果再交接。物资、疲劳、关系与未处理事项会进入下一段；没有结清的部分仍会留下。,"Review the result before handing over. Supplies, fatigue, relationships, and unresolved matters carry forward."
+tutorial.complete,首班引导完成,First-shift briefing complete
+tutorial.skipped,引导暂时搁下,Briefing set aside
+tutorial.skipped_short,已搁下,Set aside
+tutorial.restart_hint,选择“重做”重新查看首班引导。,Select Restart to revisit the first-shift briefing.
+tutorial.complete_hint,交接已经开始。接下来由你安排。,The handover is underway. The next arrangement is yours.
+tutorial.skip,先自行查看,Continue without briefing
+tutorial.restart,重新查看,Review again
+ui.scene.title,场景,Scene
+ui.scene.public,公共区域 · 观察窗,Public Area
+ui.scene.all,全部室内,All Rooms
+ui.scene.rest,居住 / 休息,Living / Rest
+ui.scene.ration,配给工作台,Ration Station
+ui.scene.water,净水 / 维护,Water / Maintenance
+ui.scene.archive,档案 / 核查,Records / Review
+ui.scene.isolation,隔离 / 复核,Isolation / Review
+ui.scene.common,议事 / 通讯,Common / Communications
+ui.scene.overview,全景,Overview
+ui.scene.floor,上 / 下层,Floor
+ui.scene.observe,◎ 观察,◎ Observe
+ui.scene.talk,❞ 交谈,❞ Talk
+ui.scene.follow,⇢ 移动,⇢ Follow
+ui.scene.search,补给搜查,Search
+ui.scene.search_scheduled,搜查·已排,Search Scheduled
+ui.scene.suggestion,端侧建议,Resident Suggestion
+ui.management.live_hint,设施和门禁只在规划阶段修改；执行中的路径会继续按真实状态核对。,Facilities and access change in planning; running paths are rechecked against the live state.
+ui.management.access,打开设施权限,Open Facility Access
+ui.management.dispatch,打开排班调度,Open Dispatch
+ui.management.schedule,打开排班预览,Open Schedule Preview
+ui.inventory.preview_note,资源卡只做预读，不替代物资账。结算仍以实际库存和生存规则为准。,This card previews supplies; settlement follows actual stock and survival rules.
+ui.inventory.forecast,本段最低需求：饭 %d · 水 %d\n结算后余量：饭 %+d · 水 %+d\n预计安全线：饭 %d 段 · 水 %d 段\n状态：%s,Need: Food %d · Water %d\nAfter settlement: Food %+d · Water %+d\nRunway: Food %d · Water %d shifts\nStatus: %s
+ui.inventory.open_full,打开完整物资账,Open Full Inventory
+ui.record.open_full,打开完整来源页,Open Full Sources
+ui.management.note,设施和门禁只在规划阶段修改；执行中的路径会继续按真实状态核对。,Facilities and access change in planning; running paths are rechecked against the live state.
+ui.settings.seed_hint,数字Seed,Numeric seed
+ui.settings.regenerate,用此Seed重新生成生态,Regenerate Habitat with Seed
+ui.settings.save_run,保存当前流程,Save Current Run
+ui.settings.load_run,继续本机存档,Continue Local Save
+ui.settings.model_note,模型能力：行动建议可在规划期主动请求；交接草稿从报告页生成。设备由本机运行时探测；无兼容 GPU 时使用 CPU。,Model features: resident suggestions are requested in planning; handover drafts are generated from reports. Device detection is local with CPU fallback.
+ui.settings.save_note,运行中不能保存半个结算时段；请先结束本段。新生态不继承旧流程的资源、关系或权限。,"Do not save during a settlement segment. A new habitat does not inherit resources, relations or access."
+ui.settings.seed_info,请求 Seed %s ｜ 建筑 Seed %s ｜ %s / %s ｜ 内容 %s,Request Seed %s | Habitat Seed %s | %s / %s | Content %s
+ui.settings.fixed_layout,固定布局,Fixed Layout
+ui.settings.none,无,None
+ui.events.title,现场 · 留在这一段的事,Field · Matters left in this shift
+ui.events.description,有些事会同时发生。你只能先处理一件；其余仍会留下。,Several things may happen at once. You can address one first; the others remain.
+ui.events.respond,你准备怎么回应,Your response
+ui.events.free_input_hint,也可以写下你会怎么说,Or write what you would say
+ui.events.free_input,记录这句话,Record this response
+ui.events.empty,本段没有待处理事件,No unresolved events this shift
+ui.events.safe_empty,这段没有留下待处理事件。安静不等于安全。,No unresolved event remains this shift. Quiet is not the same as safe.
+ui.events.select,选一件事，先看现场记录和说法。,Choose an event to read its field record and accounts.
+ui.events.situation,现场记录,Field record
+ui.events.cause,相关条件,Relevant conditions
+ui.events.action,可以采取的回应,Possible responses
+ui.events.source,记录来源：,Record source:
+ui.events.limit,尚不能说明：,Cannot establish:
+ui.events.quote_title,本段访谈原话 · %s,Interview account · %s
+ui.events.quote_source,来源：%s · %s,Source: %s · %s
+ui.events.quote_empty,本段没有与涉事居民关联的访谈原话。现场观察不会替他们发言。,No interview quote from a participant in this event was recorded this shift. Observation does not speak for them.
+ui.focus.heading,关注 %s · 优先级 %d,Focus %s · Priority %d
+ui.focus.orientation,建立工作链,Set Up the Shift
+ui.focus.survival,基本供给,Basic Supplies
+ui.focus.mental,居民负荷,Resident Strain
+ui.focus.economy,生产瓶颈,Supply Bottleneck
+ui.focus.reason.orientation,查看资源并安排居民。,Review supplies and assign residents.
+ui.focus.reason.survival,查看供给缺口与居民状态。,Review supply shortages and resident status.
+ui.focus.reason.mental,查看待处理事件与居民疲劳。,Review pending issues and resident fatigue.
+ui.focus.reason.economy,检查设备和生产所需物资。,Check facilities and production supplies.
+ui.focus.metrics,饭 %d 段 · 水 %d 段 · 病 %d · 未满足 %d · 事件 %d · 平均疲劳 %d,Food %d · Water %d shifts · Ill %d · Unserved %d · Issues %d · Fatigue %d
+ui.status.pending_count,%d 待确认,%d pending
+ui.status.paused,停表 · 等 %d 项处理,Paused · %d pending
+ui.status.running,推进中,Running
+ui.status.interacting,不计时 · 正在交互,Paused · Interacting
+ui.nav.section,导航,Navigation
+ui.nav.present,在场 %d,Present %d
+ui.shift.phase.planning,规划,Planning
+ui.shift.phase.running,执行中,Running
+ui.shift.phase.review,复盘,Review
+ui.shift.phase_line,%s ｜ 第%d班 · %d/3段,%s ｜ Shift %d · %d/3
+ui.shift.start,▶ 开始本段,▶ Start Shift
+ui.shift.pause,Ⅱ 暂停,Ⅱ Pause
+ui.shift.resume,▶ 继续,▶ Resume
+ui.shift.step,单步,Step
+ui.shift.present,回到当前,Live View
+ui.shift.next,进入下一段 →,Next Shift →
+ui.shift.ending,查看终局 →,View Ending →
+ui.status.casualties,病弱 %d · 亡 %d,Ill %d · Dead %d
+ui.status.unserved,未配给 %d,Unserved %d
+ui.status.order,秩序 %d,Order %d
+ui.system.events,事件 %d 件 · 最严重 %.0f%%,Events %d · Highest %.0f%%
+ui.system.social,说法 %d · 谣传 %d · 舆情 %d,Accounts %d · Rumors %d · Opinion %d
+ui.system.runway,登记估算：饭 %d 段 · 水 %d 段,Recorded runway: Food %d · Water %d
+ui.goal.title,当班目标,Shift Goals
+bench.title,设施 · ,Facility · 
+bench.missing,还差什么,Missing Requirements
+bench.hours,%d 小时,%d h
+bench.craft,制作,Craft
+bench.done,做好：%s×%d（余 %d 小时）,Made: %s ×%d (%d h remaining)
+bench.cannot,做不了,Unavailable
+bench.operator,操作人 %s · 本段剩余 %d / 4 小时%s,Operator %s · %d / 4 h remaining%s
+bench.not_adjacent, · 不在设施旁, · not at the facility
+bench.no_recipe,这台设施上没有登记过工序。,No recipes are registered for this facility.
+bench.not_near,不在「%s」旁边。先安排居民到这里来。设施可做：%s。,Not at %s. Assign the resident here first. Available here: %s.
+bench.none_available,眼下一样都做不了。下面写着差在哪。,Nothing can be made yet. See missing requirements below.
+ui.goal.empty,本班没有额外目标。,No additional shift goals.
+ui.report.choose_source,选择一条记录，核对依据与限制。,"Select one source, then verify its basis and limit."
+ui.report.verify_source,核对这条材料的来源与限制,Verify source and limit
+ui.report.select_first,先选择一条材料。,Select a source first.
+ui.report.reviewed,已阅读来源与限制。保留不确定，不把引述写成唯一事实。,Source and limit reviewed. An account is not the whole truth.
+ui.report.speaker,记录来源：,Record source:
+ui.report.speaker.institution,机构记录,Institutional record
+ui.report.speaker.resident,居民自述,Resident account
+ui.report.speaker.observer,现场记录,Field record
+ui.report.alternate,同一件事，另一种记录,Another record of the same event
+ui.report.basis,记录依据：,Basis:
+ui.report.limit,这份记录无法说明：,This record cannot establish:
+ui.event.response.direct.label,暂时收束,Settle the immediate issue
+ui.event.response.direct.desc,处理当前事件记录；不修复设施，也不补充物资。,Handle the current event record; this does not repair facilities or add supplies.
+ui.event.response.direct.preview,事件转入已处理；资源与设施状况不变。,The event is marked handled; resource and facility states remain unchanged.
+ui.event.response.direct.risk,根源仍在，需要另行处理。,The underlying cause remains and needs separate action.
+ui.event.response.mediate.label,分别听取,Listen to each account
+ui.event.response.mediate.desc,不先站队，分别听取两边的说法。,Hear both accounts without taking sides first.
+ui.event.response.mediate.preview,事件张力降低，双方关系得到缓和。,Tension falls and the relationship eases.
+ui.event.response.mediate.risk,造成问题的资源与设施条件不会改变。,The resource and facility conditions remain unchanged.
+ui.event.response.separate.label,暂缓接触,Pause contact
+ui.event.response.separate.desc,降低眼前张力；居民位置不会自动改变。,Lower immediate tension; residents will not be moved automatically.
+ui.event.response.separate.preview,事件张力降低，双方关系有所疏远。,Tension falls as the relationship grows more distant.
+ui.event.response.address_defense.desc,回应眼前表现，不替居民解释原因。,Respond to what is visible without claiming to know why.
+ui.event.response.address_defense.preview,对话可能松动防备，也可能留下新的张力。,The exchange may soften a defense or leave new tension.
+ui.event.response.address_defense.risk,回应未必贴合对方此刻的处境。,The response may not fit the resident's current situation.
+ui.event.response.defer.label,留到下一段,Carry it forward
+ui.event.response.defer.desc,暂不介入；事件会继续留在记录中。,Do not intervene yet; the event remains on record.
+ui.event.response.defer.preview,本段不消耗处置机会。,No intervention is spent this shift.
+ui.event.response.defer.risk,未处理时间增加，下一段可能更加严重。,The issue ages and may worsen next shift.
+inventory.category_registered,品类 · 登记量,Category · Registered
+inventory.register_result,本次登记 %d 堆 / %d 件,Registered %d stacks / %d units
+inventory.stack_line,%s ×%d · %s · 品质未核实,%s ×%d · %s · Quality unverified
+inventory.locked,（门禁锁定）, (Access locked)
+inventory.title,库存,Inventory
+inventory.register,登记已入库物资,Register Known Stock
+inventory.category_columns,品类 · 登记 / 实际,Category · Registered / Actual
+inventory.stacks,具体堆,Stacks
+inventory.no_resource_layer,没有资源层。,No resource layer.
+inventory.registered_summary,机构登记量,Institutional ledger
+inventory.unknown_summary,未搜查物资与全场实际量未知。,Unsearched supplies and total actual stock are unknown.
+inventory.pending_register,已送达，待登记：,"Delivered, pending registration:"
+inventory.registered_unknown,登记 %d · 实际未知,Registered %d · Actual unknown
+inventory.view_stacks,查看登记堆,View Registered Stacks
+inventory.inspect,看堆,Inspect Stacks
+inventory.all_stacks,%s 的所有堆,All %s Stacks
+inventory.no_stacks,没有在库的堆。,No stacks in storage.
+ui.focus.open,查看,Open
+ui.issue.count,待处理事件 %d,%d unresolved events
+ui.event.response.direct.note,事件已记录为处理；资源与设施仍需另行处理。,The event is marked handled; resources and facilities still need separate action.
+ui.event.response.mediate.note,双方说法分别留档；关系变化不代表矛盾已经消失。,Both accounts are kept separately; a changed relationship does not mean the conflict is gone.
+ui.event.response.separate.note,接触暂缓；双方关系变化，位置不变。,"Contact is paused; the relationship changes, positions do not."
+ui.event.response.address_defense.note,本次回应已记录；不能据此确认对方的内在状态。,The response is recorded; it does not establish the resident's inner state.
+ui.event.response.defer.note,事件保留在记录中；未处理时段增加。,The event remains on record; its unresolved duration increases.
+ui.event.response.support.note,本次回应已记入本段。,This response is recorded for the shift.
+ui.event.response.separate.risk,不会自动移动或隔离居民。,Residents are not moved or isolated automatically.
+ui.event.response.cost,代价：,Cost:
+ui.zone.rest,休息区,Rest Area
+ui.zone.ration,配给工作台,Ration Station
+ui.zone.water,净水与维护间,Water & Maintenance
+ui.zone.archive,档案室,Archive Room
+ui.zone.isolation,隔离室,Isolation Room
+ui.zone.common,公共区,Common Area
+ui.event.fact.water,饮水将尽,Water running low
+ui.event.fact.food,配给告急,Rations running low
+ui.event.fact.reliability,水泵停转,Pump stopped
+ui.event.fact.pollution,通风迟滞,Air circulation slowed
+ui.event.fact.crowd,空间拥挤,Crowded space
+ui.event.fact.order,通道滞留,Blocked passage
+ui.event.fact.scrutiny,记录复核,Record review
+ui.event.fact.conflict,言语冲突,Verbal conflict
+ui.issue.empty,当前没有待处理事件。,No pending events.
+ui.issue.failed,处理失败,Unable to resolve event
+ui.issue.recorded,结果已记录。,Result recorded.
+ui.issue.scene_live,当前场景不暂停；处理结果会写回规则状态。,The scene keeps running; results are written back to the rules.
+ui.record.model_note,先看结果，再核对来源；模型草稿不是原始事实。,"Read the result first, then verify the source; model drafts are not raw facts."
+ui.settings.title,暂停 / 本机流程,Pause / Local Process
+ui.settings.save_failed,语言已切换，但设置未保存。,Language changed but settings could not be saved.
+ui.settings.language,语言,Language
+ui.settings.language_hint,切换界面语言；当前存档不受影响,Switch UI language; the current save is unchanged
+ui.settings.language_switch,切换语言：%s,Switch language: %s
+ui.settings.save,保存当前流程,Save Current Run
+ui.settings.load,继续本机存档,Continue Local Save
+ui.settings.seed,用此Seed重新生成生态,Regenerate Habitat with Seed
+ui.value_desk.resource_card,资源压力,Supply Pressure
+ui.value_desk.issue_card,待处理事件,Unresolved events
+ui.value_desk.goal_card,当班目标,Shift Goal
+ui.resource.summary,登记 饭 %d / 水 %d · 需求 %d 人 · 预计 饭 %d / 水 %d 段,Recorded: Food %d / Water %d · Need %d people · Runway %d / %d shifts
+ui.shift.next_review,读完报告 · 进入下一段 →,Review complete · Next shift →
+ui.feedback.scene_kept,本段已结算；值班台保持可见，可从工具箱打开本段报告与来源。,The shift is settled; the duty desk stays visible. Open the report and sources from Toolbox.
+tutorial.campaign.step01.title,01 先选一位居民,01 Select a resident
+tutorial.campaign.step01.body,从在场名单选择一位居民，观察此刻的行动。,Select a resident from the roster and observe their current action.
+tutorial.campaign.step02.title,02 查看居民记录,02 Inspect the resident
+tutorial.campaign.step02.body,打开居民检查器，查看能力、疲劳、需求和边界。,"Open the resident inspector and review abilities, fatigue, needs, and boundaries."
+tutorial.campaign.step03.title,03 提出一项安排,03 Propose an assignment
+tutorial.campaign.step03.body,为选中的居民更改主要任务。安排是提议，居民可能拒绝。,Change the selected resident's main task. An assignment is a proposal and may be refused.
+tutorial.campaign.step04.title,04 核对物资,04 Check supplies
+tutorial.campaign.step04.body,打开资源压力，再进入物资账，查看登记量和可用量。,"Open Supply Pressure, then the inventory ledger, and compare registered and available stock."
+tutorial.campaign.step05.title,05 打开工具箱,05 Open the toolbox
+tutorial.campaign.step05.body,打开左侧工具箱，找到设施与门禁管理。,Open the toolbox on the left and locate facility and access management.
+tutorial.campaign.step06.title,06 查看设施管理,06 Inspect facility management
+tutorial.campaign.step06.body,在工具箱中打开设施管理，了解门禁对通行的影响。,Open facility management from the toolbox and review how access affects routes.
+tutorial.campaign.step07.title,07 选择领取窗口,07 Choose a collection window
+tutorial.campaign.step07.body,领取窗口初始为统一窗口。它会让避开拥挤的居民无法领取；比较后请选择错峰，再开始第一段。,"The window starts as shared. Residents avoiding crowds may miss it; compare the options, choose staggered, then run the first segment."
+tutorial.campaign.step08.title,08 执行第一段,08 Run the first segment
+tutorial.campaign.step08.body,开始本段，观察居民的行动、等待与结果。,"Start the segment and observe residents' actions, waiting, and outcomes."
+tutorial.campaign.step09.title,09 查看第一段报告,09 Review the first report
+tutorial.campaign.step09.body,选择一条报告，比较安排和实际发生的事。,Select a report and compare the plan with what actually happened.
+tutorial.campaign.step10.title,10 查看冲突记录,10 Inspect the dispute
+tutorial.campaign.step10.body,选择教学冲突事件，阅读双方、来源和记录边界。,"Select the training dispute and review who is involved, its source, and the limits of the record."
+tutorial.campaign.step11.title,11 回应冲突,11 Respond to the dispute
+tutorial.campaign.step11.body,选择一种回应，留意预期效果和代价。,Choose a response and consider its expected effects and costs.
+tutorial.campaign.step12.title,12 交接到下一段,12 Advance to the next segment
+tutorial.campaign.step12.body,查看本段结果，进入下一段继续安排。,Review the results and advance to the next segment.
+tutorial.campaign.step13.title,13 打开调度,13 Open dispatch
+tutorial.campaign.step13.body,打开调度，准备自主安排下一段工作。,Open dispatch to make your own plan for the next segment.
+tutorial.campaign.step14.title,14 自主调整安排,14 Make an open plan
+tutorial.campaign.step14.body,至少修改两位居民的任务，再确认安排。,"Change the tasks of at least two residents, then confirm your plan."
+tutorial.campaign.step15.title,15 执行第二段,15 Run the second segment
+tutorial.campaign.step15.body,开始本段，观察自主安排的结果。,Start the segment and observe the results of your plan.
+tutorial.campaign.step16.title,16 复核第二段报告,16 Review the second report
+tutorial.campaign.step16.body,选择一条报告，比较安排、结果和未知之处。,"Select a report and compare the plan, result, and remaining unknowns."
+tutorial.campaign.step17.title,17 交接到最后一段,17 Advance to the final segment
+tutorial.campaign.step17.body,读完报告后进入下一段；物资、疲劳和关系会延续。,"After reviewing the report, advance; supplies, fatigue, and relationships carry forward."
+tutorial.campaign.step18.title,18 再次打开调度,18 Reopen dispatch
+tutorial.campaign.step18.body,打开调度，结合新的居民与资源状态准备安排。,Open dispatch and plan with the updated resident and resource conditions in mind.
+tutorial.campaign.step19.title,19 完成最后的自主安排,19 Make the final open plan
+tutorial.campaign.step19.body,再次调整至少两位居民的任务，然后确认。,"Change tasks for at least two residents again, then confirm."
+tutorial.campaign.step20.title,20 执行第三段,20 Run the third segment
+tutorial.campaign.step20.body,开始最后一段，观察安排与居民实际行动之间的差异。,Start the final segment and compare assignments with residents' actual actions.
+tutorial.campaign.step21.title,21 核对材料来源,21 Verify a source
+tutorial.campaign.step21.body,打开报告，选择一条材料并核对来源与限制。,"Open reports, select a record, and verify its source and limits."
+tutorial.campaign.step22.title,22 完成教学交接,22 Complete the tutorial
+tutorial.campaign.step22.body,读完复盘后确认完成，进入正式剧本选择与居民配置。,Confirm after reviewing the report to enter normal scenario and resident selection.
+tutorial.campaign.resource_compare,"登记 饭%d / 水%d · 可用 饭%d / 水%d
+预计安全线 饭%d段 / 水%d段","Registered Food%d/Water%d · Available Food%d/Water%d
+Runway Food%d/Water%d shifts"
+tutorial.inventory.confirm,已核对物资，继续 →,"Supplies reviewed, continue →"
+tutorial.entry.read_brief,读完简报，继续选择居民 →,Read the briefing and choose residents →
+tutorial.roster.select,选择一位居民，并阅读右侧的能力、观察、需要与压力边界。读完后再确认名单。,"Select a resident and read their abilities, observations, needs, and stress boundaries before confirming."
+tutorial.roster.read,已选择居民。请读完右侧能力、观察、需要与压力边界，再确认名单。,"Resident selected. Read their abilities, observations, needs, and stress boundaries before confirming."
+tutorial.roster.confirm,确认教学名单，进楼 →,Confirm tutorial roster →
+tutorial.close,关闭引导,Close tutorial
+tutorial.mandatory_hint,教学必须完成。退出后重新选择教学，将从头开始。,Complete the tutorial before continuing. Choose Tutorial again after exiting to restart from the beginning.
+tutorial.action_blocked,先完成当前教学步骤，再进行其他安排。,Complete the current tutorial step before making another change.
+tutorial.confirm_plan,完成开放安排 →,Confirm open plan →
+tutorial.finish,完成教学，进入正式开局 →,Finish tutorial and begin a normal run →
+tutorial.no_save,教学档不写入正式存档；退出后重新选择教学将从头开始。,Tutorial runs do not use the normal save slot. Choose Tutorial again to restart.
+tutorial.no_load,教学档不读取正式存档；退出后重新选择教学将从头开始。,Tutorial runs do not load normal saves. Choose Tutorial again to restart.
+tutorial.rollback.failure,教学保护：%s。已恢复本段开始前的安排，请调整后重试。,Tutorial safeguard: %s. The plan before this segment has been restored; adjust it and retry.
+tutorial.rollback.failed,保护点无法重建，教学状态未改动。,The checkpoint could not be rebuilt; tutorial state was not changed.
+tutorial.rollback.restored,已回到教学保护点。,Returned to the tutorial checkpoint.
+tutorial.rollback.death,出现了死亡结果,a death occurred
+tutorial.rollback.shortage,本段出现未满足供给,unmet supply needs occurred this segment
+tutorial.rollback.sickness,病弱人数增加,the number of sick residents increased
+tutorial.conflict.label,固定教学演练：门厅取水争议,Scripted Tutorial Exercise: Vestibule Water Dispute
+tutorial.conflict.situation,以下为固定教学演练记录：两名居民围绕取水顺序与排班发生争执。事件由教程脚本触发，用于练习阅读来源和选择回应；不表示这两名居民在上一段真实发生了该行为。,This is a fixed tutorial exercise: two residents dispute the water queue and assignments. The tutorial script triggers it to practice reading sources and choosing a response; it does not claim these residents behaved this way in the previous segment.
+tutorial.conflict.cause,本事件由教程脚本安排；不是从上一段行动日志推断出的唯一因果。,The tutorial script places this incident here; it is not a causal finding derived from the previous segment's activity log.
+tutorial.conflict.decision,选择一种回应并阅读预期效果与代价。处理演练记录不会自动修复设施或补充物资。,Choose a response and review its expected effects and costs. Resolving this exercise does not repair facilities or add supplies.
+tutorial.conflict.source,固定教学脚本：门厅取水演练,Tutorial script: vestibule water exercise
+tutorial.conflict.limit,事件由脚本触发，不代表这两名居民的全部经历、动机或实际行为。,"The event is scripted; it does not represent these residents' full histories, motives, or actual conduct."
+tutorial.rollback.coercion,出现了强制处置,coercive action occurred
+tutorial.rollback.privacy,发生了未授权的信息扩散,information was shared without authorization
+tutorial.rollback.no_report,本段没有生成交接报告,no handover report was recorded this segment
+tutorial.facilities.locked,限制中,restricted
+tutorial.facilities.open,开放,open
+tutorial.facilities.reviewed,已查看 %s：门禁%s。门禁影响通路，不代表在场者的意愿。,"Reviewed %s: access is %s. Access changes routes, not residents' wishes."
+tutorial.facilities.confirm,已查看门禁，继续 →,"Access reviewed, continue →"
+tutorial.facilities.select_room,先选择一个房间查看门禁状态。,Select a room to inspect its access state first.
+tutorial.resident.open_inspector,打开居民检查器,Open Resident Inspector
+tutorial.route.safe_required,统一窗口会让部分居民无法领取。请选择错峰窗口，再开始教学段。,The shared window blocks some residents from collecting. Choose staggered before starting the tutorial segment.
+ui.value_desk.resource_card.tutorial,打开物资账，比较登记库存、实际可用量和预计余量。,"Open the inventory ledger to compare registered stock, available quantities, and runway."
+scenario.tutorial_handover.label,教学班次 · 人手不足,Tutorial Shift · Understaffed
+scenario.tutorial_handover.summary,一班临时交接。六名居民留在设施里，物资余量有限；先看清名单、任务与门禁，再决定怎么排下一段。第一段结束后会出现一条固定脚本演练事件，用于练习阅读来源和选择回应；它不是上一段模拟行为的事实回放。,"An interim handover. Six residents remain in the facility with limited supplies. Review the roster, tasks, and access before planning the next segment. A fixed scripted exercise appears after the first segment to practice reading sources and choosing a response; it is not a factual replay of the preceding simulation."
+scenario.tutorial_handover.objective.keep_people_visible.label,先看见在场的人,See who is here
+scenario.tutorial_handover.objective.keep_people_visible.detail,安排前先读居民能做什么、需要什么、正在做什么。,"Before assigning work, review residents' abilities, needs, and current actions."
+scenario.tutorial_handover.objective.trace_the_handover.label,让交接有来处,Make the handover traceable
+scenario.tutorial_handover.objective.trace_the_handover.detail,物资、门禁、事件回应与最终报告都要能回看。,"Keep supplies, access changes, event responses, and final reports reviewable."
+scenario.tutorial_handover.objective.protect_capacity.label,留出可调整的余地,Keep room to adapt
+scenario.tutorial_handover.objective.protect_capacity.detail,岗位安排是提议；居民会行动、等待、拒绝或转向互助。,"Assignments are proposals; residents may act, wait, refuse, or help one another."
+scenario.intake_standard.objective.no_silent_loss.label,不要有说不清的去向,No unexplained losses
+scenario.intake_standard.objective.no_silent_loss.detail,每一份短缺都要能追到环节。,Every shortage must be traceable to the stage where it occurred.
+scenario.intake_reduced.objective.no_silent_loss.label,不要有说不清的去向,No unexplained losses
+scenario.intake_reduced.objective.no_silent_loss.detail,每一份短缺都要能追到环节。,Every shortage must be traceable to the stage where it occurred.
+tutorial.event.confirm,查看选中事件，继续 →,Review selected event →
+tutorial.event.select_first,先选择固定教学事件。,Select the fixed tutorial event first.

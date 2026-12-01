@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bdt2lx8vbtnlm"
+
+[deps]
+
+files=["res://data/economy/collectibles.name.translation", "res://data/economy/collectibles.use.translation", "res://data/economy/collectibles.tag.translation", "res://data/economy/collectibles.rarity.translation", "res://data/economy/collectibles.stack.translation", "res://data/economy/collectibles.rooms.translation", "res://data/economy/collectibles.description.translation", "res://data/economy/collectibles.source.translation", "res://data/economy/collectibles.charge.translation"]
+
+source_file="res://data/economy/collectibles.csv"
+dest_files=["res://data/economy/collectibles.name.translation", "res://data/economy/collectibles.use.translation", "res://data/economy/collectibles.tag.translation", "res://data/economy/collectibles.rarity.translation", "res://data/economy/collectibles.stack.translation", "res://data/economy/collectibles.rooms.translation", "res://data/economy/collectibles.description.translation", "res://data/economy/collectibles.source.translation", "res://data/economy/collectibles.charge.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

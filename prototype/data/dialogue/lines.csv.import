@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://mv7yets31pv0"
+
+[deps]
+
+files=["res://data/dialogue/lines.family.translation", "res://data/dialogue/lines.verb.translation", "res://data/dialogue/lines.stage.translation", "res://data/dialogue/lines.line.translation", "res://data/dialogue/lines.hollow.translation"]
+
+source_file="res://data/dialogue/lines.csv"
+dest_files=["res://data/dialogue/lines.family.translation", "res://data/dialogue/lines.verb.translation", "res://data/dialogue/lines.stage.translation", "res://data/dialogue/lines.line.translation", "res://data/dialogue/lines.hollow.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

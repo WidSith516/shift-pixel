@@ -1,0 +1,62 @@
+{
+  "schema": "shift-cbt-v1",
+  "note": "Beck 认知歪曲表：triggers/rebutters 全部取自 sim.gd DEFENCE_TAG_VOCABULARY 的真实玩法事件标签。触发=歪曲被印证（沟回隆起），反驳=歪曲被证据削弱（沟回变平）。family 决定深层色相；表层（模式/因素/行动）一律灰阶。",
+  "distortions": [
+    {
+      "id": "catastrophizing", "label": "灾难化", "family": "fear",
+      "thoughts": ["再撑下去会出大事", "这次出事就再也收不了场", "下次一定更糟"],
+      "triggers": ["气氛沉重", "情绪累积到临界", "有人表达强烈情绪", "感到失控", "目睹他人痛苦"],
+      "rebutters": ["被照顾", "对方示弱", "被感谢", "遇到一个特别照顾他的人", "无事可做"],
+      "paired_defenses": ["hypervigilance", "checking", "somatizing"]
+    },
+    {
+      "id": "mind_reading", "label": "读心", "family": "fear",
+      "thoughts": ["他不说就是在怪我", "他们心里已经给我判了", "冷淡就是嫌我"],
+      "triggers": ["背后有人", "有人对自己冷淡", "对方沉默", "被逼问", "有人提起某件事"],
+      "rebutters": ["被理解的感觉", "关系变近", "被对方看见", "和在意的人独处"],
+      "paired_defenses": ["scanning", "projection", "avoidance"]
+    },
+    {
+      "id": "all_or_nothing", "label": "非黑即白", "family": "anger",
+      "thoughts": ["要么全对要么全错", "做不到最好就干脆不做", "他要么是自己人要么是对手"],
+      "triggers": ["觉得不公平", "分配不均", "被指出", "质疑", "任务被否定"],
+      "rebutters": ["被上级肯定", "获得一点权力", "被同一个人既帮助又拒绝"],
+      "paired_defenses": ["projection", "acting_out", "displacement"]
+    },
+    {
+      "id": "personalization", "label": "个人化", "family": "shame",
+      "thoughts": ["出事总是我的锅", "点名就是点我的问题", "他们不高兴是因为我"],
+      "triggers": ["自己被点名", "被要求表态", "被批评", "被质疑装病"],
+      "rebutters": ["和在意的人独处", "被关心", "关系变近", "有人做得比他好"],
+      "paired_defenses": ["intellectualizing", "social_smiling", "reaction_formation"]
+    },
+    {
+      "id": "should_statements", "label": "应该陈述", "family": "shame",
+      "thoughts": ["我应该撑住", "我不该在这个时候倒下", "必须维持功能"],
+      "triggers": ["被要求忍", "需要维持功能", "被催", "连续加班", "换班"],
+      "rebutters": ["被照顾", "允许休息", "无事可做", "被表扬"],
+      "paired_defenses": ["suppressing", "reaction_formation", "undoing"]
+    },
+    {
+      "id": "discounting_positive", "label": "过滤正面", "family": "numb",
+      "thoughts": ["感谢只是客气", "表扬背后有目的", "好事轮不到第二次"],
+      "triggers": ["被表扬", "被感谢", "被上级肯定"],
+      "rebutters": ["遇到一个特别照顾他的人", "被照顾", "和某人有矛盾"],
+      "paired_defenses": ["numbing", "distancing", "denial"]
+    },
+    {
+      "id": "emotional_reasoning", "label": "情绪推理", "family": "sad",
+      "thoughts": ["难受说明真的撑不住了", "发慌就代表一定有危险", "孤独说明没人要我"],
+      "triggers": ["孤独时", "有人开始哭", "身体发出信号", "目睹他人痛苦"],
+      "rebutters": ["被理解的感觉", "对方示弱", "被关心", "关系变近"],
+      "paired_defenses": ["somatizing", "introjection", "regression"]
+    },
+    {
+      "id": "labeling", "label": "贴标签", "family": "anger",
+      "thoughts": ["我就是个废物", "他那种人靠不住", "这地方没一个可信"],
+      "triggers": ["被质疑装病", "任务被否定", "有人做得比他好", "关系断裂", "和某人有矛盾"],
+      "rebutters": ["被对方看见", "被感谢", "遇到一个特别照顾他的人"],
+      "paired_defenses": ["acting_out", "displacement", "passive_aggression"]
+    }
+  ]
+}

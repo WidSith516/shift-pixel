@@ -1,0 +1,42 @@
+-- SHIFT habitat graybox self-test driver (evidence only, not gameplay).
+-- Activated by -SHIFT_SELFTEST=<mode>:
+--   1 = wide overview, 2 = floor-1 slice, 3 = floor-2 slice, 4 = close-up
+-- The camera and page are forced before the screenshot frame is captured.
+
+local ST = {
+    mode = nil,
+}
+
+function ST.Init(scene, cameraNode, view, habitat, root, showPage)
+    local raw = _G.ShiftSelfTestArg or nil
+    ST.camera_ = cameraNode
+    ST.view = view
+    ST.habitat = habitat
+    ST.root = root
+    ST.showPage = showPage
+    ST.mode = raw
+    print("SHIFT_SELFTEST_MODE " .. tostring(raw))
+end
+
+function ST.Apply(self, dt)
+    local mode = self.mode
+    if mode == nil then return end
+    local camera = self.camera_
+    if camera ~= nil then
+        if mode == "1" then
+            camera.position = Vector3(0.0, 34.0, -46.0)
+            camera:LookAt(Vector3(0.0, 4.0, 0.0))
+        elseif mode == "2" then
+            camera.position = Vector3(-6.0, 22.0, -30.0)
+            camera:LookAt(Vector3(-6.0, 0.5, 0.0))
+        elseif mode == "3" then
+            camera.position = Vector3(6.0, 26.0, -28.0)
+            camera:LookAt(Vector3(6.0, 3.8, 0.0))
+        elseif mode == "4" then
+            camera.position = Vector3(-22.0, 6.0, -14.0)
+            camera:LookAt(Vector3(-14.0, 1.2, 2.0))
+        end
+    end
+end
+
+return ST

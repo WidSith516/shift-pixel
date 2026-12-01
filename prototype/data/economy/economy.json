@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "note": "CSV is the source of truth; regenerate with tools/build_economy.py",
+  "no_industry": [
+    "aid",
+    "assessment",
+    "food",
+    "morale",
+    "order",
+    "reliability",
+    "water"
+  ],
+  "stations": {
+    "galley": {
+      "label": "餐厨灶台",
+      "zone": 1
+    },
+    "purifier": {
+      "label": "净水台",
+      "zone": 2
+    },
+    "workbench": {
+      "label": "维修台",
+      "zone": 2
+    },
+    "archive_desk": {
+      "label": "档案台",
+      "zone": 3
+    },
+    "medpost": {
+      "label": "医务角",
+      "zone": 4
+    }
+  },
+  "rarity_weight": {
+    "common": 6,
+    "uncommon": 3,
+    "anomaly": 1
+  },
+  "collectibles": [
+    {
+      "id": "filter_cart",
+      "name": "滤芯",
+      "use": "consumable",
+      "tag": "none",
+      "rarity": "common",
+      "stack": 4,
+      "rooms": [
+        "utilities",
+        "maintenance"
+      ],
+      "description": "过滤净水的耗材，装上后按段磨损，用完必须更换；设施内无法制造。",
+      "source": "储物柜 / 净水间备件架",
+      "charge": 6
+    },
+    {
+      "id": "pump_part",
+      "name": "水泵零件",
+      "use": "consumable",
+      "tag": "metal",
+      "rarity": "common",
+      "stack": 6,
+      "rooms": [
+        "utilities",
+        "maintenance"
+      ],
+      "description": "水泵与通风机组的替换件，磨损到头会掉可靠性。设施内无法制造。",
+      "source": "维修台抽屉 / 废料堆",
+      "charge": 8
+    },
+    {
+      "id": "cloth_bolt",
+      "name": "布卷",
+      "use": "consumable",
+      "tag": "fiber",
+      "rarity": "common",
+      "stack": 9,
+      "rooms": [
+        "residential",
+        "archive"
+      ],
+      "description": "帆布与旧床单，用于包扎与临时封闭；手工可裁不可纺。",
+      "source": "储物柜 / 床位下",
+      "charge": 0
+    },
+    {
+      "id": "chem_bottle",
+      "name": "化学品",
+      "use": "consumable",
+      "tag": "chemical",
+      "rarity": "uncommon",
+      "stack": 5,
+      "rooms": [
+        "archive",
+        "maintenance"
+      ],
+      "description": "消毒与净水用的药剂，有腐蚀性，堆在隔离区更常见。",
+      "source": "档案室柜 / 隔离区柜",
+      "charge": 0
+    },
+    {
+      "id": "med_kit",
+      "name": "药盒",
+      "use": "consumable",
+      "tag": "chemical",
+      "rarity": "uncommon",
+      "stack": 3,
+      "rooms": [
+        "archive",
+        "isolation"
+      ],
+      "description": "基础药物，能压住病情推进；过期后效果减半。",
+      "source": "档案室柜 / 医务角",
+      "charge": 0
+    },
+    {
+      "id": "wrench",
+      "name": "扳手",
+      "use": "tool",
+      "tag": "metal",
+      "rarity": "common",
+      "stack": 2,
+      "rooms": [
+        "maintenance",
+        "utilities"
+      ],
+      "description": "手动工具，修补配方需要有它才能开工；不会消耗。",
+      "source": "维修台 / 工具挂板",
+      "charge": 0
+    },
+    {
+      "id": "lamp_torch",
+      "name": "手电",
+      "use": "tool",
+      "tag": "metal",
+      "rarity": "uncommon",
+      "stack": 2,
+      "rooms": [
+        "maintenance",
+        "isolation"
+      ],
+      "description": "照明工具，进入无窗房间时降低事件误判。",
+      "source": "维修台 / 门厅失物箱",
+      "charge": 0
+    },
+    {
+      "id": "note_slip",
+      "name": "纸条",
+      "use": "evidence",
+      "tag": "fiber",
+      "rarity": "uncommon",
+      "stack": 9,
+      "rooms": [
+        "residential",
+        "archive"
+      ],
+      "description": "手写便条，可能是排班表背面，也可能是不该存在的记录。",
+      "source": "床位缝 / 档案夹",
+      "charge": 0
+    },
+    {
+      "id": "key_ring",
+      "name": "钥匙串",
+      "use": "evidence",
+      "tag": "metal",
+      "rarity": "anomaly",
+      "stack": 1,
+      "rooms": [
+        "vestibule",
+        "isolation"
+      ],
+      "description": "不属于本设施的钥匙，来源无法解释。",
+      "source": "门厅失物箱 / 隔离区地面",
+      "charge": 0
+    },
+    {
+      "id": "radio_bits",
+      "name": "电台残件",
+      "use": "evidence",
+      "tag": "metal",
+      "rarity": "anomaly",
+      "stack": 1,
+      "rooms": [
+        "archive",
+        "common"
+      ],
+      "description": "被拆散的收发机零件，拼起来能收到外部信号。",
+      "source": "档案室深处 / 公区废料",
+      "charge": 0
+    },
+    {
+      "id": "ration_pack",
+      "name": "干粮包",
+      "use": "consumable",
+      "tag": "organic",
+      "rarity": "common",
+      "stack": 9,
+      "rooms": [
+        "residential",
+        "dining"
+      ],
+      "description": "压缩口粮与罐头，烹煮配方的主辅料来源；过期后热量减半。",
+      "source": "储物柜 / 餐厨货架",
+      "charge": 0
+    },
+    {
+      "id": "stale_bread",
+      "name": "陈面包",
+      "use": "consumable",
+      "tag": "organic",
+      "rarity": "common",
+      "stack": 9,
+      "rooms": [
+        "dining",
+        "residential"
+      ],
+      "description": "回炉过的面包边角，热量不高但能顶一顿；坏了会发霉。",
+      "source": "餐厨台面 / 配给箱底",
+      "charge": 0
+    },
+    {
+      "id": "lost_property",
+      "name": "失物",
+      "use": "evidence",
+      "tag": "metal",
+      "rarity": "common",
+      "stack": 9,
+      "rooms": [
+        "vestibule",
+        "common"
+      ],
+      "description": "门厅失物箱里的零碎：纽扣、断笔、单只手套。多数无用，偶尔是线索。",
+      "source": "门厅失物箱 / 公区长椅",
+      "charge": 0
+    },
+    {
+      "id": "scrap_wire",
+      "name": "废电线",
+      "use": "consumable",
+      "tag": "metal",
+      "rarity": "common",
+      "stack": 9,
+      "rooms": [
+        "maintenance",
+        "utilities"
+      ],
+      "description": "剥了皮的铜线，能临时捆扎；受潮后失效。",
+      "source": "维修台废料筐 / 配电箱旁",
+      "charge": 0
+    },
+    {
+      "id": "visitor_log",
+      "name": "访客登记簿",
+      "use": "evidence",
+      "tag": "fiber",
+      "rarity": "uncommon",
+      "stack": 9,
+      "rooms": [
+        "vestibule",
+        "archive"
+      ],
+      "description": "登记了名字与时间，但有几行笔迹不属于任何在册人员。",
+      "source": "门厅台面 / 档案夹",
+      "charge": 0
+    },
+    {
+      "id": "dead_battery",
+      "name": "废电池",
+      "use": "junk",
+      "tag": "chemical",
+      "rarity": "common",
+      "stack": 9,
+      "rooms": [
+        "common",
+        "maintenance"
+      ],
+      "description": "没电的旧电池，拆开能取一点电解液，多数时候只是废料。",
+      "source": "公区废料桶 / 维修台",
+      "charge": 0
+    }
+  ],
+  "recipes": [
+    {
+      "id": "cook_meal",
+      "name": "烹煮配给餐食",
+      "primary": "water",
+      "primary_qty": 2,
+      "aux_tag": "organic",
+      "aux_qty": 1,
+      "needs_tool": "",
+      "output": "food",
+      "output_qty": 3,
+      "workers": 1,
+      "hours": 1,
+      "pollution": 1,
+      "reliability": 0,
+      "zone": 1,
+      "note": "用饮水与有机辅料做出成餐",
+      "station": "galley"
+    },
+    {
+      "id": "purify_water",
+      "name": "过滤净水",
+      "primary": "water",
+      "primary_qty": 1,
+      "aux_tag": "item:filter_cart",
+      "aux_qty": 1,
+      "needs_tool": "",
+      "output": "water",
+      "output_qty": 2,
+      "workers": 1,
+      "hours": 1,
+      "pollution": -2,
+      "reliability": 0,
+      "zone": 2,
+      "note": "滤芯按段磨损，净水把原水变成可用水",
+      "station": "purifier"
+    },
+    {
+      "id": "patch_pump",
+      "name": "设备修补",
+      "primary": "pump_part",
+      "primary_qty": 1,
+      "aux_tag": "metal",
+      "aux_qty": 1,
+      "needs_tool": "wrench",
+      "output": "reliability",
+      "output_qty": 12,
+      "workers": 1,
+      "hours": 1,
+      "pollution": -3,
+      "reliability": 4,
+      "zone": 2,
+      "note": "需要扳手与金属辅料",
+      "station": "workbench"
+    },
+    {
+      "id": "dress_wound",
+      "name": "基础医疗",
+      "primary": "med_kit",
+      "primary_qty": 1,
+      "aux_tag": "fiber",
+      "aux_qty": 1,
+      "needs_tool": "",
+      "output": "aid",
+      "output_qty": 2,
+      "workers": 1,
+      "hours": 1,
+      "pollution": 0,
+      "reliability": 0,
+      "zone": 4,
+      "note": "包扎缓解病情推进",
+      "station": "medpost"
+    },
+    {
+      "id": "sort_archive",
+      "name": "档案整理",
+      "primary": "note_slip",
+      "primary_qty": 1,
+      "aux_tag": "fiber",
+      "aux_qty": 1,
+      "needs_tool": "",
+      "output": "assessment",
+      "output_qty": 3,
+      "workers": 1,
+      "hours": 2,
+      "pollution": 0,
+      "reliability": 0,
+      "zone": 3,
+      "note": "不出物资，只推进评估",
+      "station": "archive_desk"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "SHIFT-decision-weights-v2",
+  "note": "v2：满分 1 分的加权相对归一化制。用户 2026-11-10 确认 N1=防御成为主导、N2=只输出行为后果与报告。设计原则：所有因素先归一到 [0,1]，再用固定权重加权求和，不再有乘数叠层。",
+
+  "design_decisions": {
+    "q1_two_layer": "能不能做（合法性）/ 愿不愿做（意愿）分离",
+    "n1_defence_primary": "防御成为主导项：defence 权重最高",
+    "n2_consequence_only": "只输出行为后果与报告，不向玩家展示权重或归因",
+    "normalization": "加权相对归一化，满分 1.0，无多倍叠层",
+    "survival_alignment": "与 survival_layer.gd 的 wellness/sick/dead 管线对齐；决策影响 wellness 而不直接判死"
+  },
+
+  "scoring": {
+    "method": "weighted_relative_normalization",
+    "formula": "score[c] = Σ_f (w_f × norm_f(c))，其中 Σw_f = 1.0，每项 norm_f ∈ [0,1]",
+    "note": "norm_f 用「该候选在本组内的相对位置」计算：norm = (v - min) / (max - min)，组内最优=1，最差=0。空组时全部=0.5。",
+
+    "weights": {
+      "defence": 0.50,
+      "condition": 0.18,
+      "need": 0.14,
+      "boundary": 0.10,
+      "relation": 0.04,
+      "institution": 0.04
+    },
+    "weight_sum_check": 1.0,
+
+    "factors": {
+      "defence": "防御机制对候选的偏置（主导项，N1）",
+      "condition": "精神疾病条件对候选的偏置",
+      "need": "生理需求：疲劳越高越倾向休息，饥饿越高越倾向自取",
+      "boundary": "个人边界被触碰的程度",
+      "relation": "与同伴/机构的关系倾向",
+      "institution": "制度压力（管理方式、记录处理）"
+    }
+  },
+
+  "legal_layer": {
+    "note": "硬约束。不满足则候选不可选，不进入打分。",
+    "rules": [
+      {"id": "dead", "blocks": "all"},
+      {"id": "isolation", "blocks": ["assigned", "rest", "aid", "claim"]},
+      {"id": "boundary_archive", "blocks": ["assigned"], "when": "task=archive 且 fear∈{privacy,exposure} 且 records∈{audit,publish} 且 approach≠negotiate"},
+      {"id": "aid_no_gap", "blocks": ["aid"], "when": "unmet<2 且 fatigue<60"},
+      {"id": "aid_low_solidarity", "blocks": ["aid"], "when": "solidarity<55"}
+    ]
+  },
+
+  "defence_bias": {
+    "note": "每种防御对每个候选的偏置，取值 [-1,1]。这是「相对倾向」，不是绝对分数。",
+    "intellectualizing": {"assigned": 0.6, "aid": -1.0, "rest": 0.1},
+    "projection": {"refuse": 0.9, "aid": -0.5, "assigned": -1.0},
+    "reaction_formation": {"aid": 1.0, "rest": -1.0},
+    "humor": {"aid": 0.5, "refuse": 0.3},
+    "sublimation": {"assigned": 1.0, "rest": -0.6},
+    "denial": {"assigned": 0.5, "rest": 1.0, "refuse": -0.9},
+    "splitting": {"refuse": 1.0, "aid": 0.7, "assigned": -0.8},
+    "numbing": {"assigned": 0.7, "rest": 0.4, "refuse": -0.8},
+    "avoidance": {"rest": 1.0, "refuse": 0.6, "assigned": -1.0},
+    "distancing": {"rest": 0.7, "aid": -1.0},
+    "checking": {"assigned": 0.8, "rest": -0.5},
+    "somatizing": {"rest": 1.0, "refuse": 0.5, "assigned": -1.0},
+    "scanning": {"rest": -1.0, "refuse": 0.7, "claim": 0.4},
+    "idealization": {"aid": 1.0, "refuse": -0.6},
+    "devaluation": {"refuse": 1.0, "aid": -1.0},
+    "omnipotence": {"assigned": 1.0, "aid": -1.0},
+    "passive_aggression": {"rest": 0.8, "claim": 0.6, "assigned": -0.7},
+    "identification_aggressor": {"assigned": 0.6, "claim": 0.8, "aid": -0.8}
+  },
+
+  "condition_bias": {
+    "note": "8 种精神疾病条件对候选的偏置，取值 [-1,1]。",
+    "hypervigilance": {"rest": -0.9, "claim": 0.4, "refuse": 0.5, "assigned": -0.3},
+    "dissociation": {"assigned": -0.8, "rest": 0.6, "refuse": 0.4},
+    "affective_numbing": {"rest": 0.9, "aid": -0.8, "refuse": 0.3, "assigned": -0.5},
+    "intrusive_memory": {"rest": 0.6, "refuse": 0.8, "assigned": -0.9},
+    "compulsive_checking": {"assigned": 0.7, "rest": -0.6, "claim": -0.3},
+    "social_withdrawal": {"rest": 0.8, "aid": -0.7, "refuse": 0.4},
+    "emotional_dysregulation": {"refuse": 1.0, "aid": 0.5, "assigned": -0.7},
+    "somatic_expression": {"rest": 1.0, "refuse": 0.4, "assigned": -1.0}
+  },
+
+  "need_rules": {
+    "note": "生理需求：直接从角色状态算出 [0,1]，不是偏置。",
+    "rest": "score = clamp(fatigue/100, 0, 1)",
+    "claim": "score = clamp((100-fatigue)/100 × unmet/4, 0, 1)",
+    "assigned": "score = clamp((100-fatigue)/100, 0, 1)",
+    "aid": "score = clamp(solidarity/100, 0, 1)",
+    "refuse": "score = clamp(anger/100, 0, 1)"
+  },
+
+  "boundary_rules": {
+    "note": "边界触碰程度 [0,1]。触碰越强，越倾向拒绝/申诉。",
+    "formula": "boundary_touch = 1.0 if 命中 else 0.0",
+    "maps_to": {"refuse": "boundary_touch", "assigned": "-boundary_touch"}
+  },
+
+  "relation_rules": {
+    "note": "关系倾向 [0,1]。",
+    "aid": "solidarity/100",
+    "assigned": "trust/100",
+    "refuse": "(100-trust)/100"
+  },
+
+  "institution_rules": {
+    "note": "制度压力 [0,1]。管理越强硬，越倾向拒绝。",
+    "refuse": "force→1.0, order→0.7, negotiate→0.2, offer→0.1",
+    "assigned": "force→0.1, order→0.3, negotiate→0.8, offer→0.9"
+  },
+
+  "aid_rarity": {
+    "note": "Q2：稀有但高代价。门槛不能只靠 unmet——开局所有人 unmet=0，互助会永远不可达。改为「有求助信号」或「本人长期透支」即可。",
+    "min_unmet": 2,
+    "min_solidarity": 55,
+    "allow_when_others_unmet": 1,
+    "allow_when_self_fatigue_over": 70,
+    "self_cost_fatigue": 14,
+    "self_cost_wellness": 6,
+    "target_gain_fatigue": 18,
+    "target_gain_wellness": 10,
+    "target_gain_unmet": 1
+  },
+
+  "survival_alignment": {
+    "note": "决策不直接改 dead，只改 wellness；survival_layer 每段结算时统一判 sick/dead。",
+    "decision_wellness_cost": {"refuse": 0, "rest": 4, "aid": -6, "claim": -2, "assigned": -1},
+    "explain": "统一规则：正值=恢复，负值=消耗。rest=+4（休息恢复）、aid=-6（助人消耗自己）、claim=-2（越权取用有代价）、assigned=-1（上班消耗）、refuse=0。wellness_delta 直接返回该值。",
+    "sick_threshold": 45,
+    "death_threshold": 0
+  },
+
+  "condition_to_defence": {
+    "hypervigilance": {"scanning": 0.6, "checking": 0.8},
+    "dissociation": {"numbing": 0.6, "distancing": 0.7},
+    "affective_numbing": {"numbing": 0.5, "intellectualizing": 0.8},
+    "intrusive_memory": {"avoidance": 0.5, "distancing": 0.7},
+    "compulsive_checking": {"checking": 0.5, "intellectualizing": 0.9},
+    "social_withdrawal": {"distancing": 0.6, "avoidance": 0.7},
+    "emotional_dysregulation": {"splitting": 0.5, "projection": 0.6},
+    "somatic_expression": {"somatizing": 0.5, "denial": 0.7}
+  }
+}

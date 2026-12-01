@@ -1,0 +1,33 @@
+{
+  "schema": "SHIFT-namepack-v1",
+  "culture": "slavic",
+  "label": "东欧 / 斯拉夫",
+  "weight": 1.6,
+  "surnames": [
+    "Volkov", "Sokolov", "Lebedev", "Morozov", "Kuznetsov", "Popov", "Novak", "Kowalski",
+    "Zielinski", "Horvath", "Petrov", "Ivanov", "Fedorov", "Baranov", "Tkachenko", "Shevchenko",
+    "Dvorak", "Prochazka", "Jankovic", "Markovic"
+  ],
+  "given_male": [
+    "Arkady", "Boris", "Dmitri", "Evgeny", "Fyodor", "Grigori", "Ilya", "Konstantin",
+    "Lev", "Mikhail", "Nikolai", "Oleg", "Pavel", "Roman", "Sergei", "Timur",
+    "Vadim", "Viktor", "Yuri", "Zinovy"
+  ],
+  "given_female": [
+    "Anya", "Darya", "Elena", "Galina", "Irina", "Ksenia", "Lidia", "Marina",
+    "Natalia", "Oksana", "Polina", "Raisa", "Svetlana", "Tatiana", "Ulyana", "Vera",
+    "Yelena", "Zoya", "Alexandra", "Sofiya"
+  ],
+  "given_neutral": [
+    "Sasha", "Zhenya", "Valya", "Slava", "Misha", "Pasha", "Vanya", "Shura",
+    "Nikita", "Ruslan", "Milan", "Sava", "Dana", "Leni", "Ari", "Kai",
+    "Nika", "Yura", "Vaska", "Toma"
+  ],
+  "format": "{given} {surname}",
+  "titles": {
+    "institution": ["登记员", "协理", "值守", "候补", "外聘"],
+    "peer": ["老{short}", "{short}", "{short}", "{short}", "{short}"],
+    "formal": ["{surname}", "{surname}女士", "{surname}先生"]
+  },
+  "call_sign_pattern": ["{surname_short}-{n}", "{given_short}-{n}", "R-{nn}"]
+}

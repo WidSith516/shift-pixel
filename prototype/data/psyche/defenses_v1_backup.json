@@ -1,0 +1,366 @@
+{
+  "schema": "SHIFT-defense-v1",
+  "orientation": "object_relations",
+  "note": "客体关系取向。每种防御写清：防谁（target）、防什么内容（protects）、何时触发（triggers）、代价（cost）、被点破时的反应（when_named）。所有字段都参与运行时驱动。",
+  "defenses": [
+    {
+      "id": "intellectualizing",
+      "label": "理智化",
+      "definition": "把感受转成分析，用理解代替体验",
+      "observable": ["把感受说成分析", "用术语描述自己的处境", "被问感受时先讲原因"],
+      "protects": ["被看见脆弱", "被当成失控的人"],
+      "target": "any_authority",
+      "triggers": ["被问感受", "有人表达强烈情绪", "自己快要哭"],
+      "cost": "能撑住场面，但别人靠近不了",
+      "when_named": "更用力地解释，然后沉默",
+      "params": {
+        "threshold": 3,
+        "intensity": 0.55,
+        "duration_segments": 2,
+        "relation_impact": -0.08,
+        "relief": 0.35,
+        "escalation": 1.4
+      }
+    },
+    {
+      "id": "projection",
+      "label": "投射",
+      "definition": "把自己不肯承认的情绪放到别人身上",
+      "observable": ["把自己不肯承认的情绪说成别人的", "总觉得有人在针对自己", "先发制人地 defensive"],
+      "protects": ["承认自己也有那份情绪", "承认自己想靠近"],
+      "target": "specific_person",
+      "triggers": ["有人对自己冷淡", "分配不均", "被比较"],
+      "cost": "容易把关系推远",
+      "when_named": "反过来说对方才是那样",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.75,
+        "duration_segments": 3,
+        "relation_impact": -0.18,
+        "relief": 0.30,
+        "escalation": 1.7
+      }
+    },
+    {
+      "id": "reaction_formation",
+      "label": "反向形成",
+      "definition": "对最在意的人格外客气，把恨意翻成过度照顾",
+      "observable": ["对最在意的人格外客气", "过度照顾让他人不适", "抢着替对方干活"],
+      "protects": ["承认自己恨他", "承认自己需要他"],
+      "target": "specific_person",
+      "triggers": ["和在意的人独处", "对方示弱", "被对方拒绝"],
+      "cost": "真话说不出口",
+      "when_named": "更加倍地照顾，几乎强迫",
+      "params": {
+        "threshold": 3,
+        "intensity": 0.65,
+        "duration_segments": 3,
+        "relation_impact": -0.05,
+        "relief": 0.40,
+        "escalation": 1.5
+      }
+    },
+    {
+      "id": "humor",
+      "label": "幽默",
+      "definition": "越是难的时候越讲笑话，把严重的事说成段子",
+      "observable": ["越是难的时候越会讲冷笑话", "把严重的事说成段子", "别人哭时他逗人笑"],
+      "protects": ["直面事情的严重性", "让别人为自己担心"],
+      "target": "group",
+      "triggers": ["气氛沉重", "有人开始哭", "自己被点名"],
+      "cost": "别人分不清他什么时候是真的不行",
+      "when_named": "笑着说「我没事」，然后走开",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.40,
+        "duration_segments": 1,
+        "relation_impact": 0.04,
+        "relief": 0.45,
+        "escalation": 1.2
+      }
+    },
+    {
+      "id": "sublimation",
+      "label": "升华",
+      "definition": "把手上的活做到极细，把痛苦变成可交付的东西",
+      "observable": ["把手上的活做到极细", "把痛苦变成可交付的东西", "反复打磨同一个细节"],
+      "protects": ["承认自己撑不住", "承认这活没有意义"],
+      "target": "self",
+      "triggers": ["任务被否定", "无事可做", "有人质疑他的能力"],
+      "cost": "看起来没事，其实一直在撑",
+      "when_named": "继续做，做得更细",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.50,
+        "duration_segments": 4,
+        "relation_impact": 0.06,
+        "relief": 0.55,
+        "escalation": 1.3
+      }
+    },
+    {
+      "id": "denial",
+      "label": "否认",
+      "definition": "说自己没事，同时身体在抖",
+      "observable": ["说自己没事，同时手在抖", "拒绝承认累", "把明显的问题说成小问题"],
+      "protects": ["承认自己需要帮助", "承认情况已经失控"],
+      "target": "self",
+      "triggers": ["被关心", "身体发出信号", "有人指出他的状态"],
+      "cost": "问题拖到倒下才被发现",
+      "when_named": "重复「我没事」，语气变硬",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.85,
+        "duration_segments": 4,
+        "relation_impact": -0.10,
+        "relief": 0.25,
+        "escalation": 1.8
+      }
+    },
+    {
+      "id": "splitting",
+      "label": "分裂",
+      "definition": "把人分成全好的与全坏的，同一个人一会儿极好一会儿极差",
+      "observable": ["对同一个人一会儿极好一会儿极差", "把人分成可靠的与没救的", "昨天还夸今天就说透"],
+      "protects": ["承认人是复杂的", "承认自己也矛盾"],
+      "target": "specific_person",
+      "triggers": ["被同一个人既帮助又拒绝", "看到喜欢的人做坏事", "换班"],
+      "cost": "关系不稳",
+      "when_named": "把对方归到坏的那一类",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.90,
+        "duration_segments": 3,
+        "relation_impact": -0.25,
+        "relief": 0.20,
+        "escalation": 2.0
+      }
+    },
+    {
+      "id": "numbing",
+      "label": "情感隔离",
+      "definition": "讲述惨事时语气平得像念清单",
+      "observable": ["讲述惨事时语气平得像念清单", "该难过的时候没有反应", "对好消息也没有反应"],
+      "protects": ["体验情绪本身", "被情绪淹没"],
+      "target": "self",
+      "triggers": ["回忆过去", "目睹他人痛苦", "被要求表达"],
+      "cost": "别人以为他不在乎",
+      "when_named": "停顿，然后继续用同样的语气讲",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.70,
+        "duration_segments": 4,
+        "relation_impact": -0.12,
+        "relief": 0.50,
+        "escalation": 1.2
+      }
+    },
+    {
+      "id": "avoidance",
+      "label": "回避",
+      "definition": "绕着某个地方走，把话题转开",
+      "observable": ["绕着某个地方走", "把话题转开", "被问到就起身倒水"],
+      "protects": ["面对特定的人/地点/记忆", "再次受伤"],
+      "target": "specific_place",
+      "triggers": ["接近特定房间", "有人提起某件事", "遇到特定的人"],
+      "cost": "该处理的事一直没处理",
+      "when_named": "离开房间",
+      "params": {
+        "threshold": 1,
+        "intensity": 0.60,
+        "duration_segments": 3,
+        "relation_impact": -0.06,
+        "relief": 0.60,
+        "escalation": 1.1
+      }
+    },
+    {
+      "id": "distancing",
+      "label": "疏离",
+      "definition": "用第三人称说自己，把自己当观察对象",
+      "observable": ["用第三人称说自己", "把自己当观察对象", "说「这个人」而不是「我」"],
+      "protects": ["承认自己在场", "承认自己需要别人"],
+      "target": "self",
+      "triggers": ["被要求表态", "关系变近", "被感谢"],
+      "cost": "很难被真正靠近",
+      "when_named": "退得更远，改用更抽象的说法",
+      "params": {
+        "threshold": 3,
+        "intensity": 0.55,
+        "duration_segments": 3,
+        "relation_impact": -0.14,
+        "relief": 0.45,
+        "escalation": 1.4
+      }
+    },
+    {
+      "id": "checking",
+      "label": "检查",
+      "definition": "反复确认已经确认过的事",
+      "observable": ["门锁要拉三次", "登记表会重抄一遍再交", "别人确认过的事他要再看一眼"],
+      "protects": ["承认事情可能出错", "承认自己控制不了"],
+      "target": "self",
+      "triggers": ["交接", "有人动过他负责的东西", "被催"],
+      "cost": "耗时，且越来越难信任自己",
+      "when_named": "当面再检查一遍",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.50,
+        "duration_segments": 2,
+        "relation_impact": -0.03,
+        "relief": 0.55,
+        "escalation": 1.3
+      }
+    },
+    {
+      "id": "somatizing",
+      "label": "躯体化",
+      "definition": "心里有压力的时候，身上先难受",
+      "observable": ["心里有压力的时候先喊身上难受", "查不出原因的疼，但他确实疼", "一紧张就手抖"],
+      "protects": ["说出「我撑不住」", "承认是情绪问题"],
+      "target": "self",
+      "triggers": ["连续加班", "被质疑装病", "冲突现场"],
+      "cost": "真实需求被当成抱怨",
+      "when_named": "更具体地描述疼痛的位置",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.60,
+        "duration_segments": 3,
+        "relation_impact": -0.08,
+        "relief": 0.40,
+        "escalation": 1.5
+      }
+    },
+    {
+      "id": "scanning",
+      "label": "扫描",
+      "definition": "进门先看出口，不断确认周围人的位置",
+      "observable": ["进门先看出口", "不断确认周围人的位置", "总坐在能看见两个出口的位置"],
+      "protects": ["被突袭", "被困住"],
+      "target": "environment",
+      "triggers": ["进入陌生空间", "人多", "背后有人"],
+      "cost": "无法真正休息",
+      "when_named": "换到更靠墙的位置",
+      "params": {
+        "threshold": 1,
+        "intensity": 0.75,
+        "duration_segments": 4,
+        "relation_impact": -0.02,
+        "relief": 0.35,
+        "escalation": 1.6
+      }
+    },
+    {
+      "id": "idealization",
+      "label": "理想化",
+      "definition": "把某个人想得过分好，好到看不见他的局限",
+      "observable": ["把某个人说得没有缺点", "替那个人解释所有行为", "听不得别人说他不好"],
+      "protects": ["承认那个人也会伤人", "承认自己看错了"],
+      "target": "specific_person",
+      "triggers": ["被理想化对象忽视", "有人说那个人不好", "那个人犯错"],
+      "cost": "失望时塌得特别快",
+      "when_named": "更用力地辩护",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.80,
+        "duration_segments": 4,
+        "relation_impact": -0.05,
+        "relief": 0.30,
+        "escalation": 1.9
+      }
+    },
+    {
+      "id": "devaluation",
+      "label": "贬低",
+      "definition": "把曾经看重的人说得一文不值",
+      "observable": ["把以前夸过的人说得一无是处", "用轻蔑的称呼", "拒绝承认对方帮过自己"],
+      "protects": ["承认自己曾经需要他", "承认自己受伤了"],
+      "target": "specific_person",
+      "triggers": ["失望", "被拒绝", "对方离开"],
+      "cost": "失去本来可以修复的关系",
+      "when_named": "冷笑，不回应",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.85,
+        "duration_segments": 3,
+        "relation_impact": -0.22,
+        "relief": 0.25,
+        "escalation": 1.8
+      }
+    },
+    {
+      "id": "omnipotence",
+      "label": "全能控制",
+      "definition": "什么都想自己扛，不让别人插手",
+      "observable": ["拒绝别人帮忙", "把别人的活也接过来", "别人做的时候在旁边盯着"],
+      "protects": ["承认自己需要别人", "承认自己也会失败"],
+      "target": "self",
+      "triggers": ["任务分配给别人", "有人做得比他好", "被照顾"],
+      "cost": "累垮自己，也让别人觉得自己不被信任",
+      "when_named": "把活抢回来自己做",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.70,
+        "duration_segments": 4,
+        "relation_impact": -0.10,
+        "relief": 0.40,
+        "escalation": 1.6
+      }
+    },
+    {
+      "id": "passive_aggression",
+      "label": "被动攻击",
+      "definition": "不正面拒绝，但让事情做不成",
+      "observable": ["答应了但拖着", "「忘了」关键步骤", "用客气话表达不满"],
+      "protects": ["正面冲突", "承认自己在生气"],
+      "target": "specific_person",
+      "triggers": ["被强制指派", "觉得不公平", "无法拒绝"],
+      "cost": "问题被拖大，责任却说不清",
+      "when_named": "更加客气，拖得更久",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.65,
+        "duration_segments": 3,
+        "relation_impact": -0.16,
+        "relief": 0.35,
+        "escalation": 1.5
+      }
+    },
+    {
+      "id": "identification_aggressor",
+      "label": "向攻击者认同",
+      "definition": "被怎么对待，就怎么对待更弱的人",
+      "observable": ["对新人用自己被对待的方式", "重复自己受过的规矩", "说「我当年也是这样」"],
+      "protects": ["承认自己是受害者", "承认自己也在伤人"],
+      "target": "weaker_person",
+      "triggers": ["获得一点权力", "看到比自己弱的人", "被上级肯定"],
+      "cost": "把伤害传下去",
+      "when_named": "强调这是规矩",
+      "params": {
+        "threshold": 2,
+        "intensity": 0.90,
+        "duration_segments": 4,
+        "relation_impact": -0.28,
+        "relief": 0.20,
+        "escalation": 2.0
+      }
+    }
+  ],
+  "target_types": {
+    "self": {"label": "自己", "note": "防的是承认自己的某部分"},
+    "specific_person": {"label": "某个具体的人", "note": "对象会变，但类型固定"},
+    "any_authority": {"label": "任何有权的人", "note": "换谁当权都一样"},
+    "group": {"label": "一群人", "note": "在群体面前"},
+    "specific_place": {"label": "某个地点", "note": "空间触发"},
+    "environment": {"label": "环境本身", "note": "不针对人"},
+    "weaker_person": {"label": "比自己弱的人", "note": "向下转移"}
+  },
+  "protect_types": {
+    "被看见脆弱": {"label": "被看见"},
+    "被当成失控的人": {"label": "失控"},
+    "承认自己也有那份情绪": {"label": "承认"},
+    "被丢下": {"label": "被丢下"},
+    "被控制": {"label": "被控制"},
+    "被可怜": {"label": "被可怜"}
+  }
+}

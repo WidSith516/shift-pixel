@@ -1,0 +1,342 @@
+{
+  "schema": "SHIFT-psyche-v2",
+  "note": "只写外显表现，不写客观阐释。每条 observable 都是别人能看到/听到的，不含病因解释。",
+  "conditions": [
+    {
+      "id": "hypervigilance",
+      "label": "过度警觉",
+      "observable": [
+        "总坐在能看见两个出口的位置",
+        "别人走近时会先停下手里的事",
+        "夜里醒得比换班时间早",
+        "有人从背后经过会整个肩膀绷起来",
+        "进门先数房间里有几个人"
+      ],
+      "needs": ["可预期的作息", "被提前告知变化"],
+      "stressors": ["突然的敲门", "背后有人靠近", "计划临时改动"],
+      "defenses": {"scanning": 0.42, "checking": 0.28, "avoidance": 0.18, "intellectualizing": 0.12}
+    },
+    {
+      "id": "dissociation",
+      "label": "解离",
+      "observable": [
+        "说话说到一半会停住，像在听别处",
+        "手上有活但眼睛不在活上",
+        "被问到刚才做了什么，答不上来",
+        "走路时会突然站住，然后接着走",
+        "手上的东西掉了才回过神"
+      ],
+      "needs": ["不被打断的过渡时间", "具体的当下任务"],
+      "stressors": ["连续被打断", "需要同时处理多件事", "被要求回忆细节"],
+      "defenses": {"numbing": 0.38, "distancing": 0.30, "avoidance": 0.20, "somatizing": 0.12}
+    },
+    {
+      "id": "affective_numbing",
+      "label": "情感麻木",
+      "observable": [
+        "对好消息和坏消息反应一样平",
+        "吃饭很慢，但会吃完",
+        "别人哭的时候他会递东西，不说话",
+        "被问「你还好吗」时停顿，然后说「还行」",
+        "该笑的地方不笑"
+      ],
+      "needs": ["低强度的陪伴", "不需要表现的场合"],
+      "stressors": ["被要求表态", "集体情绪场合", "被比较"],
+      "defenses": {"numbing": 0.40, "intellectualizing": 0.28, "denial": 0.20, "sublimation": 0.12}
+    },
+    {
+      "id": "intrusive_memory",
+      "label": "侵入性回忆",
+      "observable": [
+        "闻到某些气味会突然不说话",
+        "重复讲同一段往事，细节每次略有不同",
+        "对某个房间绕着走",
+        "听到某种声音会停住",
+        "讲到一半突然说「算了」"
+      ],
+      "needs": ["可回避的路线", "不被追问"],
+      "stressors": ["特定气味或声音", "被要求复述", "回到相似空间"],
+      "defenses": {"avoidance": 0.42, "distancing": 0.26, "numbing": 0.20, "somatizing": 0.12}
+    },
+    {
+      "id": "compulsive_checking",
+      "label": "强迫性检查",
+      "observable": [
+        "门锁要拉三次",
+        "登记表会重抄一遍再交",
+        "别人已经确认过的事他要再看一眼",
+        "离开房间后会回去一次",
+        "数东西时嘴唇在动"
+      ],
+      "needs": ["明确的一次性确认", "可核对的凭据"],
+      "stressors": ["被打断的流程", "口头承诺", "模糊的责任划分"],
+      "defenses": {"checking": 0.48, "intellectualizing": 0.24, "sublimation": 0.16, "denial": 0.12}
+    },
+    {
+      "id": "social_withdrawal",
+      "label": "社交回避",
+      "observable": [
+        "吃饭总比别人晚半小时",
+        "会上不发言，会后单独找人讲",
+        "走廊遇到人会换一边走",
+        "别人聚在一起时他去干活",
+        "被叫到名字会先看别处"
+      ],
+      "needs": ["小规模接触", "书面沟通渠道"],
+      "stressors": ["被点名", "公开场合发言", "强制团建"],
+      "defenses": {"avoidance": 0.40, "distancing": 0.30, "humor": 0.16, "sublimation": 0.14}
+    },
+    {
+      "id": "emotional_dysregulation",
+      "label": "情绪失调",
+      "observable": [
+        "道歉和发火之间隔不了几分钟",
+        "会把一件小事记很久",
+        "别人态度稍冷就会整晚不睡",
+        "说话音量突然变大又突然变轻",
+        "反复问同一个人「你是不是生气了」"
+      ],
+      "needs": ["明确的边界", "不被抛弃的保证"],
+      "stressors": ["被忽视", "关系变动", "模糊的承诺"],
+      "defenses": {"splitting": 0.32, "projection": 0.28, "reaction_formation": 0.22, "acting_out": 0.18}
+    },
+    {
+      "id": "somatic_expression",
+      "label": "躯体表达",
+      "observable": [
+        "压力大的时候手会抖",
+        "说头疼但查不出原因",
+        "累到站不住也不肯说累",
+        "频繁揉一个固定的位置",
+        "情绪起伏时会按住胸口"
+      ],
+      "needs": ["真实的身体休息", "被相信"],
+      "stressors": ["长时间站立", "被质疑装病", "连续加班"],
+      "defenses": {"somatizing": 0.46, "denial": 0.24, "numbing": 0.18, "reaction_formation": 0.12}
+    },
+    {
+      "id": "attachment_anxiety",
+      "label": "依恋焦虑",
+      "observable": [
+        "别人出门前会问「你什么时候回来」",
+        "对方没回话就连问三遍",
+        "会主动帮别人做事换一句谢谢",
+        "独处时反复看门口",
+        "对方跟别人说话时他站得很近"
+      ],
+      "needs": ["稳定的回应", "明确的离开与回来"],
+      "stressors": ["对方沉默", "对方离开视线", "关系里出现第三个人"],
+      "defenses": {"reaction_formation": 0.28, "idealization": 0.26, "projection": 0.24, "acting_out": 0.22}
+    },
+    {
+      "id": "attachment_avoidance",
+      "label": "依恋回避",
+      "observable": [
+        "别人靠近时他会找事做",
+        "被关心时会说「不用」",
+        "从不主动找人，但会留意谁在",
+        "别人示好时他会转开话题",
+        "独处时反而放松"
+      ],
+      "needs": ["不被侵入的空间", "可自己决定靠近的时机"],
+      "stressors": ["被追问感受", "被要求依赖别人", "身体接触"],
+      "defenses": {"distancing": 0.38, "omnipotence": 0.26, "intellectualizing": 0.20, "avoidance": 0.16}
+    },
+    {
+      "id": "perfectionism",
+      "label": "完美主义",
+      "observable": [
+        "反复擦一个已经干净的台面",
+        "交东西前要重做一遍",
+        "别人做得差不多他会接过去重做",
+        "说自己「还没弄好」但已经超时",
+        "对小事的标准比别人高很多"
+      ],
+      "needs": ["明确的「够好」标准", "允许不完美"],
+      "stressors": ["被催", "别人接手他的活", "标准模糊"],
+      "defenses": {"sublimation": 0.34, "checking": 0.26, "intellectualizing": 0.22, "omnipotence": 0.18}
+    },
+    {
+      "id": "shame_avoidance",
+      "label": "羞耻回避",
+      "observable": [
+        "被表扬时低头或转开",
+        "做错事会先解释很久",
+        "不愿让别人看见自己吃饭",
+        "被问到私事会突然安静",
+        "宁可不做也不愿做不好"
+      ],
+      "needs": ["不被注视的空间", "错误被当作事情而非人"],
+      "stressors": ["被当众指出", "被表扬", "需要求助"],
+      "defenses": {"avoidance": 0.32, "devaluation_of_self": 0.26, "reaction_formation": 0.22, "humor": 0.20}
+    },
+    {
+      "id": "control_needs",
+      "label": "控制需求",
+      "observable": [
+        "别人动过的东西他会重新摆",
+        "安排别人做事时给出非常具体的步骤",
+        "计划被改动时会反复确认新计划",
+        "不愿意把关键环节交给别人",
+        "看到别人用不同方法会站在旁边看"
+      ],
+      "needs": ["可预测的流程", "被咨询"],
+      "stressors": ["临时变更", "别人自作主张", "信息不对称"],
+      "defenses": {"omnipotence": 0.36, "intellectualizing": 0.26, "passive_aggression": 0.20, "checking": 0.18}
+    },
+    {
+      "id": "learned_helplessness",
+      "label": "习得性无助",
+      "observable": [
+        "被安排什么就做什么，不提问",
+        "遇到问题先说「没用的」",
+        "别人提出改善方案他说「试过了」",
+        "做一半停下来等指令",
+        "不主动争取任何东西"
+      ],
+      "needs": ["小的可见的成功", "不被替做"],
+      "stressors": ["被替做", "又一次失败", "被说「你行的」"],
+      "defenses": {"numbing": 0.34, "denial": 0.24, "avoidance": 0.22, "passive_aggression": 0.20}
+    },
+    {
+      "id": "martyr_complex",
+      "label": "牺牲者情结",
+      "observable": [
+        "总是最后一个吃饭",
+        "说「我没事，你们先」但站着不走",
+        "把自己做的最累的活讲给别人听",
+        "拒绝轮换但抱怨累",
+        "别人感谢他时他说「应该的」然后叹气"
+      ],
+      "needs": ["被看见的付出", "被允许休息"],
+      "stressors": ["付出被忽略", "别人不领情", "被要求休息"],
+      "defenses": {"reaction_formation": 0.32, "sublimation": 0.26, "passive_aggression": 0.24, "idealization": 0.18}
+    },
+    {
+      "id": "chronic_suspicion",
+      "label": "慢性猜疑",
+      "observable": [
+        "别人对他好他会问「为什么」",
+        "记住别人说过的每句话的细节",
+        "反复确认同一件事的说法有没有变",
+        "不说明理由就拒绝好意",
+        "把别人的小声说话当成在说他"
+      ],
+      "needs": ["一致的行为", "不被突然改变"],
+      "stressors": ["突然的好意", "信息不一致", "被排除在外"],
+      "defenses": {"projection": 0.38, "intellectualizing": 0.24, "distancing": 0.20, "devaluation": 0.18}
+    },
+    {
+      "id": "emotional_dependency",
+      "label": "情感依赖",
+      "observable": [
+        "总跟着同一个人",
+        "别人忙时他在旁边站着",
+        "对方跟别人说话他会插进来",
+        "一个人待着时会反复找事做",
+        "被拒绝后会更黏"
+      ],
+      "needs": ["稳定的在场", "明确的边界"],
+      "stressors": ["被单独留下", "对方有别的亲近的人", "被拒绝"],
+      "defenses": {"idealization": 0.30, "reaction_formation": 0.26, "projection": 0.24, "acting_out": 0.20}
+    },
+    {
+      "id": "alexithymia",
+      "label": "述情障碍",
+      "observable": [
+        "被问感受时说「不知道」",
+        "能描述事情经过但说不出情绪",
+        "用身体感觉代替情绪词",
+        "别人哭他递纸但不知道为什么",
+        "被追问会烦"
+      ],
+      "needs": ["具体的问法", "不用描述情绪的沟通"],
+      "stressors": ["被问「你怎么了」", "需要表达情绪", "心理咨询式对话"],
+      "defenses": {"intellectualizing": 0.36, "somatizing": 0.28, "numbing": 0.22, "distancing": 0.14}
+    },
+    {
+      "id": "grief_unresolved",
+      "label": "未处理的哀伤",
+      "observable": [
+        "提到某个名字时会停一下",
+        "保留某个人的东西不让动",
+        "在某些日子特别安静",
+        "说起过去用现在时",
+        "别人提到死亡会转开话题"
+      ],
+      "needs": ["被允许不提", "时间"],
+      "stressors": ["提到那个名字", "清理旧物", "别人说「节哀」"],
+      "defenses": {"denial": 0.30, "idealization": 0.26, "numbing": 0.24, "avoidance": 0.20}
+    },
+    {
+      "id": "burnout",
+      "label": "耗竭",
+      "observable": [
+        "做事变慢但没有抱怨",
+        "对以前在意的事不再反应",
+        "坐在那里不动的时间变长",
+        "说话变短",
+        "被问「还好吗」时会说「就是有点累」"
+      ],
+      "needs": ["真实的休息", "减少负荷"],
+      "stressors": ["继续加班", "被要求撑住", "被说「再坚持一下」"],
+      "defenses": {"numbing": 0.32, "denial": 0.26, "sublimation": 0.24, "somatizing": 0.18}
+    },
+    {
+      "id": "paranoia_spectrum",
+      "label": "偏执",
+      "observable": [
+        "会记录别人说过的话",
+        "认为事情背后有安排",
+        "对巧合不信",
+        "反复检查有没有人动过他的东西",
+        "跟人说话时观察对方表情"
+      ],
+      "needs": ["可验证的事实", "不被嘲笑"],
+      "stressors": ["被当傻子", "信息模糊", "别人交头接耳"],
+      "defenses": {"projection": 0.34, "intellectualizing": 0.28, "checking": 0.20, "devaluation": 0.18}
+    },
+    {
+      "id": "emotional_suppression",
+      "label": "情绪压抑",
+      "observable": [
+        "被激怒时反而更客气",
+        "手在抖但声音很稳",
+        "从不说不",
+        "事后一个人待很久",
+        "别人吵架时他会去收拾东西"
+      ],
+      "needs": ["安全的出口", "被允许生气"],
+      "stressors": ["被逼表态", "冲突现场", "被要求忍"],
+      "defenses": {"reaction_formation": 0.34, "numbing": 0.26, "somatizing": 0.22, "denial": 0.18}
+    },
+    {
+      "id": "dissociative_identity",
+      "label": "状态切换",
+      "observable": [
+        "同一个人的语气和用词会突然变",
+        "对同一件事前后记忆不一致",
+        "被叫某个称呼时反应不同",
+        "做事的方式前后不同",
+        "有时认得人有时不认得"
+      ],
+      "needs": ["不被追问一致性", "稳定的称呼"],
+      "stressors": ["被指出矛盾", "被要求解释", "突然的称呼"],
+      "defenses": {"dissociative_denial": 0.32, "numbing": 0.26, "distancing": 0.24, "avoidance": 0.18}
+    },
+    {
+      "id": "chronic_pain",
+      "label": "慢性疼痛",
+      "observable": [
+        "坐久了会换姿势",
+        "走路时一条腿不太吃劲",
+        "阴天会更安静",
+        "拒绝需要久站的活",
+        "被问疼不疼时说「习惯了」"
+      ],
+      "needs": ["可调整的姿势", "不被要求硬撑"],
+      "stressors": ["长时间站立", "被说矫情", "天气变化"],
+      "defenses": {"somatizing": 0.32, "denial": 0.26, "numbing": 0.24, "sublimation": 0.18}
+    }
+  ]
+}

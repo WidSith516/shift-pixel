@@ -1,0 +1,44 @@
+extends SceneTree
+## 诊断：为什么 12 种防御都选「上班」？逐因素拆开看。
+
+const DL = preload("res://decision_layer.gd")
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func run() -> void:
+	var dl = DL.new()
+	dl.setup()
+	var base_person := {
+		"id": "probe", "name": "测试", "dead": false,
+		"fatigue": 45, "trust": 50, "anger": 25, "solidarity": 50,
+		"self_interest": 40, "unmet": 2, "fear": "privacy",
+		"psyche": {"defense_id": "", "condition_id": ""},
+	}
+	var assignment := {"task": "ration", "approach": "order"}
+	var board := {"records": "preserve", "isolate": ""}
+	var legal: Dictionary = dl.legal_candidates(base_person, assignment, board)
+	print("=== legal ===")
+	for c in legal:
+		print("  %-9s legal=%s blocked=%s" % [c, str(legal[c].legal), str(legal[c].blocked_by)])
+
+	print("=== parts for 中立人格 ===")
+	var res: Dictionary = dl.score(base_person, assignment, board, legal, {})
+	for f in res.parts:
+		print("  %-12s %s" % [f, str(res.parts[f])])
+	print("  total scores: ", str(res.scores))
+
+	print("=== parts for 反向形成（应推向互助）===")
+	var p2: Dictionary = base_person.duplicate(true)
+	p2["psyche"] = {"defense_id": "reaction_formation", "condition_id": ""}
+	# 互助需要 unmet>=2 且 solidarity>=55，这里刚好不够
+	var legal2: Dictionary = dl.legal_candidates(p2, assignment, board)
+	print("  aid legal=", str(legal2.aid))
+	p2["solidarity"] = 70
+	var legal3: Dictionary = dl.legal_candidates(p2, assignment, board)
+	print("  aid legal (solidarity=70): ", str(legal3.aid))
+	var res3: Dictionary = dl.score(p2, assignment, board, legal3, {})
+	for f in res3.parts:
+		print("  %-12s %s" % [f, str(res3.parts[f])])
+	print("  total: ", str(res3.scores))
+	quit(0)

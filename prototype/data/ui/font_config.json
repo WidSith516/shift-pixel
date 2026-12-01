@@ -1,0 +1,20 @@
+﻿{
+  "schema": "exhaustion_line_font_tokens_v1",
+  "default_profile": "humanist_sans",
+  "profiles": {
+    "humanist_sans": {
+      "zh_CN": {
+        "primary": "res://fonts/NotoSansSC-Regular.ttf",
+        "fallback_system": ["Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC"],
+        "size_scale": 1.0,
+        "line_spacing": 8
+      },
+      "en": {
+        "primary": "res://fonts/NotoSansSC-Regular.ttf",
+        "fallback_system": ["Segoe UI", "Arial", "Microsoft YaHei UI"],
+        "size_scale": 0.96,
+        "line_spacing": 7
+      }
+    }
+  }
+}

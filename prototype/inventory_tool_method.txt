@@ -1,0 +1,6 @@
+func _build_inventory_tool(col:VBoxContainer) -> void:
+ var brief:Dictionary=sim.resource_brief()
+ col.add_child(_wrap("资源卡只做预读，不替代物资账。结算仍以实际库存和生存规则为准。",12,C.muted))
+ col.add_child(_wrap("本段最低需求：饭 %d · 水 %d\n结算后余量：饭 %+d · 水 %+d\n预计安全线：饭 %d 段 · 水 %d 段\n状态：%s" % [int(brief.get("food_need",0)),int(brief.get("water_need",0)),int(brief.get("food_after_need",0)),int(brief.get("water_after_need",0)),int(brief.get("food_runway",0)),int(brief.get("water_runway",0)),str(brief.get("forecast_band","安全"))],15,C.text))
+ col.add_child(_button("打开完整物资账",_show_inventory))
+

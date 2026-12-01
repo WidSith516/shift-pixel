@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "shifts": 3,
+  "segments_per_shift": 3,
+  "initial_rations": 16,
+  "initial_water": 22,
+  "initial_parts": 8,
+  "ration_work_output": 6,
+  "water_work_output": 7,
+  "maintenance_repair": 18,
+  "work_fatigue": 10,
+  "rest_recovery": 16,
+  "privacy_threshold": 46,
+  "collective_threshold": 42,
+  "model_request_budget": 3,
+  "model_timeout_seconds": 15,
+  "resident_count": 8,
+  "resident_count_min": 5,
+  "resident_count_max": 12,
+  "_resident_count_note": "剧本可在 roster.count 里覆盖；这里是没走剧本时的默认值"
+}

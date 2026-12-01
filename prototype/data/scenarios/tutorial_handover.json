@@ -1,0 +1,71 @@
+{
+  "schema": "SHIFT-scenario-v1",
+  "id": "tutorial_handover",
+  "label": "教学班次 · 人手不足",
+  "summary": "一班临时交接。六名居民留在设施里，物资余量有限；先看清名单、任务与门禁，再决定怎么排下一段。第一段结束后会出现一条固定脚本演练事件，用于练习阅读来源和选择回应；它不是上一段模拟行为的事实回放。",
+  "roster": {
+    "count": 6,
+    "min_count": 6,
+    "max_count": 6
+  },
+  "starting_supplies": {
+    "food": 12,
+    "water": 14,
+    "water_untreated": 10,
+    "filter": 6,
+    "parts": 8,
+    "tool": 5,
+    "processed_food": 5,
+    "raw_food": 8
+  },
+  "objectives": [
+    {
+      "id": "keep_people_visible",
+      "label": "先看见在场的人",
+      "detail": "安排前先读居民能做什么、需要什么、正在做什么。",
+      "kind": "orientation",
+      "tutorial_fail_if": ["new_death", "new_unserved", "new_sickness"],
+      "visible": true
+    },
+    {
+      "id": "trace_the_handover",
+      "label": "让交接有来处",
+      "detail": "物资、门禁、事件回应与最终报告都要能回看。",
+      "kind": "traceability",
+      "tutorial_fail_if": ["no_new_report"],
+      "visible": true
+    },
+    {
+      "id": "protect_capacity",
+      "label": "留出可调整的余地",
+      "detail": "岗位安排是提议；居民会行动、等待、拒绝或转向互助。",
+      "kind": "autonomy",
+      "tutorial_fail_if": ["new_coercion", "new_privacy_breach"],
+      "visible": true
+    }
+  ],
+  "narrator": {
+    "enabled": false,
+    "event_rate": 0.0,
+    "intensity": 0.0,
+    "params": {
+      "shortage_pressure": 0.0,
+      "conflict_pressure": 0.0,
+      "institution_pressure": 0.0,
+      "care_pressure": 0.0
+    }
+  },
+  "world": {
+    "floors": 2,
+    "clusters_min": 3,
+    "clusters_max": 3,
+    "tier_area": {
+      "large": [60.0, 100.0],
+      "medium": [25.0, 40.0],
+      "small": [12.0, 18.0]
+    }
+  },
+  "tone": {
+    "note": "固定教学种子与固定教学事件保证步骤可复现；居民仍可由玩家从名单中选择、阅读和微调。"
+  }
+}

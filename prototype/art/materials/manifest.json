@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "size": 256,
+  "license": "Project-authored deterministic procedural textures; no third-party image inputs.",
+  "normal_convention": "Godot tangent-space (+Y), RGB normal",
+  "orm_channels": {
+    "R": "occlusion",
+    "G": "roughness",
+    "B": "metallic"
+  },
+  "materials": {
+    "concrete": {
+      "base": [
+        112,
+        118,
+        116
+      ],
+      "rough": 0.91,
+      "metal": 0.0,
+      "grain": 10.0,
+      "kind": "stone"
+    },
+    "plaster": {
+      "base": [
+        166,
+        169,
+        155
+      ],
+      "rough": 0.86,
+      "metal": 0.0,
+      "grain": 5.0,
+      "kind": "paint"
+    },
+    "linoleum": {
+      "base": [
+        76,
+        93,
+        89
+      ],
+      "rough": 0.65,
+      "metal": 0.0,
+      "grain": 5.0,
+      "kind": "floor"
+    },
+    "steel": {
+      "base": [
+        129,
+        142,
+        146
+      ],
+      "rough": 0.38,
+      "metal": 0.9,
+      "grain": 5.0,
+      "kind": "brushed"
+    },
+    "painted_steel": {
+      "base": [
+        101,
+        121,
+        120
+      ],
+      "rough": 0.56,
+      "metal": 0.15,
+      "grain": 4.0,
+      "kind": "paint"
+    },
+    "cloth": {
+      "base": [
+        130,
+        137,
+        130
+      ],
+      "rough": 0.96,
+      "metal": 0.0,
+      "grain": 4.0,
+      "kind": "woven"
+    },
+    "paper": {
+      "base": [
+        188,
+        175,
+        147
+      ],
+      "rough": 0.9,
+      "metal": 0.0,
+      "grain": 3.0,
+      "kind": "paper"
+    },
+    "rubber": {
+      "base": [
+        39,
+        44,
+        46
+      ],
+      "rough": 0.88,
+      "metal": 0.0,
+      "grain": 3.0,
+      "kind": "floor"
+    }
+  }
+}

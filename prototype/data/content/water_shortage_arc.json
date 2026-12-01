@@ -1,0 +1,24 @@
+{
+  "schema": "SHIFT-water-shortage-arc-v1",
+  "scenario_id": "intake_emergency",
+  "beats": [
+    {
+      "turn": 1,
+      "title_key": "arc.water.beat1.title",
+      "basis_key": "arc.water.beat1.basis",
+      "limit_key": "arc.water.beat1.limit"
+    },
+    {
+      "turn": 2,
+      "title_key": "arc.water.beat2.title",
+      "basis_key": "arc.water.beat2.basis",
+      "limit_key": "arc.water.beat2.limit"
+    },
+    {
+      "turn": 3,
+      "title_key": "arc.water.beat3.title",
+      "basis_key": "arc.water.beat3.basis",
+      "limit_key": "arc.water.beat3.limit"
+    }
+  ]
+}

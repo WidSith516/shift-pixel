@@ -1,0 +1,34 @@
+ref_id,source_id,classification,reference_use,visual_review,user_confirmation,used_as_game_texture
+R01 分层特征网络 / 图谱参考,01DCC056-8CCD-4ee7-99D7-9AAF1E00179D,候选：需用户目视确认,已目视：三层特征节点与相关连线。仅提取层级、分组和连线可读性；不能当作本作心理状态的科学模型。,visually_screened,pending,False
+,108DB0CF-1DC0-4523-B15F-7EB8B40BAA33,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,1CD56A62-460C-4e32-BE8E-2F3E19E304C2,排除可复用资产：版权风格参照,第三方游戏宣传图。只作为‘高压机构/成人基调’讨论背景；原图、构图、角色和标志均不导入、不复刻。,visually_screened,excluded_or_isolated,False
+,1EE5EFE7-B667-4e5d-8DEF-3F3438AB4479,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,1F4C53AC-04F7-4cf1-BF87-BBEAEDCEB1A6,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+R02 行为序列 / 轨迹对照,300A8967-B154-4414-B11E-EFFEDDF341F4,候选：需用户目视确认,已目视：四格黑白人物行走照片与右侧轨迹图并置。适合参考‘段末切片—时间线’对照阅读，不导入照片或水印。,visually_screened,pending,False
+R03 理论图式 / 理论阅读参考,37D9AFDD-3066-4ffa-BF9F-04EFD8A27091,候选：需用户目视确认,已目视：带 Jouissance、Castration、Signifiant、Voix 等标记的理论图式。仅作理论讨论与构图语法参考，不直接模拟或诊断人物。,visually_screened,pending,False
+,3A3D0711-67AE-410c-AC7C-71A1079F71C9,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,418EEA41-D448-40c9-986E-D5FB2F4F515D,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+R04 灰阶像素人像 / 肖像侧写参考,45EEE1A7-7FA3-4a31-8899-CE6DBB570ADD,候选：需用户目视确认,已目视：黑白像素化人物肖像，不是建筑或体素空间。可参考轮廓破碎、阶调和像素化压缩感；不作空间布局或可复制角色资产。,visually_screened,pending,False
+,54D47AC0-4BCD-4619-996F-E7C5678162E5,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,599B99DB-897C-4a66-9D1E-157CC343AD3F,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,5F3A8C72-46D6-4a17-AD47-8FED10D69B78,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,6BCB9933-D25D-4539-8252-B8BD10D2C805,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,6BEC7AB5-2D57-4609-B7B6-60E8A4F719C2,排除：私人二维码/会议信息,图像包含私人会议信息/二维码。审阅页已隐藏原图，不复制到游戏或公共审阅包。,visually_screened,excluded_or_isolated,False
+,6D29EF1A-410A-4e8b-9C23-051BA269B816,排除可复用资产：版权风格参照,第三方游戏宣传图。只作为‘高压机构/成人基调’讨论背景；原图、构图、角色和标志均不导入、不复刻。,visually_screened,excluded_or_isolated,False
+,78F24A19-1498-463c-9FA2-63D94557A082,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,86B012D5-427E-4cf0-A39A-02F995AFFD19,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,8F2C40CF-FEAE-4885-9679-950BE38D645F,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,95115C0B-2E0A-4aff-A7EC-A689C8FC1B47,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,98B95F2B-0FCA-4af1-BD86-E0C691B82DA9,文本/规则参考，不作美术资产,截图主要含活动/理论/角色框架文字；请在GDD文字中引用经核实内容，不把截图作为游戏贴图。,visually_screened,excluded_or_isolated,False
+,9FDA0588-C9D3-4c91-82D8-6366642CFABB,排除可复用资产：版权风格参照,第三方游戏宣传图。只作为‘高压机构/成人基调’讨论背景；原图、构图、角色和标志均不导入、不复刻。,visually_screened,excluded_or_isolated,False
+R05 情绪色相 / 群落图,B16741EB-81B0-4585-AA50-0A60305EF306,候选：需用户目视确认,已目视：标有情绪词的彩色散点群落。可提取‘有图例的情绪族连续色域’，不照抄数据分布，不将颜色等同临床诊断。,visually_screened,pending,False
+,B7ECF608-8EC6-40aa-A04D-176E7AEB2DB6,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,BFF3FFF0-F9A4-44bf-82F8-41DDBD2AD309,排除：聊天系统图标,16像素文件接收/状态图标，不是美术参考。,visually_screened,excluded_or_isolated,False
+,C85610B2-E4E2-4f8f-8795-305634BFAA51,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,D3330ADB-2F02-4587-9085-35337060379E,文本/规则参考，不作美术资产,截图主要含活动/理论/角色框架文字；请在GDD文字中引用经核实内容，不把截图作为游戏贴图。,visually_screened,excluded_or_isolated,False
+,DFA488F9-CEE8-474f-BD03-8A252240B052,文本/规则参考，不作美术资产,截图主要含活动/理论/角色框架文字；请在GDD文字中引用经核实内容，不把截图作为游戏贴图。,visually_screened,excluded_or_isolated,False
+,E8390F21-18D2-4bc0-B156-FB0C286D24E0,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,F3D886C6-C444-41d2-A6BC-6DD40C430C3B,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False
+,FDF0AA84-6D17-4958-8D0F-B8C3C96B1C1E,文本/规则参考，不作美术资产,截图主要含活动/理论/角色框架文字；请在GDD文字中引用经核实内容，不把截图作为游戏贴图。,visually_screened,excluded_or_isolated,False
+R06 数字肖像 / 侧写视觉,FF08CFF9-8D25-47f1-AEF4-25C217FBBDB9,候选：需用户目视确认,已目视：明暗两版的模糊肖像、坐标、线网与局部裁片概念图。不是已实现的控制界面；适合参考侧写‘被观看/被遮蔽’层次与克制灰阶。,visually_screened,pending,False
+,FFB38947-B595-4b48-99D8-3E7E79E77A77,排除：表情包/反应图,识别为聊天表情、贴纸、吉祥物或反应图。不会进入游戏资产、材质库或风格参考。,visually_screened,excluded_or_isolated,False

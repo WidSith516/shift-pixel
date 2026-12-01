@@ -1,0 +1,169 @@
+{
+  "schema": "SHIFT-psyche-v1",
+  "note": "内部有诊断语汇，界面只展示 traits 里的可观察行为；diagnosis_terms 永不展示给玩家。",
+  "conditions": [
+    {
+      "id": "hypervigilance",
+      "diagnosis_terms": ["创伤后应激", "过度警觉"],
+      "observable": [
+        "总坐在能看见两个出口的位置",
+        "别人走近时会先停下手里的事",
+        "夜里醒得比换班时间早"
+      ],
+      "needs": ["可预期的作息", "被提前告知变化"],
+      "stressors": ["突然的敲门", "背后有人靠近", "计划临时改动"],
+      "defenses": ["scanning", "checking"]
+    },
+    {
+      "id": "dissociation",
+      "diagnosis_terms": ["解离", "人格解体"],
+      "observable": [
+        "说话说到一半会停住，像在听别处",
+        "手上有活但眼睛不在活上",
+        "被问到刚才做了什么，答不上来"
+      ],
+      "needs": ["不被打断的过渡时间", "具体的当下任务"],
+      "stressors": ["连续被打断", "需要同时处理多件事", "被要求回忆细节"],
+      "defenses": ["numbing", "distancing"]
+    },
+    {
+      "id": "affective_numbing",
+      "diagnosis_terms": ["情感麻木", "抑郁发作"],
+      "observable": [
+        "对好消息和坏消息反应一样平",
+        "吃饭很慢，但会吃完",
+        "别人哭的时候他会递东西，不说话"
+      ],
+      "needs": ["低强度的陪伴", "不需要表现的场合"],
+      "stressors": ["被要求表态", "集体情绪场合", "被比较"],
+      "defenses": ["numbing", "intellectualizing"]
+    },
+    {
+      "id": "intrusive_memory",
+      "diagnosis_terms": ["侵入性回忆", "闪回"],
+      "observable": [
+        "闻到某些气味会突然不说话",
+        "重复讲同一段往事，细节每次略有不同",
+        "对某个房间绕着走"
+      ],
+      "needs": ["可回避的路线", "不被追问"],
+      "stressors": ["特定气味/声音", "被要求复述", "回到相似空间"],
+      "defenses": ["avoidance", "distancing"]
+    },
+    {
+      "id": "compulsive_checking",
+      "diagnosis_terms": ["强迫性检查", "强迫障碍"],
+      "observable": [
+        "门锁要拉三次",
+        "登记表会重抄一遍再交",
+        "别人已经确认过的事他要再看一眼"
+      ],
+      "needs": ["明确的一次性确认", "可核对的凭据"],
+      "stressors": ["被打断的流程", "口头承诺", "模糊的责任划分"],
+      "defenses": ["checking", "intellectualizing"]
+    },
+    {
+      "id": "social_withdrawal",
+      "diagnosis_terms": ["社交回避", "回避型"],
+      "observable": [
+        "吃饭总比别人晚半小时",
+        "会上不发言，会后单独找人讲",
+        "走廊遇到人会换一边走"
+      ],
+      "needs": ["小规模接触", "书面沟通渠道"],
+      "stressors": ["被点名", "公开场合发言", "强制团建"],
+      "defenses": ["distancing", "avoidance"]
+    },
+    {
+      "id": "emotional_dysregulation",
+      "diagnosis_terms": ["情绪调节障碍", "边缘性特质"],
+      "observable": [
+        "道歉和发火之间隔不了几分钟",
+        "会把一件小事记很久",
+        "别人态度稍冷就会整晚不睡"
+      ],
+      "needs": ["明确的边界", "不被抛弃的保证"],
+      "stressors": ["被忽视", "关系变动", "模糊的承诺"],
+      "defenses": ["splitting", "projection"]
+    },
+    {
+      "id": "somatic_expression",
+      "diagnosis_terms": ["躯体化", "转换症状"],
+      "observable": [
+        "压力大的时候手会抖",
+        "说头疼但查不出原因",
+        "累到站不住也不肯说累"
+      ],
+      "needs": ["真实的身体休息", "被相信"],
+      "stressors": ["长时间站立", "被质疑装病", "连续加班"],
+      "defenses": ["somatizing", "denial"]
+    }
+  ],
+  "defenses": {
+    "intellectualizing": {
+      "label_internal": "理智化",
+      "observable": ["把感受说成分析", "用术语描述自己的处境"],
+      "cost": "能撑住场面，但别人靠近不了"
+    },
+    "projection": {
+      "label_internal": "投射",
+      "observable": ["把自己不肯承认的情绪说成别人的", "总觉得有人在针对自己"],
+      "cost": "容易把关系推远"
+    },
+    "reaction_formation": {
+      "label_internal": "反向形成",
+      "observable": ["对最在意的人格外客气", "过度照顾让他人不适"],
+      "cost": "真话说不出口"
+    },
+    "humor": {
+      "label_internal": "幽默",
+      "observable": ["越是难的时候越会讲冷笑话", "把严重的事说成段子"],
+      "cost": "别人分不清他什么时候是真的不行"
+    },
+    "sublimation": {
+      "label_internal": "升华",
+      "observable": ["把手上的活做到极细", "把痛苦变成可交付的东西"],
+      "cost": "看起来没事，其实一直在撑"
+    },
+    "denial": {
+      "label_internal": "否认",
+      "observable": ["说自己没事，同时手在抖", "拒绝承认累"],
+      "cost": "问题拖到倒下才被发现"
+    },
+    "splitting": {
+      "label_internal": "分裂",
+      "observable": ["对同一个人一会儿极好一会儿极差", "把人分成可靠的与没救的"],
+      "cost": "关系不稳"
+    },
+    "numbing": {
+      "label_internal": "情感隔离",
+      "observable": ["讲述惨事时语气平得像念清单", "该难过的时候没有反应"],
+      "cost": "别人以为他不在乎"
+    },
+    "avoidance": {
+      "label_internal": "回避",
+      "observable": ["绕着某个地方走", "把话题转开"],
+      "cost": "该处理的事一直没处理"
+    },
+    "distancing": {
+      "label_internal": "疏离",
+      "observable": ["用第三人称说自己", "把自己当观察对象"],
+      "cost": "很难被真正靠近"
+    },
+    "checking": {
+      "label_internal": "检查",
+      "observable": ["反复确认已经确认过的事"],
+      "cost": "耗时，且越来越难信任自己"
+    },
+    "somatizing": {
+      "label_internal": "躯体化",
+      "observable": ["心里有压力的时候，身上先难受", "查不出原因的疼，但他确实疼"],
+      "cost": "真实需求被当成抱怨"
+    },
+    "scanning": {
+      "label_internal": "扫描",
+      "observable": ["进门先看出口", "不断确认周围人的位置"],
+      "cost": "无法真正休息"
+    }
+  }
+}

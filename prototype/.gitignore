@@ -1,0 +1,6 @@
+.godot/
+*.tmp
+local_settings.json
+.env
+.env.*
+exports/

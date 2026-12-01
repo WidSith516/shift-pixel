@@ -1,0 +1,67 @@
+{
+  "_note": "生成参数：模型档案（按权重名匹配）← 任务预设 ← 调用方覆写。未知键原样透传，缺失键用内置兜底。",
+  "profiles": {
+    "qwen2": {
+      "temp": 0.72,
+      "top_p": 0.85,
+      "top_k": 30,
+      "min_p": 0.05,
+      "repeat_penalty": 1.08,
+      "max_tokens": 64
+    },
+    "haku": {
+      "temp": 0.8,
+      "top_p": 0.9,
+      "top_k": 40,
+      "min_p": 0.0,
+      "repeat_penalty": 1.12,
+      "max_tokens": 48
+    },
+    "generic": {
+      "temp": 0.8,
+      "top_p": 0.9,
+      "top_k": 40,
+      "min_p": 0.0,
+      "repeat_penalty": 1.1,
+      "max_tokens": 64
+    }
+  },
+  "match": [
+    ["qwen", "qwen2"],
+    ["hakuchat", "haku"],
+    ["haku", "haku"],
+    ["llama", "generic"],
+    ["*", "generic"]
+  ],
+  "tasks": {
+    "talk": {
+      "temp": 0.7,
+      "max_tokens": 48,
+      "seed": 0
+    },
+    "retry": {
+      "temp": 0.55,
+      "max_tokens": 48,
+      "seed": 0
+    },
+    "event": {
+      "temp": 0.45,
+      "max_tokens": 40,
+      "seed": 0
+    },
+    "sweep": {
+      "temp": 0.7,
+      "max_tokens": 48,
+      "seed": 0
+    }
+  },
+  "limits": {
+    "temp": [0.0, 1.5],
+    "top_p": [0.0, 1.0],
+    "top_k": [-1, 200],
+    "min_p": [0.0, 1.0],
+    "repeat_penalty": [1.0, 2.0],
+    "max_tokens": [8, 256],
+    "seed": [-1, 2147483647]
+  }
+}

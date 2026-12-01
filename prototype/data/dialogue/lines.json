@@ -1,0 +1,1398 @@
+{
+  "schema": 2,
+  "note": "CSV is the source of truth; regenerate with tools/build_lines.py",
+  "clusters": {
+    "alert": "警觉",
+    "intrusion": "侵入",
+    "dissociation": "解离",
+    "compulsion": "强迫",
+    "avoidance": "回避",
+    "dysregulation": "失序",
+    "attachment": "依恋",
+    "depletion": "耗竭"
+  },
+  "stages": {
+    "steady": "安稳",
+    "tense": "紧绷",
+    "edge": "临界",
+    "collapse": "失控"
+  },
+  "families": [
+    "gentle",
+    "forceful",
+    "deceive",
+    "defense",
+    "probe"
+  ],
+  "condition_cluster": {
+    "hypervigilance": "alert",
+    "chronic_suspicion": "alert",
+    "intrusive_memory": "intrusion",
+    "grief_unresolved": "intrusion",
+    "dissociation": "dissociation",
+    "affective_numbing": "dissociation",
+    "alexithymia": "dissociation",
+    "compulsive_checking": "compulsion",
+    "perfectionism": "compulsion",
+    "social_withdrawal": "avoidance",
+    "shame_avoidance": "avoidance",
+    "attachment_avoidance": "avoidance",
+    "emotional_dysregulation": "dysregulation",
+    "control_needs": "dysregulation",
+    "attachment_anxiety": "attachment",
+    "emotional_dependency": "attachment",
+    "martyr_complex": "attachment",
+    "somatic_expression": "depletion",
+    "learned_helplessness": "depletion"
+  },
+  "label_cluster": {
+    "过度警觉": "alert",
+    "解离": "dissociation",
+    "情感麻木": "dissociation",
+    "侵入性回忆": "intrusion",
+    "强迫性检查": "compulsion",
+    "社交回避": "avoidance",
+    "情绪失调": "dysregulation",
+    "躯体表达": "depletion",
+    "依恋焦虑": "attachment",
+    "依恋回避": "avoidance",
+    "完美主义": "compulsion",
+    "羞耻回避": "avoidance",
+    "控制需求": "dysregulation",
+    "习得性无助": "depletion",
+    "牺牲者情结": "attachment",
+    "慢性猜疑": "alert",
+    "情感依赖": "attachment",
+    "述情障碍": "dissociation",
+    "未处理的哀伤": "intrusion"
+  },
+  "default_cluster": "avoidance",
+  "slots": [
+    "goal",
+    "need",
+    "object",
+    "other",
+    "stressor"
+  ],
+  "pool": {
+    "alert": {
+      "gentle": {
+        "steady": [
+          {
+            "verb": "安抚",
+            "line": "他说行，人还站在门边没坐下",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "安抚",
+            "line": "他问你说的是真的吗，问了两遍",
+            "hollow": false
+          },
+          {
+            "verb": "安抚",
+            "line": "他说嗯。",
+            "hollow": true
+          }
+        ],
+        "edge": [
+          {
+            "verb": "安抚",
+            "line": "他强调自己没做错什么，只是想要{need}",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "安抚",
+            "line": "他说你们是不是都商量好了",
+            "hollow": false
+          }
+        ]
+      },
+      "forceful": {
+        "steady": [
+          {
+            "verb": "施压",
+            "line": "他说你说什么就是什么",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "施压",
+            "line": "他说你没必要这样跟他说话",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "施压",
+            "line": "他问你到底站在哪一边",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "施压",
+            "line": "他退到墙边说别过来",
+            "hollow": false
+          }
+        ]
+      },
+      "deceive": {
+        "steady": [
+          {
+            "verb": "错误引导",
+            "line": "他点头，眼睛一直在看你的手",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "错误引导",
+            "line": "他说上次不是这么说的",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "错误引导",
+            "line": "他说你们每次说法都不一样",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "错误引导",
+            "line": "他说果然是这样",
+            "hollow": true
+          }
+        ]
+      },
+      "defense": {
+        "steady": [
+          {
+            "verb": "戳穿",
+            "line": "他承认自己一直在盯着门口",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "戳穿",
+            "line": "他说盯着门口有什么问题吗",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "戳穿",
+            "line": "他说你也在看他，你以为他没看见",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "戳穿",
+            "line": "他说别再看着我了",
+            "hollow": false
+          }
+        ]
+      },
+      "probe": {
+        "steady": [
+          {
+            "verb": "试探",
+            "line": "他说你想知道什么就直接问",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "试探",
+            "line": "他反问你是不是在查他",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "试探",
+            "line": "他说你问这个干什么",
+            "hollow": true
+          },
+          {
+            "verb": "试探",
+            "line": "他说随便你。",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "试探",
+            "line": "他不说话，一直看着门",
+            "hollow": false
+          }
+        ]
+      }
+    },
+    "intrusion": {
+      "gentle": {
+        "steady": [
+          {
+            "verb": "安抚",
+            "line": "他说有时候会想起来，但没事",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "安抚",
+            "line": "他说他不想谈那个晚上",
+            "hollow": false
+          },
+          {
+            "verb": "安抚",
+            "line": "他说都过去了。",
+            "hollow": true
+          }
+        ],
+        "edge": [
+          {
+            "verb": "安抚",
+            "line": "他说他刚才又听见了，就在{object}旁边",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "安抚",
+            "line": "他说别关灯",
+            "hollow": false
+          }
+        ]
+      },
+      "forceful": {
+        "steady": [
+          {
+            "verb": "施压",
+            "line": "他说能不能换个话题",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "施压",
+            "line": "他说你别逼他讲",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "施压",
+            "line": "他的声音忽然变大又收住",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "施压",
+            "line": "他捂住耳朵说不在这里",
+            "hollow": false
+          }
+        ]
+      },
+      "deceive": {
+        "steady": [
+          {
+            "verb": "错误引导",
+            "line": "他说大概是记错了",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "错误引导",
+            "line": "他说那天他不在场吧",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "错误引导",
+            "line": "他开始讲那段，讲得很快",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "错误引导",
+            "line": "他反复说同一句",
+            "hollow": false
+          }
+        ]
+      },
+      "defense": {
+        "steady": [
+          {
+            "verb": "戳穿",
+            "line": "他说他知道那是过去的事",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "戳穿",
+            "line": "他说提这个有什么用",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "戳穿",
+            "line": "他说你现在提这个干什么",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "戳穿",
+            "line": "他站起来又坐下",
+            "hollow": false
+          }
+        ]
+      },
+      "probe": {
+        "steady": [
+          {
+            "verb": "试探",
+            "line": "他说你要是问就别问一半",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "试探",
+            "line": "他沉默很久才说不记得",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "试探",
+            "line": "他说你别用那种语气问",
+            "hollow": false
+          },
+          {
+            "verb": "试探",
+            "line": "他说不知道。",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "试探",
+            "line": "他没回答",
+            "hollow": true
+          }
+        ]
+      }
+    },
+    "dissociation": {
+      "gentle": {
+        "steady": [
+          {
+            "verb": "安抚",
+            "line": "他说刚才走神了，抱歉",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "安抚",
+            "line": "他说他有点听不清你说话",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "安抚",
+            "line": "他说他好像不在这里",
+            "hollow": false
+          },
+          {
+            "verb": "安抚",
+            "line": "他说啊。",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "安抚",
+            "line": "他没反应",
+            "hollow": true
+          }
+        ]
+      },
+      "forceful": {
+        "steady": [
+          {
+            "verb": "施压",
+            "line": "他说好，他会去做",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "施压",
+            "line": "他重复了你的话才回答",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "施压",
+            "line": "他说你刚才说了什么",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "施压",
+            "line": "他看着你但没在看",
+            "hollow": false
+          }
+        ]
+      },
+      "deceive": {
+        "steady": [
+          {
+            "verb": "错误引导",
+            "line": "他说可能是吧",
+            "hollow": true
+          }
+        ],
+        "tense": [
+          {
+            "verb": "错误引导",
+            "line": "他过了几秒才接话",
+            "hollow": false
+          },
+          {
+            "verb": "错误引导",
+            "line": "他说大概是。",
+            "hollow": true
+          }
+        ],
+        "edge": [
+          {
+            "verb": "错误引导",
+            "line": "他说这段他好像记得又好像不记得",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "错误引导",
+            "line": "他慢慢说他不在场",
+            "hollow": false
+          }
+        ]
+      },
+      "defense": {
+        "steady": [
+          {
+            "verb": "戳穿",
+            "line": "他说有时候会这样，不严重",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "戳穿",
+            "line": "他说你别一直叫他名字",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "戳穿",
+            "line": "他说他知道自己在这里",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "戳穿",
+            "line": "他说这里没人",
+            "hollow": false
+          }
+        ]
+      },
+      "probe": {
+        "steady": [
+          {
+            "verb": "试探",
+            "line": "他说你问他吧，他尽量答",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "试探",
+            "line": "他眨了几次眼才看你，说刚才在想{object}",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "试探",
+            "line": "他说刚才那段是空白",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "试探",
+            "line": "他没说话",
+            "hollow": true
+          }
+        ]
+      }
+    },
+    "compulsion": {
+      "gentle": {
+        "steady": [
+          {
+            "verb": "安抚",
+            "line": "他说他得再确认一遍",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "安抚",
+            "line": "他说数字对不上他就不放心",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "安抚",
+            "line": "他说他数了三遍还是不对",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "安抚",
+            "line": "他一直在数",
+            "hollow": false
+          }
+        ]
+      },
+      "forceful": {
+        "steady": [
+          {
+            "verb": "施压",
+            "line": "他说好，他不看了",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "施压",
+            "line": "他说等一下，他得再点一次",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "施压",
+            "line": "他说你不让他确认也可以",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "施压",
+            "line": "他把手从桌边收回来又伸回去",
+            "hollow": false
+          }
+        ]
+      },
+      "deceive": {
+        "steady": [
+          {
+            "verb": "错误引导",
+            "line": "他说那就不必再核了",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "错误引导",
+            "line": "他说好，就当是对的",
+            "hollow": false
+          },
+          {
+            "verb": "错误引导",
+            "line": "他说好。",
+            "hollow": true
+          }
+        ],
+        "edge": [
+          {
+            "verb": "错误引导",
+            "line": "他说这不是真的吧",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "错误引导",
+            "line": "他念了一遍数字",
+            "hollow": false
+          }
+        ]
+      },
+      "defense": {
+        "steady": [
+          {
+            "verb": "戳穿",
+            "line": "他说确认一下不算什么代价",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "戳穿",
+            "line": "他说不核对出事谁负责，{other}上次就漏过",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "戳穿",
+            "line": "他说你也怕出错吧",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "戳穿",
+            "line": "他说他不检查就睡不着",
+            "hollow": false
+          }
+        ]
+      },
+      "probe": {
+        "steady": [
+          {
+            "verb": "试探",
+            "line": "他说你想看就一起看",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "试探",
+            "line": "他把清单推过来",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "试探",
+            "line": "他问你有没有算错",
+            "hollow": false
+          },
+          {
+            "verb": "试探",
+            "line": "他说等一下。",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "试探",
+            "line": "他还在看那张纸",
+            "hollow": false
+          }
+        ]
+      }
+    },
+    "avoidance": {
+      "gentle": {
+        "steady": [
+          {
+            "verb": "安抚",
+            "line": "他说没事，问你几点收工",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "安抚",
+            "line": "他说这个以后再说吧，别在他{goal}的时候提",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "安抚",
+            "line": "他把话题转到排班上",
+            "hollow": false
+          },
+          {
+            "verb": "安抚",
+            "line": "他说都行。",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "安抚",
+            "line": "他说他先回去",
+            "hollow": false
+          }
+        ]
+      },
+      "forceful": {
+        "steady": [
+          {
+            "verb": "施压",
+            "line": "他说好，他听着",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "施压",
+            "line": "他把椅子往后挪了一点",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "施压",
+            "line": "他说现在说这个不合适",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "施压",
+            "line": "他起身去倒水",
+            "hollow": false
+          }
+        ]
+      },
+      "deceive": {
+        "steady": [
+          {
+            "verb": "错误引导",
+            "line": "他顺着你的话说了下去",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "错误引导",
+            "line": "他马上接了另一个方向",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "错误引导",
+            "line": "他说是的吧，你说的对",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "错误引导",
+            "line": "他说没关系",
+            "hollow": true
+          },
+          {
+            "verb": "错误引导",
+            "line": "他说无所谓。",
+            "hollow": true
+          }
+        ]
+      },
+      "defense": {
+        "steady": [
+          {
+            "verb": "戳穿",
+            "line": "他停了一下，说可能也有他的份",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "戳穿",
+            "line": "他说他不太想聊这个",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "戳穿",
+            "line": "他说能不能先不谈",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "戳穿",
+            "line": "他往门口看了一眼",
+            "hollow": false
+          }
+        ]
+      },
+      "probe": {
+        "steady": [
+          {
+            "verb": "试探",
+            "line": "他说你说吧，他听着",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "试探",
+            "line": "他问你今天还有别的事吗",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "试探",
+            "line": "他说差不多就是这样",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "试探",
+            "line": "他没接话",
+            "hollow": true
+          }
+        ]
+      }
+    },
+    "dysregulation": {
+      "gentle": {
+        "steady": [
+          {
+            "verb": "安抚",
+            "line": "他说他知道自己刚才声音大了",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "安抚",
+            "line": "他说他不是冲你，是{other}先惹的",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "安抚",
+            "line": "他说你别走开",
+            "hollow": false
+          },
+          {
+            "verb": "安抚",
+            "line": "他说算了。",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "安抚",
+            "line": "他抓着你袖子",
+            "hollow": false
+          }
+        ]
+      },
+      "forceful": {
+        "steady": [
+          {
+            "verb": "施压",
+            "line": "他说行，他压着",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "施压",
+            "line": "他说你凭什么这么说",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "施压",
+            "line": "他把笔摔在桌上",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "施压",
+            "line": "他说滚，说完又道歉",
+            "hollow": false
+          }
+        ]
+      },
+      "deceive": {
+        "steady": [
+          {
+            "verb": "错误引导",
+            "line": "他说应该是吧",
+            "hollow": true
+          }
+        ],
+        "tense": [
+          {
+            "verb": "错误引导",
+            "line": "他说你是不是也觉得他有问题",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "错误引导",
+            "line": "他忽然笑起来",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "错误引导",
+            "line": "他笑声停了，脸也空了",
+            "hollow": false
+          }
+        ]
+      },
+      "defense": {
+        "steady": [
+          {
+            "verb": "戳穿",
+            "line": "他说他知道自己反应过度",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "戳穿",
+            "line": "他说你想让他怎么办",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "戳穿",
+            "line": "他说你也在生气吧",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "戳穿",
+            "line": "他说别管他",
+            "hollow": false
+          }
+        ]
+      },
+      "probe": {
+        "steady": [
+          {
+            "verb": "试探",
+            "line": "他说你问吧",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "试探",
+            "line": "他说你现在问这个是想看什么",
+            "hollow": false
+          },
+          {
+            "verb": "试探",
+            "line": "他说没什么。",
+            "hollow": true
+          }
+        ],
+        "edge": [
+          {
+            "verb": "试探",
+            "line": "他问你到底想他怎么样",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "试探",
+            "line": "他呼吸很快",
+            "hollow": false
+          }
+        ]
+      }
+    },
+    "attachment": {
+      "gentle": {
+        "steady": [
+          {
+            "verb": "安抚",
+            "line": "他说你这次待得比上次久",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "安抚",
+            "line": "他问你明天还在不在，{stressor}让他睡不好",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "安抚",
+            "line": "他说你不会走吧",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "安抚",
+            "line": "他跟着你走了一步",
+            "hollow": false
+          }
+        ]
+      },
+      "forceful": {
+        "steady": [
+          {
+            "verb": "施压",
+            "line": "他说行，都听你的",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "施压",
+            "line": "他说他是不是做错了什么",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "施压",
+            "line": "他说你别不说话",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "施压",
+            "line": "他一直在道歉",
+            "hollow": false
+          }
+        ]
+      },
+      "deceive": {
+        "steady": [
+          {
+            "verb": "错误引导",
+            "line": "他松了一口气",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "错误引导",
+            "line": "他说你答应过的",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "错误引导",
+            "line": "他反复确认你说的话",
+            "hollow": false
+          },
+          {
+            "verb": "错误引导",
+            "line": "他说没关系。",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "错误引导",
+            "line": "他说你又骗他",
+            "hollow": false
+          }
+        ]
+      },
+      "defense": {
+        "steady": [
+          {
+            "verb": "戳穿",
+            "line": "他说他不是黏人，只是问问",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "戳穿",
+            "line": "他说你不来也无所谓",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "戳穿",
+            "line": "他说他根本不在乎",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "戳穿",
+            "line": "他说你走啊",
+            "hollow": false
+          }
+        ]
+      },
+      "probe": {
+        "steady": [
+          {
+            "verb": "试探",
+            "line": "他说你想知道什么",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "试探",
+            "line": "他先问你会不会留下",
+            "hollow": false
+          },
+          {
+            "verb": "试探",
+            "line": "他说你忙吧。",
+            "hollow": true
+          }
+        ],
+        "edge": [
+          {
+            "verb": "试探",
+            "line": "他说别问了",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "试探",
+            "line": "他拉着门不放",
+            "hollow": false
+          }
+        ]
+      }
+    },
+    "depletion": {
+      "gentle": {
+        "steady": [
+          {
+            "verb": "安抚",
+            "line": "他说他就这样，习惯了",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "安抚",
+            "line": "他说做了也没什么用",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "安抚",
+            "line": "他说让他坐一会儿",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "安抚",
+            "line": "他说他起不来",
+            "hollow": false
+          }
+        ]
+      },
+      "forceful": {
+        "steady": [
+          {
+            "verb": "施压",
+            "line": "他说好，他去",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "施压",
+            "line": "他说他尽量",
+            "hollow": false
+          },
+          {
+            "verb": "施压",
+            "line": "他说知道了。",
+            "hollow": true
+          }
+        ],
+        "edge": [
+          {
+            "verb": "施压",
+            "line": "他说你催也没用",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "施压",
+            "line": "他没动",
+            "hollow": true
+          }
+        ]
+      },
+      "deceive": {
+        "steady": [
+          {
+            "verb": "错误引导",
+            "line": "他点点头",
+            "hollow": true
+          }
+        ],
+        "tense": [
+          {
+            "verb": "错误引导",
+            "line": "他说也许吧",
+            "hollow": true
+          }
+        ],
+        "edge": [
+          {
+            "verb": "错误引导",
+            "line": "他说反正都一样",
+            "hollow": false
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "错误引导",
+            "line": "他停了很久才动一下",
+            "hollow": false
+          }
+        ]
+      },
+      "defense": {
+        "steady": [
+          {
+            "verb": "戳穿",
+            "line": "他说不是不想做，是做不动，{stressor}压着",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "戳穿",
+            "line": "他说他试过了",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "戳穿",
+            "line": "他说你说什么他都认",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "戳穿",
+            "line": "他把头低下去",
+            "hollow": false
+          }
+        ]
+      },
+      "probe": {
+        "steady": [
+          {
+            "verb": "试探",
+            "line": "他说你问吧，他不困",
+            "hollow": false
+          }
+        ],
+        "tense": [
+          {
+            "verb": "试探",
+            "line": "他说能不能快一点",
+            "hollow": false
+          }
+        ],
+        "edge": [
+          {
+            "verb": "试探",
+            "line": "他说他记不清了",
+            "hollow": false
+          },
+          {
+            "verb": "试探",
+            "line": "他说他没听清。",
+            "hollow": true
+          }
+        ],
+        "collapse": [
+          {
+            "verb": "试探",
+            "line": "他很久才抬头",
+            "hollow": false
+          }
+        ]
+      }
+    }
+  },
+  "stats": {
+    "rows": 176,
+    "cells": 160,
+    "hollow": 32,
+    "hollow_ratio": 0.182,
+    "per_cluster": {
+      "alert": 22,
+      "intrusion": 22,
+      "dissociation": 22,
+      "compulsion": 22,
+      "avoidance": 22,
+      "dysregulation": 22,
+      "attachment": 22,
+      "depletion": 22
+    },
+    "slot_usage": {
+      "need": 1,
+      "object": 2,
+      "other": 2,
+      "goal": 1,
+      "stressor": 2
+    }
+  }
+}

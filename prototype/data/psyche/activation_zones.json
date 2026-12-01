@@ -1,0 +1,260 @@
+{
+ "activatable": [
+  "acting_out",
+  "avoidance",
+  "checking",
+  "denial",
+  "devaluation",
+  "devaluation_of_self",
+  "dissociative_denial",
+  "distancing",
+  "humor",
+  "idealization",
+  "identification_aggressor",
+  "intellectualizing",
+  "numbing",
+  "omnipotence",
+  "passive_aggression",
+  "primitive_idealization",
+  "projection",
+  "projective_identification",
+  "projective_identification_weak",
+  "reaction_formation",
+  "scanning",
+  "social_smiling",
+  "somatizing",
+  "splitting",
+  "sublimation",
+  "suppression",
+  "triangulation",
+  "turning_against_self"
+ ],
+ "defense_count": 28,
+ "generated": "2026-11-11",
+ "method": "defense_engine.feed_event per tag x6 + 3 seeds x 12 segments playthrough",
+ "never_activated": [],
+ "observed_in_playthroughs": [
+  "avoidance",
+  "checking",
+  "denial",
+  "devaluation_of_self",
+  "dissociative_denial",
+  "identification_aggressor",
+  "intellectualizing",
+  "numbing",
+  "omnipotence",
+  "primitive_idealization",
+  "projective_identification_weak",
+  "scanning",
+  "social_smiling",
+  "somatizing",
+  "splitting",
+  "sublimation",
+  "triangulation",
+  "turning_against_self"
+ ],
+ "schema": "shift-activation-zones-v1",
+ "vocabulary": [
+  "强制",
+  "被催",
+  "被问感受",
+  "回忆过去",
+  "被指出",
+  "质疑",
+  "有人表达强烈情绪",
+  "交接",
+  "任务被否定",
+  "觉得不公平",
+  "身体发出信号",
+  "连续加班",
+  "换班",
+  "人多",
+  "背后有人",
+  "进入陌生空间",
+  "自己被点名",
+  "被要求表态",
+  "有人对自己冷淡",
+  "被批评",
+  "被质疑装病",
+  "冲突现场",
+  "气氛沉重",
+  "被要求忍",
+  "感到失控",
+  "被逼问",
+  "情绪累积到临界",
+  "被问到特定事件",
+  "回到相似空间",
+  "看到相关的人",
+  "接近特定房间",
+  "有人提起某件事",
+  "看到比自己弱的人",
+  "孤独时",
+  "目睹他人痛苦",
+  "有人开始哭",
+  "被关心",
+  "被表扬",
+  "被分配任务",
+  "需要维持功能",
+  "被上级肯定",
+  "获得一点权力",
+  "被照顾",
+  "被感谢",
+  "遇到一个特别照顾他的人",
+  "被拒绝",
+  "分配不均",
+  "被同一个人既帮助又拒绝",
+  "对方示弱",
+  "和在意的人独处",
+  "对方沉默",
+  "关系变近",
+  "无事可做",
+  "有人做得比他好",
+  "任务分配给别人",
+  "被理想化对象忽视",
+  "关系断裂",
+  "和某人有矛盾",
+  "被问状态",
+  "被对方看见",
+  "被理解的感觉"
+ ],
+ "zones": {
+  "acting_out": [
+   "被逼问",
+   "情绪累积到临界"
+  ],
+  "avoidance": [
+   "接近特定房间",
+   "有人提起某件事"
+  ],
+  "checking": [
+   "被催",
+   "交接"
+  ],
+  "denial": [
+   "被指出",
+   "身体发出信号",
+   "被关心"
+  ],
+  "devaluation": [
+   "被拒绝",
+   "被同一个人既帮助又拒绝"
+  ],
+  "devaluation_of_self": [
+   "任务被否定",
+   "被表扬",
+   "被分配任务",
+   "任务分配给别人"
+  ],
+  "dissociative_denial": [
+   "被问到特定事件",
+   "回到相似空间",
+   "看到相关的人"
+  ],
+  "distancing": [
+   "被要求表态",
+   "被感谢",
+   "关系变近"
+  ],
+  "humor": [
+   "自己被点名",
+   "气氛沉重",
+   "有人开始哭"
+  ],
+  "idealization": [
+   "被理想化对象忽视"
+  ],
+  "identification_aggressor": [
+   "看到比自己弱的人",
+   "被上级肯定",
+   "获得一点权力"
+  ],
+  "intellectualizing": [
+   "被问感受",
+   "有人表达强烈情绪",
+   "有人开始哭"
+  ],
+  "numbing": [
+   "回忆过去",
+   "有人表达强烈情绪",
+   "目睹他人痛苦"
+  ],
+  "omnipotence": [
+   "任务被否定",
+   "被分配任务",
+   "被照顾",
+   "遇到一个特别照顾他的人",
+   "有人做得比他好",
+   "任务分配给别人"
+  ],
+  "passive_aggression": [
+   "强制",
+   "觉得不公平",
+   "被拒绝",
+   "被同一个人既帮助又拒绝"
+  ],
+  "primitive_idealization": [
+   "孤独时",
+   "被照顾",
+   "遇到一个特别照顾他的人",
+   "被理解的感觉"
+  ],
+  "projection": [
+   "有人对自己冷淡",
+   "分配不均"
+  ],
+  "projective_identification": [
+   "感到失控",
+   "关系变近",
+   "被对方看见"
+  ],
+  "projective_identification_weak": [
+   "对方沉默"
+  ],
+  "reaction_formation": [
+   "被拒绝",
+   "被同一个人既帮助又拒绝",
+   "对方示弱",
+   "和在意的人独处"
+  ],
+  "scanning": [
+   "人多",
+   "背后有人",
+   "进入陌生空间"
+  ],
+  "social_smiling": [
+   "有人表达强烈情绪",
+   "人多",
+   "被问状态"
+  ],
+  "somatizing": [
+   "质疑",
+   "连续加班",
+   "被质疑装病",
+   "冲突现场"
+  ],
+  "splitting": [
+   "换班",
+   "被拒绝",
+   "被同一个人既帮助又拒绝"
+  ],
+  "sublimation": [
+   "质疑",
+   "任务被否定",
+   "被质疑装病",
+   "被分配任务",
+   "无事可做",
+   "任务分配给别人"
+  ],
+  "suppression": [
+   "被要求忍",
+   "需要维持功能"
+  ],
+  "triangulation": [
+   "和某人有矛盾"
+  ],
+  "turning_against_self": [
+   "被批评",
+   "关系断裂"
+  ]
+ }
+}

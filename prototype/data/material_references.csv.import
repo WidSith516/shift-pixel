@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dfoa2pd260mha"
+
+[deps]
+
+files=["res://data/material_references.source.translation", "res://data/material_references.classification.translation", "res://data/material_references.reference.translation", "res://data/material_references.visual.translation", "res://data/material_references.user.translation", "res://data/material_references.used.translation"]
+
+source_file="res://data/material_references.csv"
+dest_files=["res://data/material_references.source.translation", "res://data/material_references.classification.translation", "res://data/material_references.reference.translation", "res://data/material_references.visual.translation", "res://data/material_references.user.translation", "res://data/material_references.used.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

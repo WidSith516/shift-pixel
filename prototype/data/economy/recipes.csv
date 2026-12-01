@@ -1,0 +1,6 @@
+id,name,primary,primary_qty,aux_tag,aux_qty,needs_tool,output,output_qty,workers,hours,pollution,reliability,zone,note,station
+cook_meal,烹煮配给餐食,water,2,organic,1,,food,3,1,1,1,0,1,用饮水与有机辅料做出成餐,galley
+purify_water,过滤净水,water,1,item:filter_cart,1,,water,2,1,1,-2,0,2,滤芯按段磨损，净水把原水变成可用水,purifier
+patch_pump,设备修补,pump_part,1,metal,1,wrench,reliability,12,1,1,-3,4,2,需要扳手与金属辅料,workbench
+dress_wound,基础医疗,med_kit,1,fiber,1,,aid,2,1,1,0,0,4,包扎缓解病情推进,medpost
+sort_archive,档案整理,note_slip,1,fiber,1,,assessment,3,1,2,0,0,3,不出物资，只推进评估,archive_desk

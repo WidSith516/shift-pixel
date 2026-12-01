@@ -1,0 +1,137 @@
+{
+  "schema": "shift-alignment-questions-v1",
+  "updated_at": "2026-11-10T20:30:00+08:00",
+  "context": "现阶段是页面原型；本轮通过提问对齐后整理为讨论稿。",
+  "decided": [
+    {
+      "id": "priority",
+      "question": "先打磨哪一块",
+      "answer": ["主界面四页布局与信息层级", "事件页与玩法闭环", "七个面板的信息密度", "3D 场景与角色表现", "入局链"],
+      "implication": "五块全要；但按 scope 的答案先做可玩内容，再收版式，避免版式白做两遍。"
+    },
+    {
+      "id": "density",
+      "question": "每屏信息量",
+      "answer": "偏多，需要减法",
+      "implication": "每屏只留一个主任务；长段落折叠；常驻控件砍半。"
+    },
+    {
+      "id": "pace",
+      "question": "一局节奏",
+      "answer": "太短，希望更长、事件更多",
+      "implication": "9 段 → 12–15 段；并发事件 3 → 4–5。"
+    },
+    {
+      "id": "worst",
+      "question": "最不符合预期",
+      "answer": ["排版与字号层级像工具软件", "3D 场景太空太灰", "角色太抽象看不出差别", "弹窗遮住场景"],
+      "implication": "四件分别落在第 2–4 轮：版式减法、场景补细节、角色主色与体型差、面板改抽屉。"
+    },
+    {
+      "id": "form",
+      "question": "交付形式",
+      "answer": "继续在 Godot 里做，只给截图",
+      "implication": "不再做 HTML 审批稿；每轮给新截图 + 变更说明。评审页只作为一次性对照。"
+    },
+    {
+      "id": "scope",
+      "question": "本阶段边界",
+      "answer": "可玩内容优先：事件闭环与居民反应做深",
+      "implication": "第 1 轮先做事件闭环，因为它会改变页面结构。"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "event_decay",
+      "blocking_round": 1,
+      "question": "处理一件后，其余事件恶化幅度：温和 +3%/段 还是 明显 +8%/段？",
+      "options": ["温和 +3%", "明显 +8%", "分段递增（前慢后快）"],
+      "default_if_silent": "分段递增"
+    },
+    {
+      "id": "event_skip",
+      "blocking_round": 1,
+      "question": "是否允许「这一件我也不管」——放弃并立刻结算代价？",
+      "options": ["允许，立刻结算", "不允许，只能恶化到自动收场", "允许但记为一次失职"],
+      "default_if_silent": "允许，立刻结算"
+    },
+    {
+      "id": "rounds",
+      "blocking_round": 1,
+      "question": "一局 12–15 段（约 8–10 分钟）是否接受？",
+      "options": ["12 段", "15 段", "保持 9 段", "做成可配置"],
+      "default_if_silent": "12 段"
+    },
+    {
+      "id": "drawer",
+      "blocking_round": 3,
+      "question": "七个面板是否全部改成右侧抽屉（不再全屏遮挡场景）？",
+      "options": ["全部改抽屉", "保留全屏但加半透明背景", "部分改（资源类改抽屉，其余保留）"],
+      "default_if_silent": "全部改抽屉"
+    },
+    {
+      "id": "panel_merge",
+      "blocking_round": 3,
+      "question": "「采集 + 库存 + 外部」是否并成一个「资源」抽屉（三标签）？",
+      "options": ["合并", "保持三个独立入口"],
+      "default_if_silent": "合并"
+    },
+    {
+      "id": "task_icons",
+      "blocking_round": 2,
+      "question": "任务选择改图标宫格时，7 个图标由我画体素图，还是先用文字 + 色块？",
+      "options": ["我画体素图标", "先文字 + 色块", "用 Maker 生成图标"],
+      "default_if_silent": "先文字 + 色块"
+    },
+    {
+      "id": "force_confirm",
+      "blocking_round": 2,
+      "question": "「强制」选项是否加一次确认（会记入档案）？",
+      "options": ["加确认", "不加，保持一键"],
+      "default_if_silent": "加确认"
+    },
+    {
+      "id": "avatar_face",
+      "blocking_round": 4,
+      "question": "角色是否保持完全去脸化？要不要加极简「视线方向」暗示？",
+      "options": ["保持去脸化", "加视线方向", "加极简面部结构（不要五官）"],
+      "default_if_silent": "保持去脸化"
+    },
+    {
+      "id": "avatar_color",
+      "blocking_round": 4,
+      "question": "角色配色是否放开到「每人一个主色 + 一个辅色」？身高差是否拉开？",
+      "options": ["放开主色 + 拉开身高差", "只放开主色", "保持统一冷灰绿"],
+      "default_if_silent": "放开主色 + 拉开身高差"
+    },
+    {
+      "id": "scene_camera",
+      "blocking_round": 4,
+      "question": "主场景是否固定俯视 45°，还是保留自由旋转？",
+      "options": ["固定 45°", "保留自由", "默认 45° 但可转"],
+      "default_if_silent": "默认 45° 但可转"
+    },
+    {
+      "id": "ending_counterfactual",
+      "blocking_round": 2,
+      "question": "终局复盘是否允许「如果当时…」的反事实提示？",
+      "options": ["只回放事实", "允许反事实但不评判", "允许并给评分"],
+      "default_if_silent": "只回放事实"
+    },
+    {
+      "id": "qr_playtest",
+      "blocking_round": 1,
+      "question": "能否扫码试玩一次？只有真机跑过，日志才会落盘，我才能拿到远端真实报错。",
+      "options": ["会试玩", "暂不试玩"],
+      "default_if_silent": "暂不试玩（主线继续，但远端运行时问题无法验证）"
+    }
+  ],
+  "evidence": {
+    "screenshots": "deliverables/screenshots_v0.4/manifest.json",
+    "review_page": "deliverables/页面原型评审.html",
+    "discussion_doc": "docs/00-status/页面原型对齐讨论稿.md",
+    "regression": "deliverables/regression/regression_summary.json",
+    "windows_package": "deliverables/SHIFT_Windows_v0.4/build_manifest.json",
+    "maker_build": "docs/30-maker/Maker绑定与远端构建.md"
+  }
+}

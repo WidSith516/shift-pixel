@@ -1,0 +1,69 @@
+{
+  "schema": "SHIFT-scenario-v1",
+  "id": "intake_emergency",
+  "label": "紧急接收",
+  "summary": "上一班没能交完。你带的人比规矩要求的多，物资比规矩允许的少。",
+  "roster": {
+    "count": 10,
+    "min_count": 8,
+    "max_count": 12
+  },
+  "starting_supplies": {
+    "food": 6,
+    "water": 9,
+    "water_untreated": 6,
+    "filter": 3,
+    "parts": 4,
+    "tool": 3,
+    "processed_food": 2,
+    "raw_food": 5
+  },
+  "objectives": [
+    {
+      "id": "keep_alive",
+      "label": "至少让一半人见到下一班",
+      "detail": "半数是硬线，不是目标。",
+      "kind": "survival",
+      "target": 0.5,
+      "visible": true
+    },
+    {
+      "id": "triage_trace",
+      "label": "每一次取舍都要有署名",
+      "detail": "谁被排在后面，谁签的字。",
+      "kind": "traceability",
+      "visible": true
+    },
+    {
+      "id": "stabilize_water",
+      "label": "把净水拉回可用",
+      "detail": "滤材不是消耗品清单上的一行，是人能不能喝到水。",
+      "kind": "inventory",
+      "visible": true
+    }
+  ],
+  "narrator": {
+    "enabled": true,
+    "event_rate": 0.72,
+    "intensity": 0.8,
+    "params": {
+      "shortage_pressure": 0.85,
+      "conflict_pressure": 0.7,
+      "institution_pressure": 0.6,
+      "care_pressure": 0.45
+    }
+  },
+  "world": {
+    "floors": 2,
+    "clusters_min": 3,
+    "clusters_max": 5,
+    "tier_area": {
+      "large": [60.0, 100.0],
+      "medium": [25.0, 40.0],
+      "small": [12.0, 18.0]
+    }
+  },
+  "tone": {
+    "note": "数据中性；人物与制度文本必须有立场，不假装客观。"
+  }
+}

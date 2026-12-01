@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# shift-pixel / Exhaustion Line - source repository
+#
+# This is a white-list repository: the workspace root contains very large
+# research material, captured media and packaged releases (tens of GB), so
+# everything is ignored first and only the game source + tooling is allowed.
+# ---------------------------------------------------------------------------
+
+/*
+!/.gitignore
+!/README.md
+!/prototype/
+!/tools/
+!/docs/
+!/*.py
+
+# Godot import cache / editor state (regenerated on first import)
+prototype/.godot/
+prototype/*.import.bak
+prototype/android/
+prototype/ios/
+
+# Build outputs and packaged releases
+*.exe
+*.pck
+*.zip
+*.bundle
+*.avi
+*.mp4
+*.log
+*.wasm
+*.dmg
+*.apk
+
+# Python / tooling caches
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+node_modules/
+
+# Local-only scratch areas and environment files
+deliverables/
+research/
+maker_project/
+mht_assets/
+_scratch/
+dist/
+.tmp_*
+.browser_profiles/
+*.tmp
+.env

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIFT / 交接之后 — 系统说明与策划上手</title>
+<style>
+:root{--ink:#1a2028;--dim:#5c6b76;--line:#d8dee3;--bg:#f6f7f8;--card:#ffffff;
+--accent:#2f7d5f;--warn:#b8862b;--bad:#b4453c;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.75 "Source Han Sans SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;}
+main{max-width:1040px;margin:0 auto;padding:48px 28px 96px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
+.sub{color:var(--dim);margin:0 0 36px}
+h2{font-size:20px;margin:52px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:15px;margin:26px 0 8px;color:var(--accent)}
+p{margin:10px 0}
+code{background:#eef1f3;padding:1px 5px;border-radius:3px;font-size:13px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f3;font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);padding:10px}
+figure img{width:100%;display:block}
+figcaption{color:var(--dim);font-size:12px;margin-top:8px}
+.note{border-left:3px solid var(--warn);background:#fdf8ec;padding:10px 14px;margin:16px 0}
+.ok{border-left-color:var(--accent);background:#eff7f3}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0}
+.kv{display:grid;grid-template-columns:190px 1fr;gap:2px 16px;font-size:14px;margin:12px 0}
+.kv div:nth-child(odd){color:var(--dim)}
+.tree{font:13px/1.7 ui-monospace,Consolas,monospace;background:#12181f;color:#d7e2e8;
+padding:16px 18px;border-radius:5px;overflow-x:auto;white-space:pre}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+</style></head><body><main>
+
+<h1>SHIFT / 交接之后</h1>
+<p class="sub">系统说明与策划上手手册 · 由仓库真实数据生成 · 单文件，可直接分发</p>
+
+<h2>0. 一分钟看懂</h2>
+<p>你是一座地下设施的<b>管理者</b>，带 8 名有精神诊断的居民，每班 6 段。每段排班、
+决定配给、处理冒出来的事件；设施没有工业能力，所有零件、滤芯、工具<b>只能捡</b>，
+能做的只有加工：烹煮、净水、修补、包扎、档案整理。</p>
+<p>玩家第一优先级是<b>指标</b>（评估分 / 秩序 / 监察压力 / 设备可靠性 / 环境污染），
+按三档带显示，直接决定结局。物资是第二层，放在左列抽屉，不与指标混排。</p>
+<div class="kv">
+<div>当前可玩内容</div><div>排班 · 事件应对 · 收集品拾取 · 人物访谈笔录 · 指标三档带 · 房间分配</div>
+<div>当前验证状态</div><div>80 项探针 / 2247 条断言 / 0 失败；打包烟测 <code>smoke_exit=0</code></div>
+<div>数据规模</div><div>@@NCOLL@@ 种收集品 · @@NREC@@ 条配方 · @@NLINES@@ 句台词（@@COMBOS@@ 个防御×手段组合全覆盖）</div>
+<div>模型</div><div>laya 322M（mmBERT 编码器，候选打分器，<b>不是</b>文本生成器）· int8 323 MB</div>
+</div>
+
+<h2>1. 系统框架</h2>
+<div class="tree">SHIFT
+├─ 时间层    每班 6 段，段结算；固定节点：点名 / 配给发放 / 每周集会
+├─ 指标层    assessment 评估分 · order 秩序 · scrutiny 监察压力
+│            reliability 设备可靠性 · pollution 环境污染
+│            → 三档阈值带（安全 / 警戒 / 危险），其中两个是"越低越好"
+├─ 资源层    stock: food / water / parts
+│            econ : @@NCOLL@@ 种收集品（背包，带堆叠上限）+ 耐用件（在装 + 磨损）
+├─ 生产层    双输入单输出配方：主料（具体）+ 辅料（泛型 tag 或具体耐用件）
+│            产出白名单：@@PRODUCIBLE@@
+│            ★ 没有工业能力 —— parts / filter / tools 永远不能造
+├─ 人物层    8 居民：任务 / 手段 / 疲劳 / 信任 / 愤怒 / 病情 / 精神诊断
+│            防御机制可叠加：否认 / 合理化 / 投射 / 转移 / 反向形成 / 回避
+├─ 事件层    emergence 模板事件：参与者 + 严重度 + 类型
+│            （抢物资 / 误读 / 回避 / 越界 / 自伤 / 冲突）
+│            → 左侧贴纸轨：形状=严重度，内部图标=类型，行底按等级染色
+└─ 沟通层    访谈笔录（纸质页面）
+             五族手段（温和/激进/蒙骗/针对防御/试探）→ 台词池 → 模型排序 → 归档成记录</div>
+
+<h2>2. 外显：玩家实际看到的界面</h2>
+<figure><img src="@@DEMO@@" alt="主界面"><figcaption>
+主界面。左列是资源抽屉（生存资源 / 管控物资 / 收集品 / 现实触发器）；
+右侧顶部是指标三档带，其下是居民表（左侧贴纸轨 + 固定宽列 + 疲劳与信任量表）。</figcaption></figure>
+
+<h3>指标与物资是两层，不混排</h3>
+<table><tr><th>指标</th><th>安全</th><th>警戒</th><th>危险</th><th>方向</th></tr>
+<tr><td>评估分</td><td>≥60</td><td>35–59</td><td>&lt;35</td><td>越高越好</td></tr>
+<tr><td>秩序</td><td>≥55</td><td>30–54</td><td>&lt;30</td><td>越高越好</td></tr>
+<tr><td>监察压力</td><td>≤25</td><td>26–55</td><td>&gt;55</td><td>越低越好</td></tr>
+<tr><td>设备可靠性</td><td>≥60</td><td>30–59</td><td>&lt;30</td><td>越高越好</td></tr>
+<tr><td>环境污染</td><td>≤30</td><td>31–60</td><td>&gt;60</td><td>越低越好</td></tr></table>
+
+<h3>收集品抽屉</h3>
+<figure><img src="@@DRAWER@@" alt="收集品"><figcaption>
+每件显示图标 + 名称 + 数量 + 稀有度色点（黄=常见 蓝=少见 红=异常）。
+常见与少见在段结算时自动入包，异常级进入待确认队列。</figcaption></figure>
+
+<figure><img src="@@STICKERS@@" alt="贴纸"><figcaption>
+居民表左侧贴纸轨：外形表严重度（圆 / 三角 / 菱形 / 六边加斜杠），内部线稿表事件类型。</figcaption></figure>
+
+<h2>3. NPC 响应模式（重点）</h2>
+<p>这一节回答"有权重和没权重时，游戏看起来有什么不同"。</p>
+
+<h3>3.1 两种状态，界面如实标注</h3>
+<table><tr><th>状态</th><th>回话来源</th><th>界面标注</th></tr>
+<tr><td><b>没有 ONNX 权重</b></td><td>台词池按措辞哈希确定性抽取</td>
+<td><code>本地模板（未接入模型）</code></td></tr>
+<tr><td><b>有权重且配置就绪</b></td><td>台词池作为候选 → ONNX 打分 → 取 argmax</td>
+<td><code>本地 ONNX 决策模型 · logits 已排序</code></td></tr></table>
+<p>两条路都从<b>同一个台词池</b>取句子，所以观感连贯；差别只在"选哪一句"。</p>
+
+<figure><img src="@@TALK@@" alt="访谈笔录"><figcaption>
+访谈笔录（有权重）。左栏五枚方形主题图标是玩家的应对方式；
+「观察」只写行为不给数值；每次沟通以编号记录归档到纸面；
+底部标明这一句是模型排序出来的。</figcaption></figure>
+
+<h3>3.2 模型到底做什么</h3>
+<div class="note"><b>它是打分器，不是生成器。</b>
+研究侧 <code>chinese-jev</code> 是 typed decision models；laya 是基于 mmBERT 的 322M 编码器，
+接口是「上下文 + 每个候选一个 [MASK] 位置 → 每个候选一个 logit」。<br>
+所以模型<b>不能</b>凭空写出新台词——台词来自台词池，模型负责<b>排序</b>。
+台词池的质量直接决定观感。</div>
+
+<h3>3.3 送进模型的前文（六项）</h3>
+<div class="kv">
+<div>目标</div><div>这名居民当前想达成什么</div>
+<div>张力与关注点</div><div>他在意什么、被什么拉扯</div>
+<div>诊断与强度</div><div>精神诊断标签 + 0–1 强度</div>
+<div>防御机制</div><div>可叠加的列表与权重，主防御优先取候选</div>
+<div>关系与自身状态</div><div>与管理者关系值、疲劳、信任、愤怒、是否带病</div>
+<div>记忆与既往目标</div><div>最近若干条记忆摘要 + 此前行为目标</div>
+</div>
+
+<h3>3.4 台词池覆盖</h3>
+<p>@@NLINES@@ 句，按「防御机制 × 手段族 × 措辞」组织；<b>@@COMBOS@@ 个组合全部有句</b>，
+由构建脚本强制，避免 NPC 在某个组合上突然没词。</p>
+<table><tr><th>防御机制</th><th>句数</th></tr>
+@@DEFROWS@@</table>
+
+<figure><img src="@@MOVES@@" alt="手段图标"><figcaption>
+五枚应对方式主题图标：温和（被托住的圆）/ 激进（粗箭头与推进条）/
+蒙骗（互相压盖的板）/ 针对防御（掀开一角的六边）/ 试探（收拢的虚线环）。</figcaption></figure>
+
+<h2>4. 经济循环</h2>
+<h3>4.1 配方（双输入单输出）</h3>
+<table><tr><th>配方</th><th>主料</th><th>辅料</th><th>需工具</th><th>产出</th>
+<th>污染</th><th>可靠性</th></tr>
+@@RECROWS@@</table>
+<p class="note">产出被限制在白名单内（@@PRODUCIBLE@@）。任何产出 <code>parts</code>
+的配方在<b>构建期</b>与<b>运行期</b>都会被拒：设施没有工业能力。
+滤芯、零件、工具只能捡。</p>
+
+<h3>4.2 收集品</h3>
+<table><tr><th>名称</th><th>id</th><th>用途</th><th>tag</th><th>堆叠</th>
+<th>稀有度</th><th>来源房间</th></tr>
+@@COLLROWS@@</table>
+
+<h3>4.3 掉落与分布校验</h3>
+<ul>
+<li>权重 = 稀有度权重（常见 6 / 少见 3 / 异常 1）× 房间亲和（是否出现在该房间类型）</li>
+<li>抽样校验：1000 次布局 × 60 件，每个物品实际占比与期望占比偏差需 ≤ ±15%</li>
+<li>平衡闸门：单物品占比 &gt;20%（异常 &gt;10%）、或异常级独占某房间类型时报警；
+<code>build_economy.py --strict</code> 会让构建失败</li>
+</ul>
+
+<figure><img src="@@COLLECT@@" alt="收集品图标"><figcaption>
+@@NCOLL@@ 张收集品图标，走「生图 → 白底抠图 → 6 色招贴化 → base64 内嵌」四步。</figcaption></figure>
+
+<h2>5. 策划配置入口</h2>
+<table><tr><th>要改什么</th><th>改哪里</th><th>校验 / 生效</th></tr>
+<tr><td>收集品（名称、用途、tag、稀有度、堆叠、来源房间、描述）</td>
+<td><code>prototype/data/economy/collectibles.csv</code></td>
+<td><code>python tools/build_economy.py --strict</code> → economy.json</td></tr>
+<tr><td>配方（主料、辅料、工具、产出、污染、可靠性）</td>
+<td><code>prototype/data/economy/recipes.csv</code></td><td>同上</td></tr>
+<tr><td>台词（防御 × 手段 × 措辞 → 句子）</td>
+<td><code>prototype/data/dialogue/lines.csv</code></td>
+<td><code>python tools/build_lines.py --strict</code> → lines.json</td></tr>
+<tr><td>手段族与措辞</td><td><code>prototype/session_assembly.gd</code> 的 MOVE_FAMILIES</td>
+<td>探针 <code>session_probe</code></td></tr>
+<tr><td>防御机制与行为观察句</td>
+<td><code>prototype/subjective_view.gd</code> 的 DEFENSES / OBSERVE_LINES</td>
+<td>探针 <code>subjective_probe</code></td></tr>
+<tr><td>指标三档阈值</td><td><code>prototype/data_dock.gd</code> 的 KPI_DEFS</td>
+<td>探针 <code>data_dock_probe</code></td></tr>
+<tr><td>收集品 / 手段 / 贴纸图标</td>
+<td><code>tools/collectible_manifest.json</code>、<code>tools/gen_move_icons.py</code>、
+<code>tools/gen_stickers.py</code></td>
+<td><code>python tools/embed_icons.py</code> → icon_data.gd</td></tr>
+</table>
+<p class="note">两份 CSV 都是<b>唯一事实来源</b>；构建脚本会报错而不是静默容错，
+策划改错了会在打包时被挡住。</p>
+
+<h2>6. 已实现 / 未接界面</h2>
+<table><tr><th>系统</th><th>逻辑</th><th>界面</th></tr>
+<tr><td>收集品分档 · 平衡 · 构建闸门</td><td>已实现</td><td>—</td></tr>
+<tr><td>双输入单输出配方</td><td>已实现</td><td>—</td></tr>
+<tr><td>生产接进 sim（配方优先，旧公式兜底）</td><td>已实现</td><td>—</td></tr>
+<tr><td>收集品拾取（自动 + 异常确认）</td><td>已实现</td><td>抽屉可见；确认弹窗未做</td></tr>
+<tr><td>会话组装（六项前文 + 五族 + 防御叠加）</td><td>已实现</td><td>访谈笔录</td></tr>
+<tr><td>推理客户端（本地 ONNX 可跑）</td><td>已实现</td><td>来源标注</td></tr>
+<tr><td>主观视角（行为化，无数值）</td><td>已实现</td><td>笔录「观察」行</td></tr>
+<tr><td>台词池</td><td>已实现（@@NLINES@@ 句）</td><td>笔录内</td></tr>
+<tr><td>手动执行配方（工作台）</td><td>缺</td><td>缺</td></tr>
+<tr><td>runtime 打包（随包 python + onnxruntime）</td><td>缺</td><td>—</td></tr>
+</table>
+
+<h2>7. 验证与打包</h2>
+<ul>
+<li>回归：<code>tools/run_regression.ps1</code> — 80 项探针，2247 条断言</li>
+<li>打包：<code>tools/rebuild_windows_package.py</code> — 结构式 PCK，不依赖编辑器导入</li>
+<li>发布包：<code>tools/package_release.py</code> — exe + pck + int8 模型 + 清单（含 sha256 回读校验）</li>
+<li>模型修复：<code>tools/patch_onnx_dynamic.py</code> — 原产物写死 53 token，
+把 reshape 前的常量改成 -1 后支持 24–320 token</li>
+</ul>
+
+<h2>8. 已知缺口（如实列出）</h2>
+<ul>
+<li><b>runtime 未随包</b>：发布包里有模型权重，但没有 python + onnxruntime，
+玩家机器上仍会走模板；需在包内加 <code>runtime/</code>，约 150 MB（不需要 torch）。</li>
+<li><b>异常收集品确认弹窗</b>：数据与 <code>accept_pickup / dismiss_pickup</code> 已就绪，界面未接。</li>
+<li><b>配方手动执行入口</b>：目前配方只由排班间接触发，工作台入口未做。</li>
+<li><b>观察句可能重复</b>：同一角色连续对话会给出同一句观察，需要按轮次轮换。</li>
+<li><b>候选池规模小</b>：@@NLINES@@ 句对 @@COMBOS@@ 个组合，平均不到两句，观感变化不足。</li>
+</ul>
+
+<footer>由仓库真实数据生成 · 收集品 @@NCOLL@@ · 配方 @@NREC@@ · 台词 @@NLINES@@ · @@COMBOS@@ 个组合全覆盖</footer>
+</main></body></html>

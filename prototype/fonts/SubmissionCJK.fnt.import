@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dpmd5q2xg12hh"
+path="res://.godot/imported/SubmissionCJK.fnt-12dd39df752372a39396e6e9ee323cf6.fontdata"
+
+[deps]
+
+source_file="res://fonts/SubmissionCJK.fnt"
+dest_files=["res://.godot/imported/SubmissionCJK.fnt-12dd39df752372a39396e6e9ee323cf6.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

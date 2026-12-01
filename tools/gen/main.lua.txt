@@ -1,0 +1,724 @@
+-- SHIFT habitat graybox: main entry (behavior graybox + multi-page readout).
+-- Data: assets/data/room_graph.json (exported from the Godot PCG generator).
+-- Localisation: every text string below is a Lua \\u{XXXX} escape, so the file stays ASCII.
+
+--@l10n@--
+
+-- ============================================================
+-- State
+-- ============================================================
+---@type Scene
+local scene_ = nil
+---@type table
+local habitat_ = nil
+---@type Node
+local buildingRoot_ = nil
+---@type Node
+local actorRoot_ = nil
+---@type Node
+local cameraNode_ = nil
+local residents_ = {}
+local hotspots_ = {}
+local root_
+local view_ = {
+    floor = 0,
+    yaw = 0.0,
+    pitch = 20.0,
+    distance = 46.0,
+    showRoutes = true,
+    showHotspots = true,
+}
+local page_ = "site"
+local selected_ = 1
+local clock_ = 0.0
+local observing_ = false
+local log_ = {}
+local dragging_ = false
+dragX_ = 0
+dragY_ = 0
+headerHeight_ = 52
+tabsTop_ = 720
+stageRight_ = 1040
+
+local C = {
+    panel = { 18, 29, 35, 236 },
+    panelSoft = { 28, 42, 48, 232 },
+    line = { 62, 82, 84, 255 },
+    text = { 226, 232, 224, 255 },
+    dim = { 152, 164, 158, 255 },
+    accent = { 150, 206, 168, 255 },
+    warn = { 226, 172, 108, 255 },
+    private = { 226, 150, 138, 255 },
+    ok = { 126, 200, 178, 255 },
+}
+
+-- ============================================================
+-- Helpers
+-- ============================================================
+local function floorLabel(floor)
+    if floor == 1 then return L.floor1 end
+    if floor == 2 then return L.floor2 end
+    return L.both
+end
+
+local function Log(text)
+    table.insert(log_, 1, text)
+    if #log_ > 40 then table.remove(log_) end
+end
+
+local function ResidentsOnFloor(floor)
+    local list = {}
+    for i, r in ipairs(residents_) do
+        if floor == 0 or r.floor == floor then table.insert(list, i) end
+    end
+    return list
+end
+
+local function FirstRoomId()
+    local rooms = habitat_:Rooms()
+    if #rooms == 0 then return "?" end
+    return tostring(rooms[1].room.id)
+end
+
+-- ============================================================
+-- Build 3D
+-- ============================================================
+local function CreateLighting()
+    local zoneNode = scene_:CreateChild("Zone")
+    local zone = zoneNode:CreateComponent("Zone")
+    zone.boundingBox = BoundingBox(Vector3(-200, -60, -200), Vector3(200, 90, 200))
+    -- The engine asks for Cube/Day/DaySpecularHDR.dds as IBL, but that cubemap is
+    -- missing at runtime (Res.pak only has a 2D *_QualityLow strip). Without IBL the
+    -- PBR diffuse collapses into one grey band and every room looks the same, so the
+    -- ambient colour and the four point lights below do the floor/zone separation.
+    zone.ambientColor = Color(0.46, 0.50, 0.50)
+    zone.fogColor = Color(0.09, 0.12, 0.13)
+    zone.depthFogStart = 90.0
+    zone.depthFogEnd = 260.0
+
+    local sunNode = scene_:CreateChild("Sun")
+    sunNode.rotation = Quaternion(52.0, -38.0, 0.0)
+    local sun = sunNode:CreateComponent("Light")
+    sun.lightType = LIGHT_DIRECTIONAL
+    sun.color = Color(0.86, 0.88, 0.84)
+    sun.castShadows = true
+    sun.shadowBias = BiasParameters(0.00025, 0.5)
+    sun.shadowCascade = CascadeParameters(20.0, 90.0, 220.0, 0.0, 0.8)
+
+    local fillNode = scene_:CreateChild("Fill")
+    fillNode.rotation = Quaternion(26.0, 140.0, 0.0)
+    local fill = fillNode:CreateComponent("Light")
+    fill.lightType = LIGHT_DIRECTIONAL
+    fill.color = Color(0.42, 0.50, 0.58)
+    fill.castShadows = false
+
+    -- Positional fill lights. Y follows the room graph rule Y=(floor-1)*3.6.
+    local spots = {
+        { name = "F1CourtLight", pos = Vector3(0, 4.2, 0), color = Color(0.62, 0.68, 0.62), range = 46.0 },
+        { name = "F1LaneLight", pos = Vector3(-14, 4.2, 9.0), color = Color(0.58, 0.64, 0.68), range = 40.0 },
+        { name = "F2RingLight", pos = Vector3(0, 8.0, 12.0), color = Color(0.70, 0.66, 0.56), range = 42.0 },
+        { name = "F2PrivLight", pos = Vector3(-16, 8.0, -12.0), color = Color(0.56, 0.62, 0.72), range = 34.0 },
+    }
+    for _, spec in ipairs(spots) do
+        local node = scene_:CreateChild(spec.name)
+        node.position = spec.pos
+        local light = node:CreateComponent("Light")
+        light.lightType = LIGHT_POINT
+        light.color = spec.color
+        light.range = spec.range
+        light.brightness = 1.35
+        light.castShadows = false
+    end
+end
+
+local function BuildResidents()
+    local spawns = habitat_.graph_.spawn_anchors or {}
+    local colors = {
+        Color(0.62, 0.79, 0.66), Color(0.80, 0.70, 0.52), Color(0.58, 0.72, 0.84),
+        Color(0.80, 0.64, 0.72), Color(0.70, 0.78, 0.55), Color(0.64, 0.71, 0.61),
+        Color(0.83, 0.66, 0.60), Color(0.66, 0.71, 0.79),
+    }
+    residents_ = {}
+    for i, spawn in ipairs(spawns) do
+        local color = colors[((i - 1) % #colors) + 1]
+        local node = actorRoot_:CreateChild("Resident" .. tostring(i))
+        local function part(name, y, sx, sy, sz, col)
+            local p = node:CreateChild(name)
+            p.position = Vector3(0, y, 0)
+            p.scale = Vector3(sx, sy, sz)
+            local model = p:CreateComponent("StaticModel")
+            model:SetModel(cache:GetResource("Model", "Models/Box.mdl"))
+            model:SetMaterial(habitat_:Material(col, 0.0, 0.75))
+            model.castShadows = true
+        end
+        part("Torso", 0.80, 0.44, 0.64, 0.27, color)
+        part("Head", 1.27, 0.28, 0.30, 0.27, Color(0.85, 0.74, 0.64))
+        part("Legs", 0.29, 0.35, 0.54, 0.23, Color(0.27, 0.30, 0.34))
+        part("Marker", 1.66, 0.17, 0.17, 0.17, Color(0.95, 0.86, 0.55))
+        local floor = spawn.floor or 2
+        local base = Vector3(spawn.position[1], (floor - 1) * 3.6, spawn.position[2])
+        node.position = base
+        table.insert(residents_, {
+            index = i, id = spawn.resident_id, floor = floor, node = node, base = base,
+            phase = i * 0.83, fatigue = 0.22 + 0.05 * i, privacy = 0.15 + 0.03 * i,
+            color = color,
+        })
+    end
+    print(string.format("SHIFT_ACTORS_OK residents=%d", #residents_))
+end
+
+local function BuildHotspots()
+    hotspots_ = {}
+    for _, spot in ipairs(habitat_.graph_.hotspots or {}) do
+        local floor = spot.floor or 1
+        local node = buildingRoot_:CreateChild("Hotspot")
+        node.position = Vector3(spot.position[1], (floor - 1) * 3.6 + 0.075, spot.position[2])
+        node.scale = Vector3(0.66, 0.035, 0.66)
+        local model = node:CreateComponent("StaticModel")
+        model:SetModel(cache:GetResource("Model", "Models/Box.mdl"))
+        model:SetMaterial(habitat_:Material(Color(0.94, 0.82, 0.52), 0.25, 0.35))
+        node.enabled = view_.showHotspots
+        table.insert(hotspots_, { raw = spot, node = node, floor = floor })
+    end
+    print(string.format("SHIFT_HOTSPOTS_OK hotspots=%d", #hotspots_))
+end
+
+-- ============================================================
+-- UI helpers
+-- ============================================================
+local function Txt(text, size, color, extra)
+    local props = {
+        text = text,
+        fontSize = size or 12,
+        fontColor = color or C.text,
+        whiteSpace = "normal",
+        lineHeight = 1.35,
+    }
+    if extra ~= nil then
+        for k, v in pairs(extra) do props[k] = v end
+    end
+    return UI.Label(props)
+end
+
+local function Card(title, children, extra)
+    local props = {
+        width = "100%",
+        backgroundColor = C.panel,
+        borderRadius = 10,
+        borderWidth = 1,
+        borderColor = C.line,
+        paddingHorizontal = 12,
+        paddingVertical = 10,
+        marginBottom = 8,
+        flexShrink = 1,
+        children = {
+            Txt(title, 12, C.accent, { fontWeight = "bold", marginBottom = 7 }),
+        },
+    }
+    for _, child in ipairs(children) do table.insert(props.children, child) end
+    if extra ~= nil then
+        for k, v in pairs(extra) do props[k] = v end
+    end
+    return UI.Panel(props)
+end
+
+local function Row(label, value, color)
+    return UI.Panel {
+        width = "100%", flexDirection = "row", justifyContent = "space-between",
+        marginBottom = 4, flexShrink = 1,
+        children = {
+            Txt(label, 11, C.dim, { flexShrink = 0 }),
+            Txt(value, 11, color or C.text, { textAlign = "right", flexShrink = 1 }),
+        },
+    }
+end
+
+local function Btn(text, onClick, extra)
+    local props = {
+        text = text, fontSize = 11, paddingVertical = 6, paddingHorizontal = 10,
+        marginRight = 6, marginTop = 5, borderRadius = 7,
+        backgroundColor = { 38, 56, 58, 255 },
+        onClick = onClick,
+    }
+    if extra ~= nil then for k, v in pairs(extra) do props[k] = v end end
+    return UI.Button(props)
+end
+
+-- ============================================================
+-- Page bodies
+-- ============================================================
+local Pages = {}
+
+function Pages.site()
+    local out = {}
+    local onFloor = ResidentsOnFloor(view_.floor)
+    local children = {
+        Row(L.slice, floorLabel(view_.floor)),
+        Row(L.visibleResidents, string.format("%d / 8", #onFloor)),
+        Row(L.observation, observing_ and L.running or L.notStarted,
+            observing_ and C.ok or C.warn),
+        Row(L.area, L.areaValue),
+        UI.Panel { flexDirection = "row", flexWrap = "wrap", marginTop = 4, children = {
+            Btn((view_.floor == 0) and (L.showBoth .. " \u{2713}") or L.showBoth, function()
+                view_.floor = 0; Rebuild()
+            end),
+            Btn((view_.floor == 1) and (L.slice1 .. " \u{2713}") or L.slice1, function()
+                view_.floor = 1; Rebuild()
+            end),
+            Btn((view_.floor == 2) and (L.slice2 .. " \u{2713}") or L.slice2, function()
+                view_.floor = 2; Rebuild()
+            end),
+        } },
+        UI.Panel { flexDirection = "row", flexWrap = "wrap", children = {
+            Btn(view_.showRoutes and (L.routes .. " \u{2713}") or L.routes, function()
+                view_.showRoutes = not view_.showRoutes; ApplyRouteVisibility()
+            end),
+            Btn(view_.showHotspots and (L.hotspots .. " \u{2713}") or L.hotspots, function()
+                view_.showHotspots = not view_.showHotspots; ApplyHotspotVisibility()
+            end),
+            Btn(L.startObservation, function()
+                observing_ = true
+                Log(L.startLog)
+                ShowPage()
+            end),
+        } },
+    }
+    table.insert(out, Card(L.onSite, children))
+
+    for _, i in ipairs(onFloor) do
+        local r = residents_[i]
+        table.insert(out, UI.Panel {
+            width = "100%", flexDirection = "row", justifyContent = "space-between",
+            backgroundColor = C.panelSoft, borderRadius = 8, paddingHorizontal = 10,
+            paddingVertical = 6, marginBottom = 5,
+            onClick = function() selected_ = i; page_ = "people"; ShowPage() end,
+            children = {
+                Txt(string.format("%s %02d", L.resident, r.index), 11,
+                    (selected_ == i) and C.accent or C.text),
+                Txt(string.format("%s %d%% \u{00B7} %s %d%%", L.fatigue,
+                    math.floor(r.fatigue * 100), L.privacy, math.floor(r.privacy * 100)), 10, C.dim),
+            },
+        })
+    end
+
+    local logChildren = {}
+    if #log_ == 0 then
+        logChildren[1] = Txt(L.noLog .. ": " .. L.noLogHint, 10, C.dim)
+    else
+        for i = 1, math.min(#log_, 4) do
+            logChildren[i] = Txt(string.format("%d. %s", #log_ - i + 1, log_[i]), 10,
+                (i == 1) and C.text or C.dim, { marginBottom = 3 })
+        end
+    end
+    table.insert(out, Card(L.recent, logChildren))
+    return out
+end
+
+function Pages.dispatch()
+    return {
+        Card(L.protocol, {
+            Row(L.area, L.areaValue),
+            Row(L.span, L.spanValue),
+            Row(L.recordKind, L.kindValue),
+            Row(L.privateRule, L.privateRuleValue, C.private),
+            Txt(L.protocolNote, 10, C.dim, { marginTop = 6 }),
+            UI.Panel { flexDirection = "row", flexWrap = "wrap", children = {
+                Btn(L.launch, function()
+                    observing_ = true
+                    Log(L.launchLog)
+                    ShowPage()
+                end),
+                Btn(L.askConsent, function()
+                    Log(L.refusedLog)
+                    ShowPage()
+                end),
+            } },
+        }),
+        Card(L.tasks, {
+            Row(L.vestibule, L.groupOnly, C.warn),
+            Row(L.privateRoom, L.ownerOnly, C.private),
+            Row(L.stairs, L.twoStairs, C.ok),
+            Txt(L.stairsNote, 10, C.dim, { marginTop = 6 }),
+        }),
+    }
+end
+
+function Pages.people()
+    local out = {}
+    local list = ResidentsOnFloor(view_.floor)
+    if #list == 0 then list = { 1, 2, 3 } end
+    for _, i in ipairs(list) do
+        local r = residents_[i]
+        table.insert(out, UI.Panel {
+            width = "100%",
+            backgroundColor = (selected_ == i) and { 34, 58, 56, 255 } or C.panel,
+            borderRadius = 9, borderWidth = 1,
+            borderColor = (selected_ == i) and C.accent or C.line,
+            paddingHorizontal = 10, paddingVertical = 8, marginBottom = 6,
+            onClick = function() selected_ = i; ShowPage() end,
+            children = {
+                Txt(string.format("%s %02d \u{00B7} %s", L.resident, r.index,
+                    tostring(r.id or "res")), 12, C.text,
+                    { fontWeight = "bold", marginBottom = 5 }),
+                Row(L.location, L.secondFloorCorridor),
+                Row(L.selfReport, string.format("%d%%", math.floor(r.fatigue * 100))),
+                Row(L.supply, string.format("%s %d / %s %d / %s %d", L.food, 72 - i,
+                    L.water, 64 + i, L.parts, 48 + (i % 4) * 5)),
+                Row(L.boundary, L.placeholder, C.dim),
+            },
+        })
+    end
+    table.insert(out, Card(L.relation, {
+        Txt(L.relationNote, 10, C.dim),
+    }))
+    return out
+end
+
+function Pages.fractal()
+    return {
+        Card(L.fractal, {
+            Row(L.nodes, "96"),
+            Row(L.activated, "17"),
+            Row(L.complete, "9", C.ok),
+            Row(L.missingKind, "5", C.warn),
+            Row(L.missingTime, "3", C.dim),
+            Txt(L.fractalNote, 10, C.dim, { marginTop = 6 }),
+        }),
+        Card(L.hotspotParadigm, {
+            Row(L.publicHotspots, string.format("%d", #hotspots_)),
+            Row(L.observerPost, L.areaValue),
+            Row(L.avoid, L.avoidDesc, C.private),
+            Row(L.borrow, L.borrowDesc, C.ok),
+            Row(L.wait, L.waitDesc, C.warn),
+        }),
+    }
+end
+
+function Pages.reports()
+    local out = {
+        Card(L.report, {
+            Row(L.shiftIndex, "1"),
+            Row(L.completion, "12 / 16"),
+            Row(L.refusals, "2", C.warn),
+            Row(L.incidents, "1", C.warn),
+            Txt(L.reportNote, 10, C.dim, { marginTop = 6 }),
+        }),
+    }
+    for i = 1, math.min(#log_, 6) do
+        table.insert(out, Txt("\u{00B7} " .. log_[i], 10, C.dim, { marginBottom = 3 }))
+    end
+    return out
+end
+
+function Pages.resources()
+    return {
+        Card(L.supplies, {
+            Row(L.food, L.stock .. " 60% \u{00B7} " .. L.todayIssue .. " 100%", C.ok),
+            Row(L.water, L.stock .. " 44% \u{00B7} " .. L.pollution .. " 0.21", C.warn),
+            Row(L.parts, L.stock .. " 18 \u{00B7} " .. L.schedule .. " 3", C.text),
+            Row(L.quota, "40 min", C.text),
+            Txt(L.placeholder, 10, C.dim, { marginTop = 6 }),
+        }),
+        Card(L.environment, {
+            Row(L.lightingNominal, "85%"),
+            Row(L.lightingActual, "62%", C.warn),
+            Row(L.daylight, "N"),
+            Row(L.leakage, "2", C.warn),
+            Txt(L.placeholder, 10, C.dim, { marginTop = 6 }),
+        }),
+    }
+end
+
+function Pages.guide()
+    local g = habitat_.graph_
+    return {
+        Card(L.controls, { Txt(L.controlsNote, 10, C.dim) }),
+        Card(L.legend, {
+            Row(L.legendPublic, L.legendPublicDesc, C.ok),
+            Row(L.legendPermission, L.legendPermissionDesc, C.warn),
+            Row(L.legendVestibule, L.legendVestibuleDesc, C.warn),
+            Row(L.legendPrivate, L.legendPrivateDesc, C.private),
+            Row(L.legendRoute, L.legendRouteDesc, C.accent),
+            Row(L.legendHotspot, L.legendHotspotDesc, C.warn),
+        }),
+        Card(L.sources, {
+            Row("seed", tostring(g.seed_text)),
+            Row("schema", tostring(g.schema)),
+            Row(L.majorRooms, string.format("%s / 20", tostring(g.major_room_count))),
+            Row(L.privateRoom, "8"),
+            Row(L.vestibule, "4"),
+            Row(L.stairs, string.format("%d", #(g.stairs or {}))),
+            Txt(L.sourceGraph, 10, C.dim, { marginTop = 6 }),
+            Txt(L.sourceUnits, 10, C.dim, { marginTop = 4 }),
+        }),
+    }
+end
+
+-- ============================================================
+-- Root UI
+-- ============================================================
+local function HeaderBar()
+    local g = habitat_.graph_
+    return UI.Panel {
+        width = "100%", flexDirection = "row", alignItems = "center",
+        paddingHorizontal = 16, paddingVertical = 9,
+        backgroundColor = { 10, 17, 21, 242 },
+        children = {
+            Txt("SHIFT", 17, C.accent, { fontWeight = "bold", letterSpacing = 3 }),
+            Txt("  " .. L.title .. " \u{00B7} " .. L.subtitle, 12, C.text, { marginLeft = 6 }),
+            Txt(string.format("  seed %s", tostring(g.seed_text)), 10, C.dim, { marginLeft = 14 }),
+            Txt(string.format("  %s %s/20 \u{00B7} %s 8 \u{00B7} %s 4 \u{00B7} %s 2",
+                L.majorRooms, tostring(g.major_room_count), L.privateRoom,
+                L.vestibule, L.stairs), 10, C.dim, { marginLeft = 10 }),
+            Txt(string.format("  %s: %s", L.slice, floorLabel(view_.floor)), 10, C.accent,
+                { marginLeft = 10 }),
+        },
+    }
+end
+
+local function TabBar()
+    local items = {
+        { id = "site", label = L.pageSite },
+        { id = "dispatch", label = L.pageDispatch },
+        { id = "people", label = L.pagePeople },
+        { id = "fractal", label = L.pageFractal },
+        { id = "reports", label = L.pageReports },
+        { id = "resources", label = L.pageResources },
+        { id = "guide", label = L.pageGuide },
+    }
+    local buttons = {}
+    for _, item in ipairs(items) do
+        local active = (page_ == item.id)
+        buttons[#buttons + 1] = UI.Button {
+            text = item.label,
+            fontSize = 12,
+            paddingVertical = 7,
+            paddingHorizontal = 13,
+            marginRight = 6,
+            borderRadius = 8,
+            backgroundColor = active and { 46, 78, 70, 255 } or { 22, 34, 40, 240 },
+            onClick = function()
+                page_ = item.id
+                ShowPage()
+            end,
+        }
+    end
+    return UI.Panel {
+        id = "tabbar",
+        width = "100%", flexDirection = "row", alignItems = "center",
+        paddingHorizontal = 14, paddingVertical = 8,
+        backgroundColor = { 10, 17, 21, 242 },
+        children = buttons,
+    }
+end
+
+local function BuildUI()
+    root_ = UI.Panel {
+        width = "100%", height = "100%",
+        flexDirection = "column",
+        pointerEvents = "box-none",
+        children = {
+            HeaderBar(),
+            UI.Panel {
+                width = "100%", flexGrow = 1, flexDirection = "row",
+                pointerEvents = "box-none",
+                children = {
+                    UI.Panel { flexGrow = 1, pointerEvents = "none" },
+                    UI.Panel {
+                        width = 372, height = "100%", paddingVertical = 8,
+                        backgroundColor = { 10, 17, 21, 170 },
+                        children = {
+                            UI.ScrollView {
+                                width = 372, height = "100%",
+                                children = {
+                                    UI.Panel {
+                                        id = "sideBody",
+                                        width = 372,
+                                        paddingHorizontal = 10, paddingVertical = 10,
+                                        children = Pages.site(),
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+            TabBar(),
+        },
+    }
+    UI.SetRoot(root_)
+end
+
+function ShowPage()
+    if root_ == nil then return end
+    local body = root_:FindById("sideBody") --[[@as Panel?]]
+    if body ~= nil then
+        body:ClearChildren()
+        for _, child in ipairs(Pages[page_]()) do body:AddChild(child) end
+    end
+    local tabs = root_:FindById("tabbar") --[[@as Panel?]]
+    if tabs ~= nil then
+        tabs:ClearChildren()
+        local bar = TabBar()
+        for _, child in ipairs(bar.children or {}) do tabs:AddChild(child) end
+    end
+end
+
+-- ============================================================
+-- Camera and slices
+-- ============================================================
+local function UpdateCamera(dt)
+    if cameraNode_ == nil then return end
+    local yawRad = math.rad(view_.yaw)
+    local pitchRad = math.rad(view_.pitch)
+    local targetY = 2.4
+    if view_.floor == 1 then targetY = 1.7
+    elseif view_.floor == 2 then targetY = 5.3 end
+    local horizontal = view_.distance * math.cos(pitchRad)
+    cameraNode_.position = Vector3(
+        math.sin(yawRad) * horizontal,
+        targetY + view_.distance * math.sin(pitchRad),
+        -math.cos(yawRad) * horizontal)
+    cameraNode_:LookAt(Vector3(0, targetY, 0))
+end
+
+function ApplyRouteVisibility()
+    if buildingRoot_ == nil then return end
+    local function walk(node)
+        if node:GetVar("shift_kind"):GetString() == "route" then
+            node.enabled = view_.showRoutes
+        end
+        local children = node:GetChildren()
+        if children ~= nil then
+            for _, child in ipairs(children) do walk(child) end
+        end
+    end
+    walk(buildingRoot_)
+end
+
+function ApplyHotspotVisibility()
+    for _, spot in ipairs(hotspots_) do
+        spot.node.enabled = view_.showHotspots and
+            ((view_.floor == 0) or (spot.floor == view_.floor))
+    end
+end
+
+function Rebuild()
+    habitat_:ApplySlice(view_.floor)
+    for _, r in ipairs(residents_) do
+        r.node.enabled = (view_.floor == 0) or (r.floor == view_.floor)
+    end
+    ApplyHotspotVisibility()
+    ApplyRouteVisibility()
+    Log(string.format("%s: %s", L.sliceLog, floorLabel(view_.floor)))
+    ShowPage()
+end
+
+-- ============================================================
+-- Update loop
+-- ============================================================
+---@param eventType string
+---@param eventData UpdateEventData
+function HandleUpdate(eventType, eventData)
+    local dt = eventData:GetFloat("TimeStep")
+    clock_ = clock_ + dt
+    if input:GetKeyDown(KEY_LEFT) then view_.yaw = view_.yaw - 55.0 * dt end
+    if input:GetKeyDown(KEY_RIGHT) then view_.yaw = view_.yaw + 55.0 * dt end
+    if input:GetKeyDown(KEY_UP) then view_.pitch = math.min(view_.pitch + 32.0 * dt, 78.0) end
+    if input:GetKeyDown(KEY_DOWN) then view_.pitch = math.max(view_.pitch - 32.0 * dt, 5.0) end
+    if input:GetKeyPress(KEY_1) then view_.floor = 1; Rebuild() end
+    if input:GetKeyPress(KEY_2) then view_.floor = 2; Rebuild() end
+    if input:GetKeyPress(KEY_0) then view_.floor = 0; Rebuild() end
+    if input:GetKeyPress(KEY_R) then
+        view_.showRoutes = not view_.showRoutes
+        ApplyRouteVisibility()
+    end
+    if input:GetKeyPress(KEY_T) then
+        local modes = { "orbit", "top", "oblique" }
+        view_.preset = ((view_.preset or 1) % 3) + 1
+        local preset = CAMERA_MODES[modes[view_.preset]]
+        view_.pitch = preset.pitch
+        view_.distance = preset.distance
+        Log("camera: " .. modes[view_.preset])
+    end
+    if input:GetKeyPress(KEY_H) then
+        view_.showHotspots = not view_.showHotspots
+        ApplyHotspotVisibility()
+    end
+    local wheel = input:GetMouseMoveWheel()
+    if wheel ~= 0 then
+        view_.distance = math.max(16.0, math.min(view_.distance - wheel * 1.6, 95.0))
+    end
+    -- left-drag orbit (ignored by the UI because the stage area is not over a panel)
+    local screen = input.mousePosition
+    if input:GetMouseButtonDown(MOUSEB_LEFT) then
+        local overUI = (screen.y < headerHeight_) or (screen.y > tabsTop_)
+            or (screen.x > stageRight_)
+        if overUI then
+            dragging_ = false
+        else
+            if not dragging_ then
+                dragging_ = true
+                dragX_ = screen.x
+                dragY_ = screen.y
+            else
+                local dx = screen.x - dragX_
+                local dy = screen.y - dragY_
+                view_.yaw = view_.yaw + dx * 0.35
+                view_.pitch = math.max(5.0, math.min(78.0, view_.pitch + dy * 0.25))
+                dragX_ = screen.x
+                dragY_ = screen.y
+            end
+        end
+    else
+        dragging_ = false
+    end
+    UpdateCamera(dt)
+    for _, r in ipairs(residents_) do
+        local offset = Vector3(math.sin(clock_ * 0.35 + r.phase) * 0.55, 0,
+            math.cos(clock_ * 0.28 + r.phase) * 0.42)
+        r.node.position = r.base + offset
+        r.fatigue = math.min(0.95, r.fatigue + dt * 0.0006)
+    end
+end
+
+-- ============================================================
+-- Lifecycle
+-- ============================================================
+function Start()
+    graphics.windowTitle = "SHIFT"
+    scene_ = Scene()
+    scene_:CreateComponent("Octree")
+    scene_:CreateComponent("PhysicsWorld")
+    CreateLighting()
+
+    buildingRoot_ = scene_:CreateChild("Habitat")
+    habitat_ = Habitat.new(scene_, buildingRoot_)
+    if not habitat_:Load() then
+        print("SHIFT_FATAL graph load failed")
+        return
+    end
+    habitat_:BuildAll()
+    BuildHotspots()
+    actorRoot_ = scene_:CreateChild("Actors")
+    BuildResidents()
+
+    cameraNode_ = scene_:CreateChild("Camera")
+    local camera = cameraNode_:CreateComponent("Camera")
+    camera.nearClip = 0.1
+    camera.farClip = 400.0
+    camera.fov = 46.0
+    renderer.hdrRendering = true
+    renderer:SetViewport(0, Viewport:new(scene_, camera))
+
+    UI.Init({ theme = "default-dark", scale = UI.Scale.DEFAULT })
+    BuildUI()
+    UpdateCamera(0.016)
+    SubscribeToEvent("Update", "HandleUpdate")
+    Log(L.loaded .. ": " .. FirstRoomId())
+    print("SHIFT_READY")
+end
+
+function Stop()
+    UI.Shutdown()
+end

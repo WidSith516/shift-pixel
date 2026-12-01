@@ -1,0 +1,111 @@
+func _tool_window(id:String,title:String,initial_pos:Vector2,initial_size:Vector2,builder:Callable) -> Control:
+  for existing in tool_windows:
+   if is_instance_valid(existing) and str(existing.get_meta("tool_id",""))==id:
+    _focus_tool_window(existing)
+    return existing
+  if tool_windows.size()>=3:
+   _notify("工具窗已达到3个；请先关闭或收纳一个窗口。")
+   return null
+  var frame=preload("res://tool_window_frame.gd").new()
+  frame.set_meta("tool_id",id)
+  var saved:Dictionary=tool_window_layout.get(id,{})
+  var pos:Vector2=saved.get("position",initial_pos)
+  var size:Vector2=saved.get("size",initial_size)
+  var content:VBoxContainer=frame.setup(id,title,pos,size)
+  tool_layer.add_child(frame)
+  tool_windows.append(frame)
+  frame.close_requested.connect(_close_tool_window)
+  frame.focus_requested.connect(_focus_tool_window)
+  if builder.is_valid():builder.call(content)
+  _focus_tool_window(frame)
+  return frame
+
+func _focus_tool_window(frame:Control) -> void:
+  if frame==null or not is_instance_valid(frame):return
+  active_tool_window=frame
+  var idx:=tool_windows.find(frame)
+  if idx>=0:
+   tool_windows.remove_at(idx)
+   tool_windows.append(frame)
+  if is_instance_valid(tool_layer):tool_layer.move_child(frame,tool_layer.get_child_count()-1)
+  for window in tool_windows:
+   if is_instance_valid(window):window.modulate=Color("fff7df") if window==frame else Color.WHITE
+
+func _close_tool_window(frame:Control) -> void:
+  if frame==null or not is_instance_valid(frame):return
+  var id:=str(frame.get_meta("tool_id",""))
+  tool_window_layout[id]={"position":frame.position,"size":frame.size}
+  tool_windows.erase(frame)
+  if active_tool_window==frame:active_tool_window=tool_windows[-1] if not tool_windows.is_empty() else null
+  frame.queue_free()
+
+func _close_top_tool_window() -> void:
+  if tool_windows.is_empty():return
+  _close_tool_window(tool_windows[-1])
+
+func _show_resident_inspector() -> void:
+  if selected_id.is_empty():_select_first_person()
+  var pid:=str(selected_id)
+  _tool_window("resident_inspector","居民检查器 · "+_name_of(pid),Vector2(1370,118),Vector2(360,570),func(col):_build_resident_inspector(col,pid))
+
+func _build_resident_inspector(col:VBoxContainer,pid:String) -> void:
+  var p:Dictionary=sim.visible_profile(pid)
+  col.add_child(_wrap("当前选择：%s\n%s" % [str(p.get("name","居民")),str(p.get("role",""))],14,C.accent))
+  col.add_child(_wrap("疲劳 %d / 100 · 未满足供给 %d\n安排：%s\n行动：%s" % [int(p.get("fatigue",0)),int(p.get("unmet",0)),str(board.get("assignments",{}).get(pid,{}).get("task","未安排")),str(p.get("last_action","尚无记录"))],13,C.text))
+  col.add_child(_button("打开居民详情",func():_goto_tab("人物");_select_person(pid)))
+  col.add_child(_button("打开经历图谱",func():selected_id=pid;_show_graph()))
+  col.add_child(_button("安排 / 调度",_show_dispatch))
+  col.add_child(_button("居民对话",func():_open_talk()))
+
+func _show_toolbox_window() -> void:
+  _tool_window("toolbox","工具箱 · 事务 / 记录 / 管理",Vector2(190,118),Vector2(450,500),_build_toolbox)
+
+func _build_toolbox(col:VBoxContainer) -> void:
+  col.add_child(_wrap("主场景继续可见。工具窗用于处理事务，不切走当前值班台。最多同时保留3个工具窗。",13,C.muted))
+  col.add_child(_label("事务",14,C.accent))
+  col.add_child(_button("待处理事件",func():_show_event_tool()))
+  col.add_child(_button("设施 / 门禁",func():_show_management_tool()))
+  col.add_child(_button("补给搜查",func():_show_collection()))
+  col.add_child(_label("记录",14,C.accent))
+  col.add_child(_button("本段回执与来源",func():_show_report_tool()))
+  col.add_child(_button("居民经历图谱",_show_graph))
+  col.add_child(_label("管理",14,C.accent))
+  col.add_child(_button("排班预览",func():_show_schedule_preview()))
+  col.add_child(_button("运行菜单",func():_show_menu()))
+
+func _show_event_tool() -> void:
+  _tool_window("events_tool","事务 · 待处理事件",Vector2(650,145),Vector2(560,520),_build_event_tool)
+
+func _build_event_tool(col:VBoxContainer) -> void:
+  col.add_child(_wrap("当前场景不暂停；处理结果会写回规则状态。",12,C.muted))
+  var list:=ItemList.new();list.custom_minimum_size.y=170;col.add_child(list)
+  var detail:=_rich(Vector2(0,150));col.add_child(detail)
+  var events:Array=sim.pending_events()
+  for e in events:list.add_item("%s · 严重度 %.0f%%" % [str(e.get("label","事件")),float(e.get("severity",0))*100.0])
+  list.item_selected.connect(func(i):
+   if i>=0 and i<events.size():
+    selected_event=events[i];detail.text=_event_text(selected_event))
+  col.add_child(_button("打开完整事件页",_show_events))
+
+func _show_report_tool() -> void:
+  _tool_window("reports_tool","记录 · 本段回执",Vector2(720,190),Vector2(560,500),_build_report_tool)
+
+func _build_report_tool(col:VBoxContainer) -> void:
+  col.add_child(_wrap("先看结果，再核对来源；模型草稿不是原始事实。",12,C.muted))
+  var list:=ItemList.new();list.custom_minimum_size.y=180;col.add_child(list)
+  var detail:=_rich(Vector2(0,150));col.add_child(detail)
+  var reports:Array=sim.state.get("reports",[])
+  for r in reports:list.add_item("%s / %s" % [str(r.get("source","")),str(r.get("speaker_kind",""))])
+  list.item_selected.connect(func(i):
+   if i>=0 and i<reports.size():detail.text=_report_view(reports[i]))
+  col.add_child(_button("打开完整来源页",_show_reports))
+
+func _show_management_tool() -> void:
+  _tool_window("management_tool","管理 · 设施与门禁",Vector2(840,120),Vector2(460,420),_build_management_tool)
+
+func _build_management_tool(col:VBoxContainer) -> void:
+  col.add_child(_wrap("设施和门禁只在规划阶段修改；当前执行中的路径会继续按真实状态核对。",13,C.muted))
+  col.add_child(_button("打开设施权限",_show_room_access))
+  col.add_child(_button("打开排班调度",_show_dispatch))
+  col.add_child(_button("打开排班预览",_show_schedule_preview))
+

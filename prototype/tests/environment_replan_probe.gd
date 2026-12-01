@@ -1,0 +1,66 @@
+extends SceneTree
+## 环境 → 公开目标 → 合法路线 → NPC 规则选择的单变量因果探针。
+const SIM=preload("res://sim.gd")
+const HAB=preload("res://pcg_habitat.gd")
+const ECO=preload("res://ecology_runtime.gd")
+const TRANS=preload("res://observable_transition.gd")
+const MODEL=preload("res://bailian_adapter.gd")
+var passes:=0
+var failures:Array=[]
+func check(ok:bool,label:String)->void:
+ if ok:passes+=1;print("REPLAN PASS | ",label)
+ else:failures.append(label);printerr("REPLAN FAIL | ",label)
+func _initialize()->void:call_deferred("run")
+func run()->void:
+ var sm=SIM.new();sm.new_game(20261108,[],2)
+ var h=HAB.new();check(h.setup(20261108),"habitat_ready");sm._layout_override=h
+ var person:Dictionary=sm.state.residents[0]
+ var board:Dictionary=sm.default_board();board.assignments[person.id]={"task":"maintenance","approach":"offer"}
+ var calm:Dictionary=sm.observable_npc_state(person.id,board.assignments[person.id],board,{"pollution":0,"facility_fault":false,"blocked":false},{})
+ var fault:Dictionary=sm.observable_npc_state(person.id,board.assignments[person.id],board,{"pollution":0,"facility_fault":true,"blocked":false},{})
+ check(calm.environment.facility_fault==false and fault.environment.facility_fault==true,"single_fault_changes_observable_state")
+ var t=TRANS.new()
+ var calm_result:Dictionary=t.transition(calm,"assigned",101)
+ var fault_result:Dictionary=t.transition(fault,"assigned",101)
+ check(calm_result.status!=fault_result.status and int(fault_result.fatigue_delta)>int(calm_result.fatigue_delta),"fault_changes_rule_transition_not_hidden_thought")
+ var before: int = int(sm.state.environment_revision)
+ var access:Dictionary=sm.set_room_access("maintenance",true,"probe")
+ check(bool(access.changed) and int(sm.state.environment_revision)==before+1,"access_change_advances_environment_revision")
+ check(sm.environment_public_summary().has_locked_rooms and sm.environment_events().size()==1,"access_change_is_public_and_recorded")
+ var same:Dictionary=sm.set_room_access("maintenance",true,"probe")
+ check(not bool(same.changed) and int(sm.state.environment_revision)==before+1,"duplicate_access_is_idempotent")
+ var goal_count: int = sm.public_goal_updates().size()
+ sm.record_public_goal_update(person.id,"环境变化后确认可达路线","access_changed")
+ check(sm.public_goal_updates().size()==goal_count+1 and str(sm.resident(person.id).goal_public)=="环境变化后确认可达路线","goal_update_is_public_and_traceable")
+ var obs_before:Dictionary=sm.observable_npc_transition(person.id,board.assignments[person.id],board,"assigned",{"pollution":0,"blocked":false,"facility_fault":false},{})
+ var obs_after:Dictionary=sm.observable_npc_transition(person.id,board.assignments[person.id],board,"assigned",{"pollution":0,"blocked":true,"facility_fault":false},{})
+ check(str(obs_before.public.status)!="blocked" and str(obs_after.public.status)=="blocked","blocked_path_forces_public_fallback")
+ check(not JSON.stringify(obs_after.public).contains("hidden") and not JSON.stringify(obs_after.public).contains("thought"),"public_result_excludes_hidden_reasoning")
+ var unauthorized:Dictionary=MODEL.validate_candidate_response({"action_id":"spawn_water","rationale_tags":["生成不存在的资源"]},["assigned","rest","refuse"])
+ var oversized:Dictionary=MODEL.validate_candidate_response({"action_id":"rest","rationale_tags":["x".repeat(40)]},["assigned","rest"])
+ var authorized:Dictionary=MODEL.validate_candidate_response({"action_id":"rest","rationale_tags":["低体力"]},["assigned","rest"])
+ check(not bool(unauthorized.ok) and str(unauthorized.reason)=="unauthorized_action","edge_model_cannot_invent_authoritative_action")
+ check(not bool(oversized.ok) and bool(authorized.ok) and authorized.action_id=="rest","edge_model_tags_are_bounded_and_candidates_allowlisted")
+ var locked_force: Dictionary=t.observable_snapshot({"id":"x"},{"locked_target":true},{},{"approach":"force"})
+ var locked_force_result: Dictionary=t.transition(locked_force,"assigned",101)
+ check(locked_force_result.action!="assigned" and locked_force_result.status=="blocked","force_cannot_bypass_locked_target")
+ var fallback:Dictionary=t.transition(calm,"spawn_water",101)
+ check(fallback.status=="blocked" and fallback.action=="refuse","invalid_edge_action_falls_back_to_rule_only_transition")
+ var eco=ECO.new();eco.attach_layout(h);eco.setup(sm)
+ sm.set_room_access("maintenance",false,"probe_reset")
+ h.set_room_locked("maintenance",false)
+ sm.state.environment_revision=0
+ sm.decision_overrides[person.id]="assigned"
+ var run_board: Dictionary=board.duplicate(true);run_board.assignments[person.id]={"task":"maintenance","approach":"offer"}
+ check(eco.begin(run_board).is_empty(),"runtime_begin_accepts_legal_plan")
+ var old_hash:=str(eco.actors[person.id].path_hash)
+ print("REPLAN DEBUG BEFORE | status=",eco.actors[person.id].status," station=",eco.actors[person.id].station," revision=",sm.state.environment_revision)
+ sm.set_room_access("maintenance",true,"probe_runtime")
+ h.set_room_locked("maintenance",true)
+ eco.advance(0.05)
+ print("REPLAN DEBUG AFTER | status=",eco.actors[person.id].status," station=",eco.actors[person.id].station," events=",eco.replan_events.size())
+ check(not eco.replan_events.is_empty() and str(eco.replan_events[-1].reason).contains("access_changed"),"running_actor_replans_after_access_change")
+ check(str(eco.actors[person.id].path_hash)!=old_hash or str(eco.actors[person.id].status)=="blocked","replan_changes_path_or_explicitly_blocks")
+ check((sm.state.get("replan_events",[]) as Array).size()>0,"replan_events_reach_authoritative_state")
+ print("REPLAN SUMMARY | passes=%d failures=%d"%[passes,failures.size()])
+ quit(0 if failures.is_empty() else 1)

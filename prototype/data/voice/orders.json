@@ -1,0 +1,95 @@
+{
+  "schema": "SHIFT-orders-v1",
+  "note": "本班指令不是一段权威叙述，而是同一件事的多份来源。每份都有署名与覆盖边界。",
+  "shifts": [
+    {
+      "shift": 0,
+      "topic": "supply",
+      "pair_id": "supply",
+      "sources": [
+        {
+          "speaker": "institution",
+          "source_label": "上级任务书 / 第一段",
+          "text": "本段指标：完成配给登记并保持岗位参与。窗口记录领取人；代领与实际接收的差异需核查。",
+          "basis": "评审条款与交班命令",
+          "limit": "命令定义指标，不提供人物的全貌。"
+        },
+        {
+          "speaker": "resident",
+          "source_label": "配给台边 / 第一段",
+          "text": "登记本上写着我们都领到了。老陈的那份是我代签的，他那天起不来。",
+          "basis": "在场者自述",
+          "limit": "只知道自己那一段窗口。"
+        },
+        {
+          "speaker": "observer",
+          "source_label": "值班记录 / 第一段",
+          "text": "窗口开放 40 分钟，签收 8 人次。其中 1 次笔迹与本人不符。",
+          "basis": "现场观察",
+          "limit": "不解释代签原因。"
+        }
+      ]
+    },
+    {
+      "shift": 1,
+      "topic": "records",
+      "pair_id": "records",
+      "sources": [
+        {
+          "speaker": "institution",
+          "source_label": "上级要求 / 第二段",
+          "text": "把非正式自述与申诉网络列为潜在反叛，暂停未经授权的档案流通；仍须保留异议与授权状态。",
+          "basis": "评审条款与交班命令",
+          "limit": "命令不区分「记录」与「告发」。"
+        },
+        {
+          "speaker": "resident",
+          "source_label": "走廊 / 第二段",
+          "text": "他们说暂停档案流通。可昨天有人来问我，上个月谁在夜里哭。",
+          "basis": "在场者自述",
+          "limit": "不知道那个人是谁派来的。"
+        },
+        {
+          "speaker": "observer",
+          "source_label": "值班记录 / 第二段",
+          "text": "档案室访问 3 次，2 次有签批，1 次无。无签批那次停留 11 分钟。",
+          "basis": "现场观察",
+          "limit": "不判定那 11 分钟发生了什么。"
+        }
+      ]
+    },
+    {
+      "shift": 2,
+      "topic": "assessment",
+      "pair_id": "assessment",
+      "sources": [
+        {
+          "speaker": "institution",
+          "source_label": "评审要求 / 第三段",
+          "text": "交出可展示的文明成果。外部接收点可拒收；转运登记不等于实际接收。",
+          "basis": "评审条款与交班命令",
+          "limit": "「可展示」的标准不公开。"
+        },
+        {
+          "speaker": "resident",
+          "source_label": "车间 / 第三段",
+          "text": "上面要看得见的东西。我们做的那些没留下样子的活，不算。",
+          "basis": "在场者自述",
+          "limit": "只知道自己做过什么。"
+        },
+        {
+          "speaker": "observer",
+          "source_label": "值班记录 / 第三段",
+          "text": "外送 2 批。第 1 批签收，第 2 批停在接收点，未开箱。",
+          "basis": "现场观察",
+          "limit": "不解释为什么没开箱。"
+        }
+      ]
+    }
+  ],
+  "phase_labels": {
+    "planning": {"institution": "规划", "resident": "还没上工", "observer": "待命"},
+    "running": {"institution": "行动中", "resident": "在干", "observer": "记录中"},
+    "review": {"institution": "复盘", "resident": "这一段过了", "observer": "已归档"}
+  }
+}

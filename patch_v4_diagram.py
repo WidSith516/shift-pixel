@@ -1,0 +1,26 @@
+from pathlib import Path
+p=Path(r'D:\shift-pixel\deliverables\SHIFT_第二阶段UI_离线交互原型.html')
+s=p.read_text(encoding='utf-8')
+s=s.replace('.room.vestibule{width:95px;min-height:46px;', '.room.vestibule{width:110px;min-height:50px;')
+# Public observation sector is drawn from the offset booth, and only to public nodes.
+s=s.replace('d="M500 280 L275 118 M500 280 L725 118 M500 280 L195 247 M500 280 L805 247 M500 280 L195 336 M500 280 L805 336"', 'd="M532 40 L145 110 M532 40 L278 110 M532 40 L530 270 M532 40 L240 245 M532 40 L850 245 M532 40 L210 450 M532 40 L470 450"')
+# Add the public center as the sixth counted activity room and keep the observer as a facility marker.
+s=s.replace('<div class="zone-center"><b>公共中庭 / 活动厅</b><small>可加入、旁观、退出；路径不强迫穿过活动区。</small></div>', '<button type="button" class="zone-center room ${state.room===\'common_court\'?\'selected\':\'\'}" data-room="common_court" aria-label="公共中庭与活动厅；可以加入、旁观或退出"><b>公共中庭 / 活动厅</b><small>可加入、旁观、退出；路径不强迫穿过活动区。</small></button>')
+s=s.replace('<div class="stair" style="left:.4%;top:46%">A · 公共楼梯</div><div class="stair" style="right:.4%;top:46%">B · 备用楼梯</div>\n   ${room(7,7', '<div class="stair" style="left:.4%;top:46%">A · 公共楼梯</div><div class="stair" style="right:.4%;top:46%">B · 备用楼梯</div><button type="button" class="site-marker" data-room="observer">偏置观察 / 交班台 · 公共站点 · 不计房间</button>\n   ${room(7,7')
+s=s.replace('   ${room(62,7,\'偏置观察 / 交班台\',\'observer\',\'仅当前协议公共扇区\',[],false,true)}\n','')
+s=s.replace('floorMap(){\n if(state.floor===1)', 'floorMap(){\n if(state.floor===1)')
+# Floor two: no observation rays into private doors. Show controlled threshold branches from public ring to shared vestibules, then one independent door to each resident room.
+s=s.replace("const positions=[[10,7],[26,7],[68,7],[84,7],[10,73],[26,73],[68,73],[84,73]];", "const positions=[[8,5],[26,5],[68,5],[84,5],[8,78],[26,78],[68,78],[84,78]];")
+s=s.replace("const sight=state.overlay==='sight'?'<path d=\"M170 280 L275 207 M830 280 L725 207 M170 280 L275 352 M830 280 L725 352\" class=\"sightline\"/>':'';", "const thresholdLinks='<path d=\"M85 280 L180 215 M915 280 L770 215 M85 280 L180 375 M915 280 L770 375 M235 195 L180 115 L160 99 M235 195 L320 115 L345 99 M825 195 L700 115 L700 99 M825 195 L860 115 L885 99 M235 385 L180 425 L160 438 M235 385 L320 425 L345 438 M825 385 L700 425 L700 438 M825 385 L860 425 L885 438\" fill=\"none\" stroke=\"#829496\" stroke-width=\"3\" stroke-dasharray=\"7 8\" opacity=\".8\"/>';")
+s=s.replace("<path class=\"route-backup\" d=\"M85 112 L85 448 M915 112 L915 448 M85 280 C280 220 720 220 915 280\"/>${sight}</svg>", "<path class=\"route-backup\" d=\"M85 112 L85 448 M915 112 L915 448 M85 280 C280 220 720 220 915 280\"/>${thresholdLinks}</svg>")
+s=s.replace("room(18,33,'前厅 A · 共用门槛'", "room(12,28,'前厅 A · 共用门槛'")
+s=s.replace("room(76,33,'前厅 B · 共用门槛'", "room(72,28,'前厅 B · 共用门槛'")
+s=s.replace("room(18,59,'前厅 C · 共用门槛'", "room(12,61,'前厅 C · 共用门槛'")
+s=s.replace("room(76,59,'前厅 D · 共用门槛'", "room(72,61,'前厅 D · 共用门槛'")
+s=s.replace('公共层 · 仅标示可访问活动节点；墙体、门、净空将在灰盒中精确建模。私室图层未在此开放。','公共层 · 12间主要房：6活动（含中庭）、4来源/制度、2后勤；观察台是站点不计房。门与视域尚需灰盒校验。')
+s=s.replace('橙色虚线是已配置的观察范围，不代表所有人被自动看见','橙色虚线从偏置观察台出发，仅落到获准的公共区域')
+s=s.replace('class="stair" style="left:.4%;top:46%">A · 连公共层', 'class="stair" style="left:.4%;top:46%">A · 主楼梯 / 连公共层')
+s=s.replace('class="stair" style="right:.4%;top:46%">B · 独立备份', 'class="stair" style="right:.4%;top:46%">B · 备用楼梯 / 独立路线')
+s=s.replace('前厅 A · 共用门槛', '前厅 A · 共用门槛')
+p.write_text(s,encoding='utf-8')
+print('Updated booth rays, room count, private-door graph, and stair labels.')

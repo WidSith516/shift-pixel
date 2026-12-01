@@ -1,0 +1,73 @@
+{
+  "schema": "shift-maker-tokens-v1",
+  "origin": "TapTap Maker ai-dev-kit 20261106-043546 · ui-pixelforge / ui-brawlforge / ui-astroon",
+  "extracted_at": "2026-11-10T17:04:21+08:00",
+  "note": "间距/圆角/字号是 Maker 发行版原值；颜色只借用语义角色名，具体色值由 SHIFT 的冷硬工业色板给出，避免把霓虹紫直接搬进写实向界面。",
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "xxl": 32
+  },
+  "radius": {
+    "sm": 2,
+    "md": 2,
+    "lg": 4,
+    "xl": 4,
+    "full": 0
+  },
+  "font_size": {
+    "display": 28,
+    "headline": 22,
+    "title": 18,
+    "subtitle": 16,
+    "body": 14,
+    "body_small": 12,
+    "caption": 10
+  },
+  "font_family": {
+    "sans": "res://fonts/FusionPixel-zh-hans.ttf",
+    "sans_bold": "res://fonts/NotoSansSC-Black.ttf",
+    "latin": "res://fonts/Inter-Regular.ttf"
+  },
+  "color_roles": [
+    "background",
+    "surface",
+    "surfaceHover",
+    "border",
+    "text",
+    "textSecondary",
+    "textDisabled",
+    "primary",
+    "primaryHover",
+    "primaryPressed",
+    "secondary",
+    "success",
+    "warning",
+    "danger"
+  ],
+  "provenance": {
+    "tokens_md": {
+      "source": "maker_project/.installer/skills/ui-pixelforge/references/theme-tokens.md",
+      "sha256": "7282c8790e1d1fc14db285f1057729d3100d806e04a0e22a8b2795a6f1ade4d8",
+      "bytes": 14578
+    },
+    "font_pixel": {
+      "source": "maker_project/.installer/skills/ui-pixelforge/fonts/FusionPixel-12px-Prop-zh_hans.ttf",
+      "sha256": "d3de6c841199f8abb52c644a98855b768268e6c14d50d780de717e1c2c9d3c73",
+      "bytes": 6923212
+    },
+    "font_cjk_black": {
+      "source": "maker_project/.installer/skills/ui-brawlforge/fonts/NotoSansSC-Black.ttf",
+      "sha256": "2e4413c405bdf804f26571579b9b2dd8ea4732ea57a3b034f2467cad45a886e0",
+      "bytes": 10540264
+    },
+    "font_latin": {
+      "source": "maker_project/.installer/skills/ui-astroon/fonts/Inter-Regular.ttf",
+      "sha256": "d45f67f0a7c0ca3f256950777ce6a61cc7ce5f9696d02900cbbaac25f8aa7d16",
+      "bytes": 10559284
+    }
+  }
+}

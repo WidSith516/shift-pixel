@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "models": {
+    "a.onnx": {
+      "bytes": 4,
+      "sha256": "fixture"
+    }
+  }
+}

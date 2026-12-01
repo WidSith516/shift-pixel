@@ -1,0 +1,14 @@
+extends SceneTree
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func run() -> void:
+	var names: Array = []
+	for m in ClassDB.class_get_method_list("WorkerThreadPool"):
+		names.append(m.name)
+	print("WT METHODS: ", names)
+	print("HAS add_callable_task: ", names.has("add_callable_task"))
+	print("HAS add_task: ", names.has("add_task"))
+	print("HAS wait_for_task_completion: ", names.has("wait_for_task_completion"))
+	quit(0)
